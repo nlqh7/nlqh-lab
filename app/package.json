@@ -11,6 +11,7 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.6",
     "@fontsource/space-grotesk": "^5.2.6",
+    "@kongyo2/cards-css": "0.5.0",
     "pdf-lib": "^1.17.1"
   },
   "devDependencies": {

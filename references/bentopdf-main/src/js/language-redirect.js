@@ -45,6 +45,9 @@
   var target = null;
   if (choice) {
     if (languages.indexOf(choice) !== -1) target = choice;
+  } else if (fallback === 'zh' && languages.indexOf(fallback) !== -1) {
+    // Lab links enter from the same origin, including deep links to individual tools.
+    target = fallback;
   } else if ((rest === '' || rest === 'index.html') && !cameFromThisSite()) {
     target = detect();
   }

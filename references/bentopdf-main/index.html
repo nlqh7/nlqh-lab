@@ -62,25 +62,6 @@
       </div>
     </div>
 
-    <section id="hero-section" class="nlqh-hero">
-      <div class="nlqh-hero-grid" aria-hidden="true"></div>
-      <div class="nlqh-hero-inner">
-        <div class="nlqh-hero-copy">
-          <p class="nlqh-eyebrow"><span></span> NLQH LAB / DOCUMENT WORKSHOP</p>
-          <h1>纸的事，<br />在这里<span>解决。</span></h1>
-          <p class="nlqh-hero-intro">合并、拆分、压缩、转换，也包括那些偶尔才需要的小操作。不用在几个网站之间来回找，打开就能用。</p>
-          <div class="nlqh-hero-actions"><a href="#tools-header" class="nlqh-primary">找到需要的工具 <span>↓</span></a><span class="nlqh-local-note"><i></i> 文件优先留在本机处理</span></div>
-        </div>
-        <div class="nlqh-paper-scene" aria-hidden="true">
-          <div class="nlqh-sheet sheet-back"><span>PDF / 03</span></div>
-          <div class="nlqh-sheet sheet-mid"><span>PDF / 02</span></div>
-          <div class="nlqh-sheet sheet-front"><div class="sheet-top"><b>NLQH</b><span>01 · PDF</span></div><div class="sheet-fold"></div><div class="sheet-lines"><i></i><i></i><i></i><i></i></div><div class="sheet-stamp">LOCAL<br />FIRST</div><div class="sheet-foot">YOUR FILES. YOUR DEVICE.</div></div>
-          <span class="nlqh-scene-note">ONE WORKBENCH<br />MANY SMALL TASKS</span>
-        </div>
-      </div>
-      <div class="nlqh-hero-foot"><span>无需注册 · 不按次数收费 · 手机也能用</span><span>SCROLL TO THE TOOLBOX ↓</span></div>
-    </section>
-
     <div id="app" class="nlqh-app">
       <!-- USED BY SECTION START -->
       <section class="py-10 hide-section">
@@ -199,16 +180,12 @@
         </div>
       </section>
 
-      <div id="tools-header" class="nlqh-tools-heading">
-        <div><p class="nlqh-eyebrow">THE COMPLETE TOOLBOX</p><h2>今天想处理什么？</h2></div>
-        <p>按分类翻一翻，或直接搜索。<br />点击工具即可开始，不会跳去别的网站。</p>
-      </div>
-      <section class="nlqh-favorites" aria-label="常用工具快捷入口">
-        <a href="/pdf/merge-pdf"><span>01</span><b>合并 PDF</b><small>把多份文件合成一份</small><i>↗</i></a>
-        <a href="/pdf/split-pdf"><span>02</span><b>拆分 PDF</b><small>按页提取需要的内容</small><i>↗</i></a>
-        <a href="/pdf/compress-pdf"><span>03</span><b>压缩 PDF</b><small>让文件更轻一些</small><i>↗</i></a>
-        <a href="/pdf/image-to-pdf"><span>04</span><b>图片转 PDF</b><small>把照片整理成文档</small><i>↗</i></a>
-      </section>
+      <header id="hero-section">
+        <div id="tools-header" class="nlqh-workbench-heading">
+          <h1>PDF 工具台</h1><span aria-hidden="true">Paper Works</span>
+          <p>文件优先在浏览器本地处理</p>
+        </div>
+      </header>
 
       <div id="grid-view">
         <div class="nlqh-search-wrap">
@@ -219,6 +196,7 @@
             <input
               type="text"
               id="search-bar"
+              aria-label="搜索 PDF 工具"
               class="w-full pl-10 pr-4 py-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
               placeholder="Search for a tool (e.g., 'split', 'organize'...)"
               data-i18n-placeholder="tools.searchPlaceholder"
@@ -240,6 +218,13 @@
             </span>
           </div>
         </div>
+
+        <section class="nlqh-quick-tools" aria-label="常用工具快捷入口">
+          <a href="{{baseUrl}}merge-pdf"><i data-lucide="combine" aria-hidden="true"></i>合并 PDF<span class="nlqh-sheets" aria-hidden="true"></span></a>
+          <a href="{{baseUrl}}split-pdf"><i data-lucide="scissors" aria-hidden="true"></i>拆分 PDF<span class="nlqh-sheets" aria-hidden="true"></span></a>
+          <a href="{{baseUrl}}compress-pdf"><i data-lucide="minimize-2" aria-hidden="true"></i>压缩 PDF<span class="nlqh-sheets" aria-hidden="true"></span></a>
+          <a href="{{baseUrl}}image-to-pdf"><i data-lucide="image" aria-hidden="true"></i>图片转 PDF<span class="nlqh-sheets" aria-hidden="true"></span></a>
+        </section>
 
         {{#if showAds}}
         <section

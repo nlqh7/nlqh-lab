@@ -296,7 +296,8 @@ export const rewriteLinks = (): void => {
 
   links.forEach((link) => {
     const href = link.getAttribute('href');
-    if (!href) return;
+    // The parent Lab home and downloadable source archive are outside the translated pages.
+    if (!href || (basePath && href === '/') || link.hasAttribute('download')) return;
 
     if (
       href.startsWith('http') ||

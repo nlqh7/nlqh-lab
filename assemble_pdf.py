@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import re
 import shutil
 import zipfile
 
@@ -65,10 +66,14 @@ source_asset = 'nlqh-pdf-source.bin'
 shutil.copy2(archive, target / source_asset)
 for page in target.rglob('*.html'):
     text = page.read_text(encoding='utf-8')
-    text = text.replace(
-        'href="/pdf/source.zip" download=""',
-        f'href="/pdf/{source_asset}" download="nlqh-pdf-source.zip"'
+    # Localized pages may have an extra language segment, e.g. /pdf/zh/source.zip.
+    text = re.sub(
+        r'href="/pdf/(?:[a-z]{2}(?:-[A-Z]{2})?/)?source\.zip" download=""',
+        f'href="/pdf/{source_asset}" download="nlqh-pdf-source.zip"',
+        text,
     )
+    # Use the current site's origin after BentoPDF has rewritten internal links.
+    text = text.replace('href="https://nlqh.online/"', 'href="/"')
     page.write_text(text, encoding='utf-8')
 
 headers = (dist / '_headers').read_text(encoding='utf-8')

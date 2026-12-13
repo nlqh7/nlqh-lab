@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "origin": "Motion Atlas · original examples / NLQH Lab adaptations",
+  "dependencies": [],
+  "environment": "Browser ES module, Shadow DOM, ResizeObserver, IntersectionObserver, Web Animations, Canvas 2D",
+  "usage": "import {mount} from \"./modules/<id>.mjs\"; const fx=mount(emptyHost, options); fx.update(options); fx.destroy();",
+  "items": [
+    {
+      "id": "harmonic",
+      "name": "谐波曲面",
+      "en": "Harmonic Field",
+      "group": "氛围背景",
+      "icon": "wave",
+      "hint": "移动指针，拨动波面",
+      "principle": "多层相位错开的曲线在交汇处叠亮，指针只改变附近的波形。",
+      "use": "首屏留白、音乐封面或局部背景。把标题放在线束之外，避免细线穿过文字。",
+      "check": "调低速度后扫过波峰，离开时应自然回落。没有音频输入，不能表示真实音量。",
+      "keywords": "波浪 丝带 声波 线条 粒子 曲线 canvas",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
+        },
+        {
+          "key": "amplitude",
+          "label": "振幅",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "value": 68,
+          "unit": "%"
+        },
+        {
+          "key": "density",
+          "label": "线条数",
+          "min": 12,
+          "max": 96,
+          "step": 2,
+          "value": 62,
+          "unit": ""
+        }
+      ],
+      "module": "modules/harmonic.mjs",
+      "sha256": "5ed5186ca20074b5db46e0996abdd27482843f887a7ed47b1f1d84b041d4727b",
+      "defaults": {
+        "speed": 0.8,
+        "amplitude": 68,
+        "density": 62
+      },
+      "preview": "../#/interfaces?effect=harmonic",
+      "upstreamSha256": "23c5627b5cee3ab4f6b9599990f2c9fe717d8d201166bb5c218165afd7260f28"
+    },
+    {
+      "id": "mist",
+      "name": "流动雾团",
+      "en": "Drifting Mist",
+      "group": "氛围背景",
+      "icon": "cloud",
+      "hint": "滑过雾面，推开云团",
+      "principle": "让柔边遮罩缓慢漂移，用两层噪声扭曲内部纹理，指针局部偏移采样位置。",
+      "use": "适合留白较多的背景。先收小云团范围，再调整亮度。低分辨率采样可以柔化边缘。",
+      "check": "指针移开后雾气仍应缓慢变化。这是视觉形变，不会留下真实的流体尾迹。",
+      "keywords": "雾气 烟雾 流体 噪声 cloud fog canvas",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
+        },
+        {
+          "key": "scale",
+          "label": "雾团大小",
+          "min": 40,
+          "max": 130,
+          "step": 5,
+          "value": 95,
+          "unit": "%"
+        },
+        {
+          "key": "force",
+          "label": "扰动",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "value": 65,
+          "unit": "%"
+        }
+      ],
+      "module": "modules/mist.mjs",
+      "sha256": "eae7f4bbe29ab47d965b3d2fe6cd6b83d51cc0319762c9fac561b1cdaa574400",
+      "defaults": {
+        "speed": 0.8,
+        "scale": 95,
+        "force": 65
+      },
+      "preview": "../#/interfaces?effect=mist",
+      "upstreamSha256": "83e11bc0c689db025f41e3452392ba728dff42a40192f1163770d653428697fb"
+    },
+    {
+      "id": "fusion",
+      "name": "液态融合",
+      "en": "Metaballs",
+      "group": "氛围背景",
+      "icon": "circles",
+      "hint": "移动指针，牵引液滴",
+      "principle": "把每个圆心的距离转成场强，再对场强之和取等值线。相近的液滴会自然连成一片。",
+      "use": "适合品牌符号、等待占位或艺术背景。减小半径可以避免所有液滴粘在一起。",
+      "check": "移动小球，连接处应连续分离。需要实际碰撞与体积守恒时换用物理模拟。",
+      "keywords": "团块 液滴 球 融合 流体 blob canvas",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
+        },
+        {
+          "key": "radius",
+          "label": "半径",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "value": 23,
+          "unit": "%"
+        },
+        {
+          "key": "soft",
+          "label": "柔边",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "module": "modules/fusion.mjs",
+      "sha256": "5447f15b1a8036208708af8d87ee1cc4de96a1b46397aeed9666e9cb4a2fbbbd",
+      "defaults": {
+        "speed": 0.8,
+        "radius": 23,
+        "soft": 5
+      },
+      "preview": "../#/interfaces?effect=fusion",
+      "upstreamSha256": "da6270ef7703deef7f86df498e11d394a14a2254579cad2d8094c268233880f0"
+    },
+    {
+      "id": "spring",
+      "name": "弹簧吸附",
+      "en": "Spring Snap",
+      "group": "手势交互",
+      "icon": "spring",
+      "hint": "拖动滑块后释放，或按方向键",
+      "principle": "按释放位置和近期速度选停靠点。阻尼消耗动量，重新抓住时从屏幕当前位置接管。",
+      "use": "用于横向档位、工具抽屉和离散选择。精密输入先提高阻尼，再决定是否保留惯性。",
+      "check": "慢拖与快甩到同一位置，比较落点。回弹途中反向拖动、取消手势、按 Home 或 End 都应停在合法档位。",
+      "keywords": "弹性 速度 回弹 物理 滑块 snap 拖拽",
+      "params": [
+        {
+          "key": "stiffness",
+          "label": "刚度",
+          "min": 80,
+          "max": 500,
+          "step": 10,
+          "value": 240,
+          "unit": ""
+        },
+        {
+          "key": "damping",
+          "label": "阻尼",
+          "min": 6,
+          "max": 46,
+          "step": 1,
+          "value": 19,
+          "unit": ""
+        },
+        {
+          "key": "lead",
+          "label": "惯性预测",
+          "min": 0,
+          "max": 200,
+          "step": 10,
+          "value": 100,
+          "unit": "ms"
+        }
+      ],
+      "module": "modules/spring.mjs",
+      "sha256": "24ccfce04d4338aef1d7d7d90c0ff3bfaf91a6022033f8007c6787454e3f4d22",
+      "defaults": {
+        "stiffness": 240,
+        "damping": 19,
+        "lead": 100
+      },
+      "preview": "../#/interfaces?effect=spring",
+      "upstreamSha256": "97a8db28615c47b3dcadb0d1edf68036f427933fb033aeb7a4b75a0175a4b1a9"
+    },
+    {
+      "id": "edge",
+      "name": "越界回弹",
+      "en": "Rubber Band",
+      "group": "手势交互",
+      "icon": "edge",
+      "hint": "横拖纸片，感受边界阻力",
+      "principle": "用有上限的非线性函数压缩越界距离，松开后让纸片回到最近边界。",
+      "use": "预览翻页边缘或有限范围面板。系统滚动已有边界反馈时无需叠加。",
+      "check": "拖得越远，显示位移增量应越小。松手后实际位置回到边界内，取消拖动不应卡住。",
+      "keywords": "橡皮筋 物理 阻力 滚动 边缘 拖拽",
+      "params": [
+        {
+          "key": "limit",
+          "label": "伸展上限",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "value": 46,
+          "unit": "px"
+        },
+        {
+          "key": "damping",
+          "label": "阻尼",
+          "min": 10,
+          "max": 38,
+          "step": 1,
+          "value": 22,
+          "unit": ""
+        }
+      ],
+      "module": "modules/edge.mjs",
+      "sha256": "b933f3fd847e516ed37a4f178638b0eb719adde95631071adf2c272cc0e007f9",
+      "defaults": {
+        "limit": 46,
+        "damping": 22
+      },
+      "preview": "../#/interfaces?effect=edge",
+      "upstreamSha256": "be0e3feab1079f8912f4b9c6db668d8f40fc12d78754ab1becb6d240d4f24b54"
+    },
+    {
+      "id": "dock",
+      "name": "鱼眼工具栏",
+      "en": "Fisheye Dock",
+      "group": "手势交互",
+      "icon": "dock",
+      "hint": "沿图标滑动，或用 Tab 键聚焦",
+      "principle": "每个图标按指针距离获得不同放大率，固定槽位让命中区域保持稳定。",
+      "use": "适合低密度桌面快捷操作。触摸端用点选和文字反馈，高密度表格仍用普通工具栏。",
+      "check": "横移不应让邻项抖动，键盘能逐个选中。示例只切换选项，接入时绑定真实动作。",
+      "keywords": "悬停 缩放 hover 指针 放大 菜单",
+      "params": [
+        {
+          "key": "zoom",
+          "label": "放大",
+          "min": 1.1,
+          "max": 1.8,
+          "step": 0.05,
+          "value": 1.5,
+          "unit": "×"
+        },
+        {
+          "key": "spread",
+          "label": "影响范围",
+          "min": 30,
+          "max": 120,
+          "step": 5,
+          "value": 60,
+          "unit": "px"
+        }
+      ],
+      "module": "modules/dock.mjs",
+      "sha256": "e68e7ef2cfd5e442a18567a765de5f984c2adc3cf4ddc2d7a389fad465fc1b01",
+      "defaults": {
+        "zoom": 1.5,
+        "spread": 60
+      },
+      "preview": "../#/interfaces?effect=dock",
+      "upstreamSha256": "c9a5af259381752ee49b54a151da3c20a11a210ece1b9a0a1cfff7614f806e55"
+    },
+    {
+      "id": "flip",
+      "name": "列表重排",
+      "en": "FLIP Reorder",
+      "group": "布局与状态",
+      "icon": "list",
+      "hint": "切换排序，观察同一行的位置",
+      "principle": "先测旧位置，改完真实顺序再测新位置，用两次差值播放回正动画。",
+      "use": "排序或优先级调整时帮助追踪同一个对象。数据 ID 保持稳定，新增和删除项单独处理。",
+      "check": "连续切换排序，检查视觉终点与 DOM 阅读顺序一致。动画中重排应从当前位置继续。",
+      "keywords": "排序 位移 列表 FLIP 过渡",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 150,
+          "max": 900,
+          "step": 10,
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "key": "stagger",
+          "label": "错峰",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "value": 25,
+          "unit": "ms"
+        }
+      ],
+      "module": "modules/flip.mjs",
+      "sha256": "34da84e8b2aafa31583fbfb61e1d8bce07634209ec0de3b60c590edf421bc7b2",
+      "defaults": {
+        "duration": 460,
+        "stagger": 25
+      },
+      "preview": "../#/interfaces?effect=flip",
+      "upstreamSha256": "7d19dc638a32b7e92b148b36c725876730d81a98b7f0626cabd2f35b47647edc"
+    },
+    {
+      "id": "indicator",
+      "name": "滑动选中",
+      "en": "Sliding Indicator",
+      "group": "布局与状态",
+      "icon": "tabs",
+      "hint": "切换不同宽度的选项",
+      "principle": "用同一块底色在选项之间移动，对齐真实文字宽度。先更新选中语义，再播放位移。",
+      "use": "适合互斥筛选和视图切换。文字宽度变化后重新测量，不把每项假定为等宽。",
+      "check": "快速连续切换并调整窗口，底色应贴合选项。方向键可切换，减少动态时直接就位。",
+      "keywords": "标签 tabs 共享元素 导航 segmented",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 150,
+          "max": 900,
+          "step": 10,
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "key": "inset",
+          "label": "内缩",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "value": 1,
+          "unit": "px"
+        }
+      ],
+      "module": "modules/indicator.mjs",
+      "sha256": "b1ee6104fa9077bc58ea62a31e967126f63d98c35833638c221173abf99d6437",
+      "defaults": {
+        "duration": 460,
+        "inset": 1
+      },
+      "preview": "../#/interfaces?effect=indicator",
+      "upstreamSha256": "8d90f2f874f04a795c9e6c9881224c09f5b4ef1f42884af6cec6d88cd9efccf9"
+    },
+    {
+      "id": "orbit",
+      "name": "像素状态球",
+      "en": "Pixel Orbit",
+      "group": "布局与状态",
+      "icon": "globe",
+      "hint": "切换任务状态，观察光带",
+      "principle": "将方片布置在球面上，让投影、明暗和扫描方向随状态变化。文字独立表达当前状态。",
+      "use": "适合长任务的轻量反馈。示例手动切换，生产环境由真实任务事件驱动。",
+      "check": "切换后文字立即改变。减少动态时保留状态，不用循环暗示完成百分比。",
+      "keywords": "AI 思考 搜索 生成 加载 球体 状态 canvas",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
+        },
+        {
+          "key": "count",
+          "label": "经线数",
+          "min": 8,
+          "max": 24,
+          "step": 2,
+          "value": 14,
+          "unit": ""
+        }
+      ],
+      "module": "modules/orbit.mjs",
+      "sha256": "30437987d6d51107eea94a2ca7d8829267382e59a1df05d0e99c7cc20f22e431",
+      "defaults": {
+        "speed": 0.8,
+        "count": 14
+      },
+      "preview": "../#/interfaces?effect=orbit",
+      "upstreamSha256": "ea8c6214f44026195c44f7d2b9d78d55bde586695d618fce90b53b0b8ff0a3a2"
+    },
+    {
+      "id": "reveal",
+      "name": "错峰揭字",
+      "en": "Staggered Reveal",
+      "group": "文字与数字",
+      "icon": "type",
+      "hint": "点击文字，重播入场",
+      "principle": "让字形从各自的基线下方进入，保留整句语义，逐字错开启动时间。",
+      "use": "短标题与标识可按字出现，长文按词组或整行呈现。阅读区不宜反复触发。",
+      "check": "快速重播不能叠加残影，读屏只读一次整句。降低动态后文本立即可见。",
+      "keywords": "标题 text effect 入场 文字 遮罩",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 150,
+          "max": 900,
+          "step": 10,
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "key": "gap",
+          "label": "字间延时",
+          "min": 0,
+          "max": 120,
+          "step": 5,
+          "value": 45,
+          "unit": "ms"
+        },
+        {
+          "key": "rise",
+          "label": "上移距离",
+          "min": 10,
+          "max": 110,
+          "step": 5,
+          "value": 90,
+          "unit": "%"
+        }
+      ],
+      "module": "modules/reveal.mjs",
+      "sha256": "66940d806d8a1493a920b6d448eeac7613cb8b41066f244a1d4ad76fdb6ab33e",
+      "defaults": {
+        "duration": 460,
+        "gap": 45,
+        "rise": 90
+      },
+      "preview": "../#/interfaces?effect=reveal",
+      "upstreamSha256": "18333c3e8f0a4382e3129e0d92e9d3aa80e02307df3916c185d36553386d2105"
+    },
+    {
+      "id": "counter",
+      "name": "滚动数字",
+      "en": "Rolling Number",
+      "group": "文字与数字",
+      "icon": "number",
+      "hint": "切换数值，比较进位",
+      "principle": "按数位分别滚动，固定数字宽度，分隔符静止。读屏一次性获得最终数值。",
+      "use": "适合计数变化或报价试算。高频数值避免反复滚动，先合并更新。",
+      "check": "连续换值时优先显示最新目标，进位后数字与目标一致。示例限定四位非负整数。",
+      "keywords": "数值 计数 等宽数字 数据 滚轮",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 150,
+          "max": 900,
+          "step": 10,
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "key": "delay",
+          "label": "位间延时",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "value": 35,
+          "unit": "ms"
+        }
+      ],
+      "module": "modules/counter.mjs",
+      "sha256": "565f31853b79104feb5bbb8edd6803b60481dd3c6ebba366c021585619bc5627",
+      "defaults": {
+        "duration": 460,
+        "delay": 35
+      },
+      "preview": "../#/interfaces?effect=counter",
+      "upstreamSha256": "cd0724ff833fee6b9f08826750518ea2bf4ec5308adff623cb901c018d89f203"
+    },
+    {
+      "id": "scramble",
+      "name": "字符解码",
+      "en": "Text Scramble",
+      "group": "文字与数字",
+      "icon": "decode",
+      "hint": "点击单词，重新解码",
+      "principle": "锁定字符占位，从左到右逐步固定真实字母。随机字符只承担短暂纹理。",
+      "use": "适合短英文标识或章节标题。代码、金额、验证码和关键信息应直接展示。",
+      "check": "中途重播后仍回到原词，减少动态时不出现随机字母，读屏不播报中间值。",
+      "keywords": "乱码 随机 字母 标题 解密",
+      "params": [
+        {
+          "key": "duration",
+          "label": "总时长",
+          "min": 400,
+          "max": 2000,
+          "step": 50,
+          "value": 1050,
+          "unit": "ms"
+        },
+        {
+          "key": "rate",
+          "label": "刷新间隔",
+          "min": 35,
+          "max": 155,
+          "step": 5,
+          "value": 75,
+          "unit": "ms"
+        }
+      ],
+      "module": "modules/scramble.mjs",
+      "sha256": "24937e2c6b0a4c0946fc20ba630be6ec01ac287bce63cdcbd40a9a002cde5eec",
+      "defaults": {
+        "duration": 1050,
+        "rate": 75
+      },
+      "preview": "../#/interfaces?effect=scramble",
+      "upstreamSha256": "3e95e76e7a0256f97a15c100eebbc79764749a275acba04cff7ea861de2fcb0b"
+    }
+  ]
+}

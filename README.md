@@ -26,6 +26,20 @@ For the main-site development server:
 npm --prefix app run dev
 ```
 
+## Adding a collection entry
+
+Add a topic to `app/src/catalog.js` with a stable slug, Chinese title, short description, categories, and search keywords. An existing tool can use a direct `href`. For a new local view, add its route and cleanup in `app/src/main.js`. Use the optional `art` key to reuse a print from `app/src/covers.js`, or supply a new illustration there. Categories and both directory layouts use this same list. The six pins on the illustrated home screen are curated separately in `app/src/coast.js`. Their order maps to `app/public/stamps.webp`. Keep new topics in the searchable directory unless they should replace a shortcut. The landing page uses two aligned coastal paintings and independent canvas animation. Use the moon button to switch scenes, click the paper airplane to launch it, or press `/` to search.
+
+Keep unavailable tools out of the main catalog. The five-card draw in `app/src/discovery.js` uses a separate pool of playable or immediately usable actions. The tearing and dealing interaction is inspired by [Yash’s Card pack](https://holo.yashb.xyz/). The spring model, segmented foil seal, synthesizer and character sprites are adapted from [PRISM](https://github.com/Lone3m-tech/prism-holo-pack) under MIT, with card foil rendering by [cards-css](https://github.com/kongyo2/cards-css).
+
+## Motion Atlas
+
+Open `/#/interfaces` for the interactive gallery. Each title opens the corresponding editor. The separate UI demos are available at `/#/interfaces?filter=all`. Parameterized links such as `/#/interfaces?effect=spring&damping=24` can be shared. The playground previews the same browser module it shows and exports. Adjusted downloads embed the selected defaults.
+
+For agents, fetch `/motion/registry.json`, select an item using its group, keywords and use case, then resolve `module` and `preview` relative to the registry URL. Verify the SHA-256 of the original module. Mount it in an empty container with an explicit height, call `fx.update(options)` to adjust it and `fx.destroy()` on unmount. Check the interaction against the item's `check` field.
+
+The site adapts twelve standalone examples from Motion Atlas revision `565f62f2483c`. The sync step applies the designs in `app/motion-art.mjs` to each module. The registry records both `upstreamSha256` and the distributed module's `sha256`. To refresh, build the reviewed upstream project, then run `node app/sync-motion.mjs <atlas-project-root>` here. The script checks the selected modules before writing them, omits note references and rewrites preview links. Run `node app/sync-motion.mjs` without an upstream path or environment variable to verify the local snapshot. No private site, notes or local paths are required at runtime.
+
 ## Deployment
 
 Cloudflare Pages runs `npm run build:cloudflare` and publishes `app/dist`. The `main` branch deploys to production; other branches and pull requests can use preview deployments. All repository paths are watched so source and workflow changes trigger a deployment. The Cloudflare GitHub App is authorized for this repository, allowing pushes to be received automatically. Deployment status is visible in Cloudflare Pages and GitHub commit checks. GitHub Actions performs CI build validation independently and does not create a competing deployment.

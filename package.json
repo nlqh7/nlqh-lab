@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npm --prefix app run dev --",
     "ci:install": "npm --prefix references/bentopdf-main ci && npm --prefix app ci",
-    "build:pdf": "npm --prefix references/bentopdf-main run build",
+    "build:pdf": "python build_pdf.py",
     "build": "npm run build:pdf && python assemble_pdf.py && npm --prefix app run build",
     "build:cloudflare": "npm run ci:install && npm run build",
     "preview": "npm --prefix app run preview --"

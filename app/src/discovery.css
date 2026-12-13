@@ -1,0 +1,821 @@
+/* Foil material and curled edge adapted from PRISM by SimpleMkt (MIT). */
+/* ---------- 镀铝复合膜补充包（热压锯齿 + 激光易撕口 + 枕式金属漫反射） ---------- */
+.pouch-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(calc(var(--pack-depth) / 2));
+  --tooth-w: calc(var(--pack-w) / 28);
+  background:
+    var(--foil-shade, none) 0 0 / 100% 100%,
+    /* 上下热压封口内侧立体压痕亮线 */
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0 1px, rgba(255, 255, 255, 0.34) 1px 2px, transparent 3px) 0
+      var(--crimp-h) / 100% 5px no-repeat,
+    linear-gradient(0deg, rgba(0, 0, 0, 0.46) 0 1px, rgba(255, 255, 255, 0.26) 1px 2px, transparent 3px) 0
+      calc(100% - var(--crimp-h)) / 100% 5px no-repeat,
+    /* 上下封口精密金属压纹槽 */
+    repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.34) 0 1.2px,
+        rgba(255, 255, 255, 0.22) 1.2px 2.4px,
+        rgba(0, 0, 0, 0.08) 2.4px 4.6px
+      )
+      0 0 / 100% var(--crimp-h) no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.34) 0 1.2px,
+        rgba(255, 255, 255, 0.2) 1.2px 2.4px,
+        rgba(0, 0, 0, 0.08) 2.4px 4.6px
+      )
+      0 100% / 100% var(--crimp-h) no-repeat,
+    /* 袋身左右弧面体积边缘光与暗部转折 */
+    linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.36) 0%,
+        rgba(255, 255, 255, 0.24) 3.4%,
+        transparent 10%,
+        transparent 88%,
+        rgba(255, 255, 255, 0.12) 94.5%,
+        rgba(0, 0, 0, 0.44) 100%
+      )
+      0 50% / 100% calc(100% - 2 * var(--crimp-h)) no-repeat,
+    /* 极细拉丝镀铝膜纵纹 */
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.026) 0 1px, transparent 1px 3px),
+    /* 枕式鼓包中心金属高光与四角收紧暗角 */
+    radial-gradient(
+        78% 56% at calc(44% + var(--glint-x, 0) * 3%) 47%,
+        color-mix(in srgb, var(--pack-highlight) 58%, #ffffff) 0%,
+        color-mix(in srgb, var(--pack-color) 82%, var(--pack-highlight)) 34%,
+        var(--pack-color) 68%,
+        var(--pack-shadow) 100%
+      );
+  /* 含两侧 y=11.4% 激光 V 型易撕缺口的包装袋轮廓遮罩 */
+  mask:
+    conic-gradient(from 135deg at 50% 0, transparent, #000 1deg 89deg, transparent 90deg) 0 0 / var(--tooth-w)
+      calc(var(--tooth-w) / 2) repeat-x,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V5.6C100 8 97.6 7.6 97.6 10V10.6L95.3 11.4L97.6 12.2V90C97.6 92.4 100 92 100 94.4V100H0V94.4C0 92 2.4 92.4 2.4 90V12.2L4.7 11.4L2.4 10.6V10C2.4 7.6 0 8 0 5.6Z'/></svg>")
+      0 50% / 100% calc(100% - var(--tooth-w)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, transparent, #000 1deg 89deg, transparent 90deg) 0 100% /
+      var(--tooth-w) calc(var(--tooth-w) / 2) repeat-x;
+}
+
+.pouch-face.back {
+  transform: rotateY(180deg) translateZ(calc(var(--pack-depth) / 2));
+}
+
+.pouch-face::before,
+.pouch-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 随倾角游走的宽幅金属镜面反光带 */
+.pouch-face::before {
+  background: linear-gradient(
+    108deg,
+    transparent 16%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0.34) 36%,
+    rgba(255, 255, 255, 0.08) 44%,
+    transparent 56%
+  );
+  mask: linear-gradient(transparent 6%, #000 13% 87%, transparent 94%);
+  translate: calc(var(--glint-x, 0) * 6%) 0;
+  opacity: var(--glint-op, 0.82);
+  mix-blend-mode: soft-light;
+}
+
+.pouch-face::after {
+  background: var(--foil-shine, none) 0 0 / 100% 100%;
+  opacity: var(--shine-op, 0.88);
+  mask: linear-gradient(90deg, rgba(0, 0, 0, 0.45), #000 40% 60%, rgba(0, 0, 0, 0.45))
+    calc(var(--shine-pos, 50) * 1%) 0 / 250% 100%;
+}
+
+/* ---------- 12 段卷曲封条与金属撕裂断茬 ---------- */
+.tear-flap {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+
+.tear-flap.visible {
+  visibility: visible;
+}
+
+.strip-segment {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 0;
+}
+
+.strip-segment .front {
+  transform: translateZ(0.45px);
+}
+
+.pouch-face.foil-lining {
+  transform: rotateY(180deg) translateZ(0.45px);
+  background: linear-gradient(
+    97deg,
+    #dde4f0,
+    #ffffff 13%,
+    #c3cde0 27%,
+    #ffffff 45%,
+    #d5deed 59%,
+    #ffffff 77%,
+    #c9d4e6
+  );
+}
+
+.pouch-face.foil-lining::before,
+.pouch-face.foil-lining::after {
+  display: none;
+}
+
+.curl-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #080a16;
+  opacity: 0;
+}
+
+.lip-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  filter: drop-shadow(0 1.5px 1.4px rgba(0, 0, 0, 0.48));
+}
+
+.foil-lip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  clip-path: polygon(0 0);
+  background: linear-gradient(
+    100deg,
+    #f3f6fb,
+    #ffffff 14%,
+    #b8c2d6 28%,
+    #ffffff 43%,
+    #c5cfe2 58%,
+    #fcfdff 73%,
+    #b2bdd1 87%,
+    #eef1f7
+  );
+}
+.discovery-main {
+  background:
+    radial-gradient(ellipse at center, #fffbdf 4%, transparent 70%),
+    repeating-conic-gradient(from 5deg, #fff3c3 0 10deg, #ffecb0 10deg 20deg);
+  position: relative;
+  isolation: isolate;
+}
+.pack-top {
+  position: absolute;
+  z-index: 3;
+  inset: clamp(16px, 3vw, 40px) clamp(18px, 4vw, 58px) auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.pack-top > * {
+  pointer-events: auto;
+}
+.pack-top h1 {
+  font-size: clamp(22px, 2vw, 34px);
+  align-self: center;
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.foil-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(88%, 138svh);
+  aspect-ratio: 1000/550;
+  pointer-events: none;
+  transition:
+    opacity 0.38s,
+    scale 0.58s var(--ease);
+}
+.foil-orbit svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.planet {
+  position: absolute;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  translate: -50% -50%;
+  width: 14%;
+  left: 12%;
+  top: 50%;
+  animation: float-orbit 4.7s ease-in-out infinite alternate;
+}
+.planet:nth-child(2) {
+  left: 78%;
+  top: 19%;
+  animation-delay: -1.65s;
+  width: 13%;
+}
+.planet:nth-child(3) {
+  left: 85%;
+  top: 80%;
+  animation-delay: -0.7s;
+  width: 15%;
+}
+.planet:nth-child(4) {
+  left: 24%;
+  top: 87%;
+  animation-delay: -3.1s;
+  width: 11%;
+}
+@keyframes float-orbit {
+  from {
+    transform: translateY(-7%) rotate(-14deg);
+  }
+  to {
+    transform: translateY(8%) rotate(9deg);
+  }
+}
+.discovery-scene[data-state] .foil-orbit {
+  opacity: 0;
+  scale: 1.3;
+}
+.discovery-main:has([data-state='revealed']) {
+  background: radial-gradient(ellipse, #fffdf3, #fff1cb);
+}
+.discovery-scene [data-pack-status]:not(:empty) {
+  background: #fffbed;
+  padding: 9px 18px;
+  border-radius: 40px;
+  color: #352913;
+  box-shadow: 0 2px 0 #906c3740;
+}
+@media (max-aspect-ratio: 1/1) {
+  .foil-orbit {
+    width: 100%;
+    height: 68%;
+    max-height: 760px;
+  }
+  .planet {
+    width: 24%;
+    left: 11%;
+    top: 21%;
+  }
+  .planet:nth-child(2) {
+    width: 23%;
+    left: 83%;
+    top: 9%;
+  }
+  .planet:nth-child(3) {
+    width: 21%;
+    left: 89%;
+    top: 79%;
+  }
+  .planet:nth-child(4) {
+    width: 22%;
+    left: 17%;
+    top: 90%;
+  }
+  .foil-orbit svg {
+    transform: rotate(-55deg) scale(1.25);
+  }
+}
+@media (max-height: 550px) {
+  .pack-top h1 {
+    clip-path: inset(50%);
+  }
+}
+
+.speaker {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #fffd;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #1313150a;
+}
+.speaker svg {
+  width: 22px;
+}
+.speaker[aria-pressed='true'] .sound-off,
+.speaker[aria-pressed='false'] .sound-on {
+  display: none;
+}
+.discovery-scene {
+  --pack: #214ce1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: clip;
+  padding: 85px 2vw;
+  perspective: 1400px;
+}
+.discovery-scene [role='status'] {
+  position: absolute;
+  bottom: max(6svh, 26px);
+  font-size: 14px;
+  color: #575957;
+}
+.foil-pack {
+  grid-area: 1/1;
+  position: relative;
+  width: clamp(206px, min(61vw, 40svh), 332px);
+  aspect-ratio: 1/1.44;
+  --pack-depth: 0px;
+  --pack-w: 100%;
+  --tooth-w: 3.571%;
+  --crimp-h: 6.8%;
+  --pack-color: var(--pack);
+  --pack-highlight: color-mix(in srgb, var(--pack), white 21%);
+  --pack-shadow: color-mix(in srgb, var(--pack), black 14%);
+  color: white;
+  transform: rotateY(var(--tilt, 0deg)) rotateX(var(--pitch, 0deg)) rotateZ(calc(2.5deg + var(--lean, 0deg)));
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  animation: arrive 0.58s var(--ease);
+  container-type: inline-size;
+}
+.foil-pack:active {
+  cursor: grabbing;
+}
+.foil-pack > * {
+  pointer-events: none;
+}
+.foil-pack:before {
+  content: '';
+  position: absolute;
+  inset: -15px;
+  transform: translateZ(2px);
+}
+.foil-pack:after {
+  content: '';
+  position: absolute;
+  inset: auto 7% -11%;
+  height: 11%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #27213336, transparent 68%);
+  filter: blur(8px);
+  transform: rotateZ(-2.5deg) translateZ(-9px);
+}
+.foil-pack .pouch-face {
+  --tooth-w: 3.571%;
+  --shine-op: 0.23;
+}
+.tear-label,
+.pack-title,
+.pack-bottom {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  text-align: left;
+}
+.tear-label {
+  top: 7.6%;
+  font: 700 3.4cqw/1.3 var(--font-ui);
+  letter-spacing: 0.15em;
+}
+.pack-title {
+  top: 16%;
+  font: 700 15cqw/1 var(--font-ui);
+  letter-spacing: -0.09em;
+}
+.pack-title i {
+  font-weight: 400;
+  font-size: 0.72em;
+  letter-spacing: -0.06em;
+}
+.pack-bottom {
+  bottom: 9%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.6cqw;
+}
+.foil-pack .tear-flap {
+  visibility: visible;
+}
+.foil-pack .foil-jet {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px #ffcecc);
+  transform: translateZ(-1px);
+}
+.sprite,
+.trading-card .sprite {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  filter: drop-shadow(1px 10px 5px #18163240);
+  pointer-events: none;
+}
+.foil-pack .sprite {
+  top: 56%;
+  width: 97%;
+  transform: rotate(-9deg);
+  transition: transform 0.24s var(--ease);
+}
+.sprite img,
+.trading-card .sprite img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.5) contrast(1.05);
+}
+.sprite i {
+  position: absolute;
+  translate: -50% -50%;
+  display: block;
+}
+.sprite .eye {
+  height: 10.2%;
+  background:
+    radial-gradient(circle at 32% 23%, white 0 10%, transparent 14%),
+    radial-gradient(circle at 64% 79%, #bbb 0 4%, transparent 10%),
+    linear-gradient(135deg, #53405e, #100b1c 49%);
+  border-radius: 50%;
+  animation: blink 5s 1.8s infinite;
+}
+.sprite .eye:after {
+  content: '';
+  position: absolute;
+  top: 71%;
+  left: -74%;
+  width: 100%;
+  height: 42%;
+  border-radius: 50%;
+  background: #ff567483;
+  filter: blur(2px);
+}
+.sprite .eye.right:after {
+  left: 74%;
+}
+.sprite .smile {
+  height: 4%;
+  border: solid #1e1327;
+  border-width: 0 0.95cqw 1.15cqw;
+  border-radius: 0 0 60% 60% / 0 0 90% 90%;
+}
+.foil-pack[data-tension] .sprite {
+  transform: rotate(6deg) scale(1.02, 0.94);
+}
+[data-tension] .eye {
+  animation: none;
+  background: none;
+  border-right: 1.5cqw solid #241334;
+  border-top: 1.5cqw solid #241334;
+  rotate: 45deg;
+  height: 6.8%;
+  border-radius: 18%;
+}
+[data-tension] .eye.right {
+  rotate: 225deg;
+}
+[data-tension] .smile {
+  rotate: 180deg;
+}
+[data-tension] .sprite:after {
+  content: '';
+  position: absolute;
+  width: 6%;
+  height: 8%;
+  left: 62%;
+  top: 31%;
+  background: radial-gradient(circle at 38% 62%, white, #4ed3ff 46%, #256fd9);
+  border-radius: 80% 0 80% 65%;
+  transform: rotate(-23deg);
+}
+[data-state] .foil-pack {
+  pointer-events: none;
+}
+[data-state] .foil-pack .tear-flap {
+  animation: fly-strip 0.57s cubic-bezier(0.18, 0.6, 0.52, 1) both;
+}
+[data-state] [data-wrapper] {
+  animation: fall 0.63s ease-in both;
+}
+[data-state] .foil-pack:after {
+  opacity: 0;
+}
+[data-state] .foil-jet {
+  animation: jet-out 0.42s ease-in both;
+}
+@keyframes jet-out {
+  to {
+    transform: translateY(-95%);
+    opacity: 0;
+  }
+}
+@keyframes fly-strip {
+  to {
+    transform: translate3d(calc(var(--dir) * 90vw), -78vh, 200px) rotateZ(calc(var(--dir) * 147deg));
+  }
+}
+@keyframes fall {
+  15% {
+    transform: translateY(-3%) rotate(3deg);
+  }
+  to {
+    transform: translateY(120vh) rotate(-31deg);
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(22%) rotateY(-60deg) rotate(-12deg) scale(0.76);
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  0%,
+  4%,
+  100% {
+    scale: 1;
+  }
+  2% {
+    scale: 1 0.06;
+  }
+}
+.confetti {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.discovery-pull {
+  grid-area: 1 / 1;
+  width: min(100%, 1390px);
+  min-width: 0;
+  display: grid;
+  gap: 68px;
+  justify-items: center;
+  padding-top: 42px;
+}
+.hand {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.7%;
+  width: 100%;
+  perspective: 1100px;
+}
+.trading-card {
+  position: relative;
+  aspect-ratio: 0.71;
+  min-width: 0;
+  width: 100%;
+  border-radius: 6%;
+  container-type: inline-size;
+  rotate: calc((var(--order) - 2) * 3deg);
+  box-shadow: 0 18px 20px -10px #19193538;
+  transition:
+    translate 0.28s var(--ease),
+    rotate 0.28s var(--ease);
+  animation: deal-card 0.68s calc(var(--order) * 85ms) cubic-bezier(0.16, 0.82, 0.25, 1.12) backwards;
+}
+.trading-card:focus:not(:focus-visible) {
+  outline: none;
+}
+.trading-card:is(:hover, :focus-visible, [aria-pressed='true']) {
+  translate: 0 -18px;
+  rotate: 0deg;
+  z-index: 1;
+}
+.trading-card[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 14px);
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.trading-card .holo-card {
+  width: 100%;
+}
+.trading-card .discovery-face {
+  height: 100%;
+  width: 100%;
+  border-radius: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5cqw;
+  padding: 5%;
+  background: linear-gradient(130deg, hsl(var(--h) 86% 92%), hsl(var(--h) 81% 81%));
+  box-shadow:
+    inset 1px 2px 1px #fffc,
+    inset -2px -3px 2px #06080c29;
+  color: #141725;
+  text-align: left;
+}
+.trading-card .portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 5%;
+  background:
+    radial-gradient(ellipse at 50% 75%, hsl(var(--h) 94% 80%), transparent 65%),
+    repeating-conic-gradient(from 30deg, #fff2 0deg 9deg, transparent 9deg 18deg), hsl(var(--h) 79% 55%);
+  box-shadow: inset 0 0 24px #36344f30;
+}
+.trading-card .sprite .eye {
+  border-radius: 50%;
+}
+.trading-card .sprite .smile {
+  border-width: 0 0.75cqw 1cqw;
+  border-radius: 0 0 55% 55% / 0 0 90% 90%;
+}
+.trading-card .sprite {
+  width: 111%;
+  transform: rotate(-7deg);
+  transition: transform 0.35s var(--ease);
+}
+.trading-card:hover .sprite {
+  transform: rotate(2deg) scale(1.04);
+}
+.trading-card .holo-card__rotator {
+  box-shadow: 0 12px 30px -11px #20212b47;
+}
+.trading-card:nth-child(2n) .portrait {
+  background:
+    radial-gradient(ellipse at 34% 12%, #fff7, transparent 45%),
+    repeating-radial-gradient(ellipse at 50% 120%, transparent 0 7%, #fff2 7.3% 7.6%),
+    linear-gradient(140deg, hsl(var(--h) 80% 65%), hsl(calc(var(--h) + 33) 82% 42%));
+}
+.trading-card:nth-child(3) .portrait,
+.trading-card:nth-child(5) .portrait {
+  background:
+    radial-gradient(circle, #fff9 0 0.55px, transparent 1px) 0 0 / 8px 11px,
+    radial-gradient(circle, #fff 0 0.5px, transparent 1px) 3px 0 / 27px 18px,
+    radial-gradient(ellipse at 50% 65%, hsl(var(--h) 76% 65%), hsl(calc(var(--h) + 58) 71% 24%));
+}
+.trading-card:nth-child(5) .discovery-face {
+  background: linear-gradient(130deg, #503ca1, #111f54);
+  color: #fff;
+}
+.trading-card .discovery-face:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, #f4ffff45 26%, #fff1 33%, transparent 39%) -60%
+    50%/210% 100%;
+  mix-blend-mode: overlay;
+  animation: foil-pass 1.2s calc(0.32s + var(--order) * 100ms) both;
+}
+@keyframes foil-pass {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 8% 50%;
+  }
+}
+.discovery-face strong {
+  font-size: clamp(10px, 9cqw, 21px);
+  line-height: 1.15;
+}
+.discovery-face > span:last-child {
+  font: max(8px, 6cqw)/1.3 var(--font-mono);
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid #12142044;
+  padding-top: 4cqw;
+}
+.discovery-controls {
+  animation: show-controls 0.3s 0.7s backwards;
+}
+@keyframes show-controls {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.discovery-controls,
+.discovery-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 14px;
+}
+.discovery-controls label {
+  gap: 8px;
+}
+.discovery-controls select {
+  font: inherit;
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 44px;
+  background: #ffffff85;
+  border: 1px solid #cecdc6;
+  color: var(--ink);
+}
+.discovery-controls button {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@keyframes deal-card {
+  from {
+    transform: translate(calc((2 - var(--order)) * 100%), -30%) rotateY(92deg) rotateZ(-18deg) scale(0.68);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-width: 790px) {
+  .discovery-scene {
+    padding-inline: 12px;
+    min-height: 100svh;
+    padding-block: 90px;
+  }
+  .discovery-pull {
+    gap: 32px;
+    padding-top: 10px;
+  }
+  .hand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 4%;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+  }
+  .trading-card {
+    width: 29%;
+  }
+  .trading-card:is(:hover, :focus-visible, [aria-pressed='true']) {
+    translate: 0 -7px;
+  }
+  .trading-card[aria-pressed='true']::after {
+    top: calc(100% + 6px);
+  }
+  .discovery-controls {
+    gap: 10px;
+  }
+  .discovery-controls label {
+    font-size: 13px;
+  }
+  .discovery-controls button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trading-card .holo-card__rotator,
+  .trading-card .holo-card__translater {
+    transform: none !important;
+  }
+  .trading-card:is(:hover, :focus-visible, [aria-pressed='true']) {
+    translate: none;
+    rotate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state] .foil-pack {
+    visibility: hidden;
+  }
+  .foil-pack,
+  .foil-pack .sprite {
+    transform: none;
+  }
+}
