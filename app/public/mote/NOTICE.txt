@@ -1,0 +1,3 @@
+Mote · NLQH Lab standalone playable demo.
+Copyright NLQH Mote project. This directory contains the browser delivery build only; the separately maintained Mote development repository and reference material are not included.
+The standalone Mote runtime is not part of the NLQH Lab site's AGPL source. No separate Mote redistribution license is stated by this demo. Existing NLQH Lab and third-party license terms remain unchanged. Client runtime is publicly viewable by visitors.

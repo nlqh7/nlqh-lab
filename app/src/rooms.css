@@ -620,3 +620,31 @@ a:hover .play-art i:last-child {
     font-size: 12px;
   }
 }
+
+/* Mote: the cat mark is from the project's own runtime. */
+.game-options .mote-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.36;
+  container-type: inline-size;
+  background: #eaeaea;
+  overflow: hidden;
+}
+.game-options .mote-art em {
+  color: #23211d;
+  font-size: 18cqw;
+}
+.mote-art svg {
+  width: 43%;
+  margin: 11% 0 0 9%;
+  transform: rotate(-10deg);
+}
+@media (min-width: 1080px) {
+  .game-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 730px) {
+  .game-options .mote-art { aspect-ratio: 1.85; }
+  .game-options .mote-art em { font-size: 13cqw; }
+  .mote-art svg { width: 34%; }
+}

@@ -103,6 +103,7 @@ export function setupTimer(root) {
 
 export function gamesPage(stamp) {
   return `<section class="game-options">
+    <a href="/mote/index.html#play"><span class="mote-art" aria-hidden="true"><em>Mote</em><svg viewBox="0 0 44 44" fill="none"><path fill="#09090e" stroke="#faf9f3" stroke-width="2.2" d="M4 24Q2 11 6 4Q8 0 18 12Q22 11 26 12Q36 1 38 5Q41 13 39 24Q40 38 22 40Q4 39 4 24Z"/><g fill="#0c0a0b" stroke="#ffca48" stroke-width="2.1"><ellipse cx="15" cy="26" rx="3.6" ry="4.2"/><ellipse cx="29" cy="26" rx="3.6" ry="4.2"/></g></svg></span><strong>Mote 微灵 <span aria-hidden="true">↗</span></strong></a>
     <a href="#/games/match"><span class="play-art" aria-hidden="true"><em>Pairs</em>${['ielts', 'games', 'ielts'].map((k) => `<i>${stamp(k)}</i>`).join('')}</span><strong>翻牌配对 <span>↗</span></strong></a>
     <a href="#/games/firefly"><span class="night" aria-hidden="true"><em>Fireflies</em><i class="firefly-warm"></i></span><strong>萤火互动 <span>↗</span></strong></a>
   </section>`;

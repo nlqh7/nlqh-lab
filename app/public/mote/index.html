@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mote · 微灵</title>
+<link rel="icon" type="image/svg+xml" href="/lab.svg">
+<link rel="stylesheet" href="runtime/style.css">
+<body data-view="home">
+<header>
+  <a class="brand" href="#home" aria-label="Mote home"><span id="mark"></span>Mote cursor</a>
+  <div id="models" role="group" aria-label="Cat model">
+    <button data-model="05" aria-pressed="true">05</button>
+    <button data-model="softstep" aria-pressed="false" title="Experimental mesh · B to switch">SoftStep</button>
+    <button data-model="compare" aria-pressed="false">Compare</button>
+  </div>
+  <nav aria-label="Pages">
+    <a class="tab" href="#play" id="playTab">Play</a>
+    <a class="tab" href="#sheet" id="sheetTab">Sprite sheet</a>
+    <button id="theme" class="plain" aria-label="Switch theme" title="Switch theme"><i></i></button>
+    <button id="size" class="plain" title="Switch cursor size">Auto</button>
+    <button id="freeze" class="plain" title="Pause cursor (Esc)" aria-label="Pause cursor"></button>
+    <div id="coats" aria-label="Coats">
+      <button class="coat" data-coat="black" aria-label="Black cat" title="Black cat"></button>
+      <button class="coat" data-coat="ginger" aria-label="Ginger tabby" title="Ginger tabby"></button>
+    </div>
+  </nav>
+</header>
+<main id="home">
+  <article>
+    <h1>A little cat for<br>your cursor.</h1>
+    <p>Meet Mote. Move your pointer and watch those little paws catch up. Click to play, or hold still for a catnap.</p>
+    <div class="card">
+      <h2>Mote <small>微灵</small></h2>
+      <ul><li>Walk, run and chase a ball of yarn</li><li>Try two coats and three sizes</li><li>Explore all 16 motions, frame by frame</li></ul>
+      <div class="cta"><a href="#play">Playground <span>↗</span></a><a href="#sheet">Sprite sheet</a></div>
+      <small><a class="lab-return" href="/#/games">← NLQH Lab</a> · Mouse or touch</small>
+    </div>
+  </article>
+  <a id="hero" href="#play" aria-label="Open playground"><canvas></canvas></a>
+</main>
+<main id="play" hidden>
+  <button id="yarn" aria-label="Drag yarn" title="Drag yarn">
+    <svg viewBox="0 0 82 58" fill="none" stroke="#f9f8f4" stroke-width="2.6" stroke-linecap="round">
+      <path d="M22 41Q39 56 49 46T76 48" stroke-width="7"/>
+      <path d="M22 41Q39 56 49 46T76 48" stroke="#e8af32"/>
+      <circle cx="24" cy="25" r="21" fill="#f3bd43"/>
+      <g stroke="#b88021" stroke-width="1.45">
+        <path d="M8 19Q26 20 31 8M6 24Q24 25 35 10M9 29Q26 29 38 14M10 34Q32 32 41 19M18 18L13 12M22 16L17 10M26 13L21 7M32 27L41 33M28 30L38 38M23 32L33 41M18 33L26 43"/>
+      </g>
+    </svg>
+  </button>
+  <button id="file" class="file" title="Double click to open">
+    <svg viewBox="0 0 52 62"><path d="M6 1H32L48 17V59Q48 61 46 61H6Q4 61 4 59V3Q4 1 6 1Z" fill="#fff" stroke="#bcbcc0"/><path d="M32 1V17H48" fill="#ecebef" stroke="#bcbcc0"/><path stroke="#cccdd3" stroke-width="2" d="M11 24h29m-29 5h26m-26 5h27m-27 5h17"/><text x="26" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#85858c">TXT</text></svg>
+    <span>meow.txt</span>
+  </button>
+  <div id="menu" hidden role="menu" aria-label="File actions"></div>
+  <div id="moves" aria-label="Try a motion"></div>
+  <div id="meter" aria-hidden="true">
+    <span class="meter-fill" aria-hidden="true"></span>
+    <svg class="meter-speaker" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="speaker-body" d="M4 9h4l4-3.5v13L8 15H4z"/>
+      <path class="speaker-wave" d="M15 9.1a4.3 4.3 0 0 1 0 5.8"/>
+      <path class="speaker-wide" d="M18.2 6.3a8.5 8.5 0 0 1 0 11.4"/>
+      <path class="speaker-off" d="m15.4 9.4 5.2 5.2m0-5.2-5.2 5.2"/>
+    </svg>
+    <input type="range" id="volume" aria-label="Demo volume" aria-orientation="vertical" min="0" max="100" step="1" value="50" disabled>
+  </div>
+</main>
+<main id="sheet" hidden>
+  <div id="studio">
+    <canvas id="view" aria-label="Selected motion"></canvas>
+    <div id="panel">
+      <div id="clips"></div>
+      <div id="transport">
+        <button id="prev" aria-label="Previous frame">‹</button>
+        <button id="pause" aria-label="Pause"></button>
+        <button id="next" aria-label="Next frame">›</button><output id="count"></output>
+      </div>
+      <input type="range" min="0" max="15" value="0" id="scrub" aria-label="Frame">
+      <div id="options">
+        <div id="dirs" aria-label="Direction"></div>
+        <div><div id="rates"></div><button id="bones" aria-pressed="false">Show bones</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="rows"></div>
+</main>
+<canvas id="stage" aria-label="Mote"></canvas><span id="point" aria-hidden="true"></span>
+<dialog id="note"><form method="dialog"><strong>meow.txt</strong><button aria-label="Close">×</button></form>
+<textarea aria-label="Note" spellcheck="false">Mote’s list
+
+Find the sunny spot.
+Catch that thread.
+One more nap.</textarea></dialog>
+<script src="runtime/pose.js"></script>
+<script src="runtime/ink.js"></script>
+<script src="runtime/follow.js"></script>
+<script src="runtime/app.js"></script>
+</body></html>
