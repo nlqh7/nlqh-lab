@@ -28,7 +28,7 @@ export const topics = [
     slug: 'discover',
     zh: '拆一包',
     categories: ['互动'],
-    short: '随机拆出五张站内闪卡',
+    short: '随机发现站内作品、历史名人与游戏',
     keywords: '抽卡 箔面 cards-css 全息 卡包',
   },
   {

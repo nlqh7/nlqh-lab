@@ -819,3 +819,42 @@
     transform: none;
   }
 }
+
+/* Three compact collections; one card occupies the same focal position as the unopened foil. */
+.draw-pools{position:absolute;z-index:4;top:clamp(78px,11svh,105px);left:50%;transform:translateX(-50%);display:flex;gap:4px;white-space:nowrap;padding:4px;border:1px solid #9c774d36;border-radius:999px;background:#fff9e9;box-shadow:0 3px 12px #3e2b1610}
+.draw-pools button{padding:9px 16px;border-radius:999px;font:600 14px/1.3 var(--font-ui);color:#5e4936;min-height:38px;transition:background-color .18s,color .18s}
+.draw-pools button[aria-pressed=true]{background:#28251f;color:#fff8e9}
+.draw-pools button:focus-visible,.trading-card:focus-visible,.draw-again:focus-visible{outline:2px solid #2458cf;outline-offset:3px}
+.discovery-scene .discovery-pull{padding-top:68px;gap:24px}
+.hand{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);max-width:100%;width:100%;flex-wrap:nowrap}
+.hand .trading-card{display:block;flex:0 1 252px;max-width:min(31%,252px);width:100%;rotate:calc((var(--order) - var(--center))*4deg);text-decoration:none;cursor:pointer}
+.hand[data-count="1"] .trading-card{max-width:min(79vw,286px);flex-basis:286px;rotate:0deg}
+.hand[data-count="2"] .trading-card{max-width:min(42%,266px);flex-basis:266px}
+.hand .trading-card:is(:hover,:focus-visible){translate:0 -9px;rotate:0deg}
+.hand .trading-card .discovery-face{gap:3cqw;padding:5%;min-height:100%;justify-content:space-between}
+.hand .trading-card[data-pool="people"] .discovery-face{background:#eee2c8;color:#36281f;box-shadow:inset 0 0 0 1px #54402b44}
+.hand .trading-card[data-pool="people"] .portrait{background:#bdae93;box-shadow:none;aspect-ratio:1.05;isolation:isolate}
+.archive-portrait{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%;filter:none}
+.hand .trading-card[data-pool="games"] .portrait{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,hsl(var(--h) 54% 55%),hsl(var(--h) 45% 20%));color:#fff5df}
+.game-mark{width:80%;height:80%;filter:drop-shadow(0 6px 10px #0003)}
+.draw-copy{display:grid;gap:2cqw;min-width:0;line-height:1.12}
+.draw-copy strong{font-size:clamp(12px,8cqw,23px);overflow-wrap:anywhere}
+.draw-copy small{font:600 4.8cqw/1.18 var(--font-ui);opacity:.75;overflow-wrap:anywhere}
+.draw-copy .draw-detail{font:500 4.9cqw/1.2 var(--font-ui);opacity:.85}
+.hand .discovery-face > span:last-child{font-size:5cqw;padding-top:2cqw}
+.draw-again{padding:11px 22px;border-radius:99px;background:#25231f;color:#fff8e9;min-height:44px;text-decoration:none!important;font-weight:650;display:inline-flex;gap:12px;align-items:center}
+.draw-again:hover{background:#4f3a28}
+@media (max-width:790px){.draw-pools{top:65px}.draw-pools button{padding:8px 12px;font-size:13px}.discovery-scene .discovery-pull{padding-top:82px;gap:22px}.hand{gap:9px}.hand .trading-card{max-width:31%}.hand[data-count="1"] .trading-card{max-width:min(73vw,260px)}.hand[data-count="2"] .trading-card{max-width:44%}.hand .draw-copy strong{font-size:8.5cqw}.discovery-controls .draw-again{width:auto}.discovery-scene [role=status]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.hand .trading-card:is(:hover,:focus-visible){translate:none;rotate:0deg}}
+
+/* The holo library resets its content descendants; keep card layout bounded by the card, not the image's intrinsic pixels. */
+.hand .trading-card .holo-card__content{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.hand .trading-card .discovery-face{min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:3cqw}
+.hand .trading-card .portrait{flex:1 1 0;min-height:0;min-width:0;width:100%;aspect-ratio:auto;position:relative}
+.hand .trading-card .portrait .archive-portrait{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 28%}
+.hand .trading-card .portrait .game-mark{display:block;width:80%;height:80%;max-width:80%;max-height:80%}
+.hand .trading-card .draw-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8cqw;min-width:0;flex:0 0 auto}
+.hand .trading-card .draw-copy>strong,.hand .trading-card .draw-copy>small,.hand .trading-card .draw-copy>.draw-detail{display:block;min-width:0;line-height:1.15;overflow-wrap:anywhere}
+.hand .trading-card .discovery-face>span:last-child{display:flex;flex:0 0 auto;justify-content:space-between;margin-top:0}
+.hand .trading-card .draw-copy>small{font-size:4.8cqw}
+@media (max-width:790px){.hand[data-count="3"]{flex-wrap:wrap;max-width:480px;gap:13px 9px}.hand[data-count="3"] .trading-card{max-width:44%;flex-basis:44%}.hand[data-count="3"] .trading-card .draw-copy>strong{font-size:8.4cqw}.discovery-scene:has(.hand[data-count="3"]){padding-bottom:105px}}

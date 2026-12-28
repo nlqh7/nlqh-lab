@@ -1,0 +1,50 @@
+[
+  {
+    "file": "person-1.png",
+    "artist": "Antoine Claudet",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png"
+  },
+  {
+    "file": "person-2.jpg",
+    "artist": "Godfrey Kneller",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg"
+  },
+  {
+    "file": "person-3.jpg",
+    "artist": "Henri Manuel",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg"
+  },
+  {
+    "file": "person-4.png",
+    "artist": "Attributed to Francesco Melzi",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_(colour_correction).png"
+  },
+  {
+    "file": "person-5.jpg",
+    "artist": "Charles_Darwin_seated.jpg : Henry Maull (1829–1914) and John Fox (1832–1907) (Maull & Fox) [ 3 ] derivative work: Bea o",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg"
+  },
+  {
+    "file": "person-6.jpg",
+    "artist": "Justus Sustermans",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff"
+  },
+  {
+    "file": "person-7.jpg",
+    "artist": "Cassandra Austen",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg"
+  },
+  {
+    "file": "person-8.jpg",
+    "artist": "Attributed to John Taylor",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg"
+  }
+]

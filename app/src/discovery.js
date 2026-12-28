@@ -2,6 +2,8 @@ import './discovery.css';
 import { visibleTopics } from './catalog.js';
 import { makeSeal } from './pack-seal.js';
 import { createSoundController } from './pack-audio.js';
+import { people, games } from './discovery-pools.js';
+import { drawDeck } from './draw-engine.js';
 
 const foils = {
   holo: '全息',
@@ -121,6 +123,7 @@ export function discoveryPage() {
      <button class="speaker" type="button" aria-label="音效"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path fill="currentColor" d="M3 10h3l5-4v12l-5-4H3z"/><path class="sound-on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="sound-off" d="m15 10 5 5m0-5-5 5"/></svg></button>
    </header>
    <section class="discovery-scene" data-pack-stage aria-label="闪卡包">
+    <nav class="draw-pools" aria-label="卡池"><button type="button" data-pool="lab" aria-pressed="true">站内探索</button><button type="button" data-pool="people" aria-pressed="false">历史名人</button><button type="button" data-pool="games" aria-pressed="false">游戏</button></nav>
     <div class="foil-orbit" aria-hidden="true">
        ${['sprout', 'helios', 'mochi', 'saturn'].map((id) => `<span class="planet">${sprite(id)}</span>`).join('')}
        <svg viewBox="0 0 1000 550" fill="none" stroke="#6b4829" stroke-width="2.4" stroke-linecap="round">
@@ -135,7 +138,7 @@ export function discoveryPage() {
         <span class="tear-label">撕开 ⟶</span>
         <span class="pack-title">NLQH <i>Lab</i></span>
         ${sprite('mascot')}
-        <span class="pack-bottom">收藏与作品 <span>5 张闪卡</span></span>
+        <span class="pack-bottom"><span data-pool-caption>收藏与作品</span><span>随机闪卡</span></span>
         <i class="foil-lip"></i>
       </span>
       <span class="tear-flap" aria-hidden="true"></span>
@@ -143,11 +146,7 @@ export function discoveryPage() {
       <div class="discovery-pull" data-pull hidden>
         <div class="hand" data-card-slot></div>
         <div class="discovery-controls">
-          <a class="tool-action" data-pull-link></a>
-          <label>闪卡材质<select aria-label="闪卡材质">${Object.entries(foils)
-            .map(([id, name]) => `<option value="${id}">${name}</option>`)
-            .join('')}</select></label>
-          <button type="button" data-pack-reset>再拆一包 ↻</button>
+          <button class="draw-again" type="button" data-pack-reset>再拆一包 <span aria-hidden="true">↻</span></button>
         </div>
       </div>
       <p role="status" data-pack-status>横向拖动封口，或点按卡包</p>
@@ -160,16 +159,14 @@ export function setupDiscovery(root) {
   const opener = stage.querySelector('[data-pack-open]');
   const pull = stage.querySelector('[data-pull]');
   const hand = stage.querySelector('[data-card-slot]');
-  const link = stage.querySelector('[data-pull-link]');
   const status = stage.querySelector('[data-pack-status]');
-  const select = stage.querySelector('select');
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const library = Promise.all([import('@kongyo2/cards-css'), import('@kongyo2/cards-css/styles.css')])
     .then(([mod]) => mod.createHoloCard)
     .catch(() => null);
   let cards = [],
-    active,
-    lastDraw,
+    pool = 'lab',
+    lastDraw = {},
     opening = false,
     departed = false;
   const sound = createSoundController();
@@ -183,81 +180,61 @@ export function setupDiscovery(root) {
     syncSound();
   };
   const colors = ['#204ddb', '#05876d', '#d43474', '#6430c6', '#ef6329'];
-  let color = 0;
   function clear() {
     cards.forEach((card) => card.holo?.destroy());
     cards = [];
     hand.replaceChildren();
   }
 
-  function choose(card) {
-    active = card;
-    cards.forEach((item) => item.button.setAttribute('aria-pressed', String(item === card)));
-    link.href = card.href;
-    link.textContent = `打开${card.title} →`;
-    select.value = card.foil;
-    status.textContent = card.holo ? '' : '闪卡特效加载失败，仍可打开工具。';
-    select.parentElement.hidden = !card.holo;
-  }
-  select.onchange = () => {
-    active.foil = select.value;
-    active.holo.setEffect(active.foil);
-    active.button.querySelector('.material').textContent = foils[active.foil];
-    if (!quiet.matches)
-      active.button.animate([{ rotate: 'y -18deg' }, { rotate: 'y 12deg' }, { rotate: 'y 0deg' }], {
-        duration: 460,
-      });
+  const pools = {
+    lab: { title: '收藏与作品', color: '#214ce1', cards: picks.map(([art,title,href])=>({id:href,art,title,href})) },
+    people: { title: '历史名人', color: '#80552f', cards: people },
+    games: { title: '游戏发现', color: '#28675c', cards: games },
   };
-
+  // Original symbolic artwork, not copied cover art from the game stores.
+  const marks = {
+    farm:'<path d="M18 73h84M46 73V36l20-15 20 15v37M59 73V52h14v21M13 62q12-19 24 0M23 49v24"/>',
+    world:'<path d="m14 69 22-29 20 15 22-34 29 48ZM20 69h85M78 21v48M61 50l17 19"/><circle cx="27" cy="24" r="7"/>',
+    factory:'<path d="M17 76V41l25 15V35l25 15V28l24 14v34ZM17 76h90M29 64h8m20 0h8m20 0h8"/>',
+    action:'<path d="M58 12 39 48l17 4-6 27 31-40-20-4Z"/><circle cx="60" cy="45" r="34" opacity=".35"/>',
+    cards:'<rect x="30" y="19" width="47" height="63" rx="6" transform="rotate(-13 54 51)"/><rect x="48" y="15" width="47" height="63" rx="6" transform="rotate(11 72 46)"/><path d="m71 31 12 15-12 15-12-15Z"/>',
+    portal:'<ellipse cx="36" cy="45" rx="16" ry="31"/><ellipse cx="86" cy="45" rx="16" ry="31"/><path d="M46 45h30m-8-7 8 7-8 7"/>',
+    mountain:'<path d="m13 75 36-59 31 46 15-22 13 35ZM35 39l14-23 18 27-15-5-8 7Z"/>',
+    cave:'<path d="M15 76V47Q15 13 60 13t45 34v29M33 76V50q0-27 27-27t27 27v26M13 76h94"/><path d="M43 59h34M60 46v26"/>',
+    orbit:'<circle cx="60" cy="46" r="19"/><ellipse cx="60" cy="46" rx="47" ry="16" transform="rotate(-27 60 46)"/><circle cx="95" cy="23" r="5"/>',
+  };
   function deal(createHoloCard) {
+    const deck = drawDeck(pools[pool].cards, lastDraw[pool]);
+    lastDraw[pool] = deck[0].id;
+    hand.dataset.count = String(deck.length);
     const effects = shuffle(Object.keys(foils));
-    // Deal one action per illustration so no single topic fills the pack.
-    const groups = picks.reduce((pool, pick) => {
-      (pool[pick[0]] ??= []).push(pick);
-      return pool;
-    }, {});
-    const deck = shuffle(Object.values(groups)).slice(0, 5).map(sample);
-    if (deck[2][1] === lastDraw) [deck[1], deck[2]] = [deck[2], deck[1]];
-    lastDraw = deck[2][1];
     const spirits = shuffle(Object.keys(anchors).slice(1));
-    const hues = shuffle([16, 43, 162, 212, 258, 310]);
-    cards = deck.map(([art, title, href], index) => {
+    const hues = shuffle([16,43,162,212,258,310]);
+    cards = deck.map((item, index) => {
       const foil = effects[index];
-      const button = document.createElement('button');
-      button.type = 'button';
+      const button = document.createElement('a');
+      button.href = item.href;
+      if (item.href.startsWith('https://')) { button.target = '_blank'; button.rel = 'noopener noreferrer'; }
       button.className = 'trading-card';
+      button.dataset.drawId = item.id;
+      button.dataset.pool = pool;
       button.style.setProperty('--order', index);
-      button.setAttribute('aria-label', title);
+      button.style.setProperty('--center', (deck.length - 1) / 2);
+      button.setAttribute('aria-label', `${item.title}${button.target ? '（新窗口打开）' : ''}`);
       const face = document.createElement('div');
       face.className = 'discovery-face';
-      face.style.setProperty('--h', hues[index]);
-      face.innerHTML = `<div class="portrait">${sprite(spirits[index])}</div><strong>${title}</strong>
-        <span>NLQH <span class="material">${foils[foil]}</span></span>`;
-      button.addEventListener('animationend', (event) => {
-        if (event.target === button) sound.play('cardLand', index);
-      });
-      const holo = createHoloCard?.({
-        content: face,
-        effect: foil,
-        aspectRatio: 0.71,
-        gyroscope: false,
-        interactive: !quiet.matches,
-        depth: quiet.matches ? false : { shadow: 0.12 },
-        textureSeed: 317 + index,
-        visual: { shineOpacity: 0.77, glareOpacity: 0.4 },
-        showcase: !quiet.matches && { delay: 700 + index * 90, duration: 850, intensity: 12 },
-      });
+      face.style.setProperty('--h', pool === 'people' ? [31,28,39][index%3] : hues[index]);
+      const artwork = pool === 'people' ? `<img class="archive-portrait" src="${item.image}" alt="" draggable="false">` : pool === 'games' ? `<svg class="game-mark" viewBox="0 0 120 94" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${marks[item.art] ?? marks.world}</svg>` : sprite(spirits[index]);
+      face.innerHTML = `<div class="portrait">${artwork}</div><div class="draw-copy"><strong>${item.title}</strong>${item.subtitle ? `<small>${item.subtitle}</small>` : ''}${item.detail ? `<span class="draw-detail">${item.detail}</span>` : ''}</div><span>${pool === 'people' ? '人物档案' : pool === 'games' ? 'STEAM' : 'NLQH'}<span aria-hidden="true">↗</span></span>`;
+      button.addEventListener('animationend', event => { if(event.target===button) sound.play('cardLand',index); });
+      const holo=createHoloCard?.({content:face,effect:foil,aspectRatio:0.71,gyroscope:false,interactive:!quiet.matches,depth:quiet.matches?false:{shadow:0.12},textureSeed:317+index,visual:{shineOpacity:pool==='people'?.24:.62,glareOpacity:pool==='people'?.12:.3},showcase:false});
       button.append(holo?.element ?? face);
       hand.append(button);
-      const card = { button, href, title, foil, holo };
-      button.onclick = () => {
-        choose(card);
-        sound.play('click');
-      };
-      return card;
+      button.addEventListener('click',()=>sound.play('click'));
+      return { button, holo };
     });
-    choose(cards[2]);
-    cards[2].button.focus({ preventScroll: true });
+    status.textContent = deck.length > 1 ? `这次抽到 ${deck.length} 张` : '';
+    cards[0].button.focus({preventScroll:true});
   }
 
   function burst() {
@@ -295,13 +272,14 @@ export function setupDiscovery(root) {
     pull.hidden = false;
     stage.dataset.state = 'revealed';
     deal(create);
-    burst();
+    if (cards.length > 1) burst();
     opening = false;
   }
   const seal = makeSeal(opener, sound, quiet, openPack);
-  stage.querySelector('[data-pack-reset]').onclick = () => {
+  function resetPack() {
     clear();
-    stage.style.setProperty('--pack', colors[++color % colors.length]);
+    stage.style.setProperty('--pack', pools[pool].color);
+    stage.querySelector('[data-pool-caption]').textContent=pools[pool].title;
     seal.reset();
     opener.disabled = false;
     opener.removeAttribute('aria-disabled');
@@ -310,7 +288,15 @@ export function setupDiscovery(root) {
     delete stage.dataset.state;
     status.textContent = '横向拖动封口，或点按卡包';
     opener.focus({ preventScroll: true });
-  };
+  }
+  stage.querySelector('[data-pack-reset]').onclick=resetPack;
+  stage.querySelectorAll('[data-pool]').forEach(button=>button.onclick=()=>{
+    if(opening || pool===button.dataset.pool)return;
+    pool=button.dataset.pool;
+    stage.querySelectorAll('[data-pool]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    resetPack();
+    button.focus({preventScroll:true});
+  });
   return () => {
     departed = true;
     seal.destroy();
