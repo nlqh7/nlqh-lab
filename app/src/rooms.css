@@ -487,28 +487,60 @@ a:hover .play-art i:last-child {
   border-radius: 30px;
 }
 .board button {
-  background: #193994 url(/eclipse.svg) center/contain no-repeat;
-  box-shadow:
-    inset 0 0 0 4px #193994,
-    inset 0 0 0 5px #d6eaff9c;
-  transition: transform 0.22s var(--ease);
+  display: block;
+  position: relative;
+  aspect-ratio: 1.4;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  perspective: 720px;
+  touch-action: manipulation;
+  transition: transform 150ms var(--ease);
+}
+.board button:not([aria-disabled]):hover { transform: translateY(-2px); }
+.board button:not([aria-disabled]):active { transform: translateY(0); }
+.board button:focus-visible { outline: 2px solid #284ddb; outline-offset: 3px; }
+.board .match-card-inner {
+  display: block;
+  position: absolute;
+  inset: 0;
   transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(.25,.7,.3,1);
 }
-.board button:not([aria-disabled]):hover {
-  transform: translateY(-4px);
+.board [aria-pressed='true'] .match-card-inner { transform: rotateY(180deg); }
+.board .match-card-front, .board .match-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
 }
-.board button[aria-disabled] {
-  opacity: 0.85;
+.board .match-card-back {
+  border-radius: 10px;
+  background: #193994 url(/eclipse.svg) center/contain no-repeat;
+  box-shadow: inset 0 0 0 4px #193994, inset 0 0 0 5px #d6eaff9c;
 }
-.board [aria-disabled] .cover {
-  animation: match-pop 0.45s var(--ease);
+.board .match-card-front { transform: rotateY(180deg); border-radius: 10px; }
+.board .match-card-front .cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 10px;
+  transform: none;
+  backface-visibility: visible;
+  transition: none;
 }
-@keyframes match-pop {
-  50% {
-    scale: 1.06;
-    rotate: 3deg;
-  }
-}
+/* The catalog's procedural paper noise is expensive during 3D flips. Keep the game artwork crisp. */
+.board .cover::after { content: none; }
+.board button[aria-disabled='true'] { opacity: .85; cursor: default; }
+.board button[aria-disabled='true'] .match-card-front { box-shadow: inset 0 0 0 2px #fff9; }
+@media (max-width: 720px) { .board button { aspect-ratio: 1; } }
+@media (prefers-reduced-motion: reduce) { .board .match-card-inner { transition: none; } }
 @media (max-width: 900px) {
   .tool-list,
   [data-room='ielts'] .tool-list {
@@ -640,9 +672,7 @@ a:hover .play-art i:last-child {
   margin: 11% 0 0 9%;
   transform: rotate(-10deg);
 }
-@media (min-width: 1080px) {
-  .game-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+
 @media (max-width: 730px) {
   .game-options .mote-art { aspect-ratio: 1.85; }
   .game-options .mote-art em { font-size: 13cqw; }

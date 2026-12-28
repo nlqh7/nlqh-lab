@@ -66,6 +66,10 @@ function fireflyStage() {
 function currentPath() {
   const path = location.hash.slice(1).split('?')[0];
   if (!path || path === 'top') return '/';
+  if (path === '/games/firefly') {
+    history.replaceState(history.state, '', '#/interfaces?filter=pointer&sample=light');
+    return '/interfaces';
+  }
   return path === '/projects' ? '/downloads' : path;
 }
 
@@ -84,7 +88,6 @@ function renderRoute(focus = false) {
     (path === '/interfaces' && !isGallery() && !isAtlas() ? '界面示例 · 动效实验室' : topic?.zh) ??
     ({
       '/': '收藏与作品',
-      '/games/firefly': '萤火互动',
       '/games/match': '翻牌配对',
       '/downloads/video': '视频下载',
       '/downloads/audio': '音频转换',
@@ -126,9 +129,6 @@ function renderRoute(focus = false) {
       );
       setup = (root) => setupMatch(root, topics.slice(0, 6));
       break;
-    case '/games/firefly':
-      content = page(fireflyStage());
-      break;
     case '/ielts':
       content = page(ieltsPage());
       setup = setupTimer;
@@ -161,7 +161,9 @@ function renderRoute(focus = false) {
     cleanup?.();
     if (close) close();
   };
-  setupFirefly();
+  const stopFirefly = setupFirefly();
+  const previousCleanup = leaveRoute;
+  leaveRoute = () => { stopFirefly?.(); previousCleanup?.(); };
   document.title = `${title} — NLQH Lab`;
   renderedPath = path;
   const current = Array.from(app.querySelectorAll('.main-nav a')).find((link) => link.hash === '#' + path);
@@ -177,6 +179,14 @@ function renderRoute(focus = false) {
     if (target.matches('h1')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
   }
+}
+
+function routeViewTransition(update) {
+  const turn = document.startViewTransition(update);
+  turn.ready.catch(error => {
+    if (error?.name !== 'AbortError' && !String(error?.message).includes('Transition was skipped')) console.error(error);
+  });
+  return turn;
 }
 
 function transitionToRoute() {
@@ -206,7 +216,7 @@ function transitionToRoute() {
             ?.parentElement;
         if (sample) sample.style.viewTransitionName = 'live-sample';
         let destination;
-        const turn = document.startViewTransition(() => {
+        const turn = routeViewTransition(() => {
           renderRoute(true);
           if (sample) {
             destination = app.querySelector('.exhibit');
@@ -241,12 +251,12 @@ function transitionToRoute() {
     theme === 'discover' ||
     (path !== '/' && renderedPath !== '/')
   ) {
-    document.startViewTransition(() => renderRoute(true));
+    routeViewTransition(() => renderRoute(true));
     return;
   }
   const from = sticker();
   let to;
-  const turn = document.startViewTransition(() => {
+  const turn = routeViewTransition(() => {
     renderRoute(true);
     to = sticker();
   });
@@ -268,12 +278,16 @@ function setupFirefly() {
     stage.style.setProperty('--light-y', `${y}%`);
     stage.classList.add('has-pointer');
   };
+  let frame = 0, pointerX, pointerY;
   const moveLight = (event) => {
-    const rect = stage.getBoundingClientRect();
-    setLight(
-      ((event.clientX - rect.left) / rect.width) * 100,
-      ((event.clientY - rect.top) / rect.height) * 100,
-    );
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width && rect.height) setLight(((pointerX - rect.left) / rect.width) * 100, ((pointerY - rect.top) / rect.height) * 100);
+    });
   };
   stage.addEventListener('pointermove', moveLight);
   stage.addEventListener('pointerdown', moveLight);
@@ -284,6 +298,7 @@ function setupFirefly() {
     event.preventDefault();
     setLight(x + step[0], y + step[1]);
   });
+  return () => cancelAnimationFrame(frame);
 }
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

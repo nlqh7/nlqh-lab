@@ -30,7 +30,7 @@ const picks = [
   ['interfaces', '布局动效', '#/interfaces?filter=layout'],
   ['games', '翻牌配对', '#/games/match'],
   ['ielts', '口语计时', '#/ielts'],
-  ['light', '萤火互动', '#/games/firefly'],
+  ['light', '萤火互动', '#/interfaces?filter=pointer&sample=light'],
 ].filter(([slug]) => slug === 'light' || visibleTopics.some(topic => topic.slug === slug));
 
 function sample(items) {

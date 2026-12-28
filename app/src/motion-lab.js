@@ -264,11 +264,16 @@ export function setupMotionLab(root) {
   );
 
   {
-    const requested = new URLSearchParams(location.hash.split('?')[1]).get('filter');
+    const requestParams = new URLSearchParams(location.hash.split('?')[1]);
+    const requested = requestParams.get('filter');
+    const requestedSample = requestParams.get('sample');
     const button = Array.from(lab.querySelectorAll('[data-motion-filter]')).find(
       (item) => item.dataset.motionFilter === requested,
     );
     (button ?? lab.querySelector('[data-motion-filter="all"]')).click();
+    if (requestedSample === 'light' && requested === 'pointer') {
+      requestAnimationFrame(() => lab.querySelector('#motion-panel-light')?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    }
   }
 
   lab.addEventListener(

@@ -43,7 +43,7 @@ export const topics = [
     slug: 'games',
     zh: '小游戏与玩具',
     categories: ['互动'],
-    short: 'Mote 微灵、翻牌配对、萤火互动',
+    short: 'Mote 微灵、翻牌配对',
     keywords: '游戏 记忆 追光 Mote 微灵 猫咪 光标 鼠标',
   },
   {
