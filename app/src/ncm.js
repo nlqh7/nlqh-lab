@@ -38,8 +38,8 @@ export function unpackNcm(buffer) {
   requireFormat(decoder.decode(keyBytes.subarray(0,17))==='neteasecloudmusic');
   const key=keyBytes.subarray(17);
   const metaSize=readLength(); requireFormat(metaSize <= 16*1024*1024); take(metaSize);
-  take(9);
-  const coverSize=readLength(); requireFormat(coverSize <= 32*1024*1024); take(coverSize);
+  take(5); // CRC32 + flag; the following field is the reserved cover frame length.
+  const coverFrame=readLength(); const coverSize=readLength(); requireFormat(coverSize <= coverFrame && coverFrame <= 32*1024*1024); take(coverFrame);
   requireFormat(cursor < bytes.length);
   const box=Uint8Array.from({length:256},(_,i)=>i);
   let j=0;

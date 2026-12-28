@@ -13,7 +13,7 @@ const server=process.env.MEDIA_TOOLS_TEST_URL||'http://127.0.0.1:4428';
 function ffmpeg(args){const result=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y',...args],{encoding:'utf8'});if(result.status!==0)throw new Error(result.stderr);}
 function probe(file){const result=spawnSync('ffprobe',['-v','error','-show_entries','stream=codec_name,codec_type,sample_rate,duration','-of','json',file],{encoding:'utf8'});if(result.status!==0)throw new Error(result.stderr);return JSON.parse(result.stdout);}
 for(const format of ['mp3','flac','wav'])ffmpeg(['-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-t','1',resolve(out,'fixture.'+format)]);
-for(const format of ['mp3','flac'])await writeFile(resolve(out,'standard-'+format+'.ncm'),fixture(await readFile(resolve(out,'fixture.'+format))));
+for(const format of ['mp3','flac'])await writeFile(resolve(out,'standard-'+format+'.ncm'),fixture(await readFile(resolve(out,'fixture.'+format)),format==='flac'?{coverFrame:7680,coverSize:0}:{}));
 await writeFile(resolve(out,'invalid.ncm'),'CTENFDAM');
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu'],...(process.env.MEDIA_TEST_PROXY?{proxy:{server:process.env.MEDIA_TEST_PROXY,bypass:'127.0.0.1,localhost'}}:{})});
 let all=[];

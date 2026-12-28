@@ -29,6 +29,9 @@ test('local standard NCM, exact MP3 and FLAC bytes and corrupt header rejection'
   const f=fixture(raw);assert.equal(isNcm(f),true);
   let out=unpackNcm(f);assert.equal(out.format,format);assert.deepEqual(Buffer.from(out.bytes),raw);
  }
+ assert.deepEqual(Buffer.from(unpackNcm(fixture(rawFlac,{coverFrame:7680,coverSize:0})).bytes),rawFlac);
+ assert.deepEqual(Buffer.from(unpackNcm(fixture(rawMp3,{coverFrame:1024,coverSize:200})).bytes),rawMp3);
+ assert.throws(()=>unpackNcm(fixture(rawFlac,{coverFrame:20,coverSize:21})));
  assert.throws(()=>unpackNcm(Buffer.from('CTENFDAM')));
  assert.throws(()=>unpackNcm(Buffer.from('other')));
  assert.equal(identifyAudio(Buffer.from('not audio')),'');

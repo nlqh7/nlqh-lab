@@ -29,3 +29,6 @@ To run browser acceptance, install playwright@1.62.1 into the root workspace ign
 - Browser batch conversion uses generated 1s silence; local NCM MP3 payload yields byte-identical 16971-byte MP3, NCM FLAC and WAV actual 24768-byte MP3 (ffprobe codec_mp3, 1.032s @ 48 kHz), corrupt NCM correctly failed. No external network requests during local conversion (only same-origin code assets).
 - Browser checks recognize Douyin/Bilibili short/share links, return official routes and working href; generalized extraction not claimed. Direct files work only where the source allows browser download or direct navigation.
 - QA screenshots and result JSON in ignored tmp/media-tools-qa. Code/fixtures generation only committed, not resulting media/assets downloaded externally. No deployment.
+
+### Standard cover frame compatibility
+The parser uses CRC32 + flag, reserved cover frame length, actual image length, then takes the entire frame. The newer padded no-cover case and nonempty cover shorter than reserved frame are independently synthesized and unit checked, malformed image size > frame rejected. The browser's NCM-FLAC fixture now contains a 7680-byte zero-image cover padding frame and still decodes real MP3. No cover fetched. Reference https://github.com/taurusxin/ncmdump and https://github.com/lovstudio/ncm2mp3-skill/blob/main/references/ncm-format.md.
