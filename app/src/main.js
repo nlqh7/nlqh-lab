@@ -12,6 +12,7 @@ import './rooms.css';
 import { galleryPage, setupGallery } from './gallery.js';
 import { atlasPage, setupAtlas, isAtlas, isGallery } from './atlas.js';
 import { heading, toolItem, ieltsPage, setupTimer, gamesPage, setupMatch } from './activities.js';
+import { mediaEntries, videoPage, audioPage, setupVideo, setupAudio } from './media-tools.js';
 
 const downloads = [
   {
@@ -78,19 +79,22 @@ function renderRoute(focus = false) {
   }
   const topic = topics.find((t) => '/' + t.slug === path);
   const detail = path.startsWith('/games/');
+  const mediaDetail = path.startsWith('/downloads/');
   const title =
     (path === '/interfaces' && !isGallery() && !isAtlas() ? '界面示例 · 动效实验室' : topic?.zh) ??
     ({
       '/': '收藏与作品',
       '/games/firefly': '萤火互动',
       '/games/match': '翻牌配对',
+      '/downloads/video': '视频下载',
+      '/downloads/audio': '音频转换',
       '/exam': '政治刷题',
       '/career': '求职工具',
     }[path] ||
       '页面不存在');
   const edition = { games: 'Arcade', ielts: 'Study', downloads: 'Downloads' }[topic?.slug];
   const page = (body) => `<main class="hub-main" id="main-content">
-    ${detail ? heading(title, '#/games', '小游戏与玩具') : heading(title, '#/', '返回首页', stamp(topic?.slug), edition)}${body}</main>`;
+    ${detail ? heading(title, '#/games', '小游戏与玩具') : mediaDetail ? heading(title, '#/downloads', '小工具下载') : heading(title, '#/', '返回首页', stamp(topic?.slug), edition)}${body}</main>`;
   let content, setup;
   switch (path) {
     case '/':
@@ -130,7 +134,15 @@ function renderRoute(focus = false) {
       setup = setupTimer;
       break;
     case '/downloads':
-      content = page(`<div class="tool-list">${downloads.map(toolItem).join('')}</div>`);
+      content = page(mediaEntries() + `<div class="tool-list">${downloads.map(toolItem).join('')}</div>`);
+      break;
+    case '/downloads/video':
+      content = page(videoPage());
+      setup = setupVideo;
+      break;
+    case '/downloads/audio':
+      content = page(audioPage());
+      setup = setupAudio;
       break;
     case '/exam':
     case '/career':

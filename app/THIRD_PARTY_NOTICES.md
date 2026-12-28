@@ -79,3 +79,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Media Tools
+
+MP3 encoder @breezystack/lamejs 1.2.7 (LGPL-3.0) is a standalone unmodified module. CryptoJS 4.2.0 (MIT) handles standard local file format processing. Full notices, corresponding source and replacement instructions: https://nlqh.online/media-tools/NOTICE.txt. No online music retrieval or source copying from the cited design.

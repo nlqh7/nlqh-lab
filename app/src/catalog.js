@@ -49,8 +49,8 @@ export const topics = [
     slug: 'downloads',
     zh: '小工具下载',
     categories: ['工具', '我的作品'],
-    short: '火花与 Mineradio Aurora',
-    keywords: '播放器 音乐 抖音 GitHub 桌面 SparkKeeper',
+    short: '视频下载、音频转换与桌面工具',
+    keywords: '播放器 音乐 抖音 GitHub 桌面 SparkKeeper 视频 下载 X Twitter B站 哔哩哔哩 NCM MP3 FLAC WAV 音频 转换',
   },
 ];
 const categories = ['全部', ...new Set(topics.flatMap((topic) => topic.categories))];

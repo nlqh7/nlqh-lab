@@ -1,0 +1,15 @@
+Media Tools / third-party notices
+
+MP3 encoding: @breezystack/lamejs 1.2.7, LGPL-3.0.
+The unmodified standalone ES module is loaded separately by the MP3 worker. It may be replaced with a compatible module at /media-tools/lamejs.mjs.
+LAME project: https://lame.sourceforge.net/
+JavaScript port: https://github.com/zhuker/lamejs
+Exact corresponding source: https://github.com/shijinyu/lamejs/tree/1fb0ef5fa177413107e2e107d054a9b994e3f79c
+Exact npm distribution: https://registry.npmjs.org/@breezystack/lamejs/-/lamejs-1.2.7.tgz
+LGPL-3.0 and GPL-3.0 full terms: see LGPL-3.0.txt and GPL-3.0.txt.
+No modifications to LAME or lamejs are made.
+
+NCM standard local format: independently implemented browser parser; public format reference https://github.com/dragonbreaker233/ncm-converter (MIT), https://github.com/taurusxin/ncmdump. No proprietary code or audio content included. Local user-selected files only.
+CryptoJS 4.2.0: MIT; full upstream notice in CRYPTO-JS-LICENSE.txt.
+FxEmbed status API: https://github.com/FxEmbed/FxEmbed/wiki/Status-Fetch-API (public metadata lookup; no account keys or media proxy).
+Design reference only: https://ncm.worthsee.com/ (no source or assets copied).
