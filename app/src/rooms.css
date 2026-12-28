@@ -648,3 +648,20 @@ a:hover .play-art i:last-child {
   .game-options .mote-art em { font-size: 13cqw; }
   .mote-art svg { width: 34%; }
 }
+/* A separate repository link; the artwork always opens the browser playground. */
+.game-options:has(.mote-game-card) { align-items: start; }
+.game-options .mote-game-card { min-width: 0; }
+.game-options .mote-game-card .mote-project-link {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+.game-options .mote-game-card .mote-project-link svg { width: 16px; height: 16px; }
+.game-options .mote-game-card .mote-project-link:is(:hover,:focus-visible) { transform: none; background: #8882; }
