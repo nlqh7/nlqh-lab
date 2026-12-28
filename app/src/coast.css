@@ -110,7 +110,7 @@
 }
 .horizon {
   z-index: -3;
-  background: #104bb1;
+  background: #104bb1 url(/coast-preview.webp) 62% 50%/cover no-repeat;
 }
 .horizon img {
   object-fit: cover;
@@ -533,7 +533,7 @@ body:has(dialog[open]) {
     padding: 0 17px;
   }
   .horizon {
-    background: #0643aa url(/coast.webp) left top/230% auto no-repeat;
+    background: #0643aa url(/coast-preview.webp) left top/230% auto no-repeat;
   }
   .horizon img {
     height: 76%;
@@ -548,11 +548,15 @@ body:has(dialog[open]) {
     content: '';
     position: absolute;
     inset: 0;
-    background: #04103a url(/starlight.webp) left top/230% auto no-repeat;
+    background: #04103a;
     opacity: 0;
     transition: opacity 1.15s ease-in-out;
   }
   [data-sky='night'] .horizon:before {
+    background-image: url(/starlight.webp);
+    background-size: 230% auto;
+    background-position: left top;
+    background-repeat: no-repeat;
     opacity: 1;
   }
   .coast:after {
@@ -651,3 +655,12 @@ body:has(dialog[open]) {
     object-position: 62% 46%;
   }
 }
+
+/* Center exactly the available shortcuts; expand horizontally only as the collection outgrows the viewport. */
+.coast .dock {display:flex;align-items:flex-end;justify-content:safe center;gap:clamp(8px,2vw,28px);width:min(94%,122vh,1300px);max-width:100%;padding:58px 16px 9px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:16px;}
+.coast .dock[data-overflow=true] {scrollbar-width:thin;scrollbar-color:#fff6 transparent;}
+.coast .dock a{flex:0 0 auto;min-width:clamp(84px,9.5vw,146px);white-space:nowrap;}
+@media(max-width:700px),(max-aspect-ratio:4/5){.coast .dock{bottom:max(3.4%,env(safe-area-inset-bottom));width:96%;padding:10px 8px 6px;gap:9px;}.coast .dock a{min-width:clamp(58px,16vw,93px);font-size:clamp(11px,3.2vw,15px);}.coast .dock .stamp{width:clamp(52px,15vw,96px);}}
+@media(max-height:580px) and (min-aspect-ratio:13/10){.coast .dock{gap:12px;padding-top:42px;padding-bottom:4px;}.coast .dock a{min-width:14vh;}}
+
+@media(max-width:700px),(max-aspect-ratio:4/5){[data-coast-ready=true] .horizon{background-image:url(/coast.webp);}}

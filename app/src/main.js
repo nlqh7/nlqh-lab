@@ -13,6 +13,7 @@ import { galleryPage, setupGallery } from './gallery.js';
 import { atlasPage, setupAtlas, isAtlas, isGallery } from './atlas.js';
 import { heading, toolItem, ieltsPage, setupTimer, gamesPage, setupMatch } from './activities.js';
 import { mediaEntries, videoPage, audioPage, setupVideo, setupAudio } from './media-tools.js';
+import { setupSiteMote } from './site-mote.js';
 
 const downloads = [
   {
@@ -318,3 +319,4 @@ app.addEventListener('click', (event) => {
   }
 });
 renderRoute();
+setupSiteMote();

@@ -22,6 +22,7 @@ export function header(landing) {
     <a class="brand" href="#/" aria-label="NLQH Lab 首页">${plane}${landing ? '' : 'NLQH Lab'}</a>
     <nav class="main-nav" aria-label="主导航">
     ${landing ? `<button type="button" data-light>${sun}</button>` : `<a href="/pdf/">文档管理</a>`}
+    <button class="site-mote-toggle" data-site-mote-toggle type="button" aria-label="猫咪光标" title="猫咪光标" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13V5l6 4 5 0 6-4v8a8.5 8.5 0 0 1-17 0Z"/><circle cx="9" cy="13" r="1.1" fill="currentColor"/><circle cx="15" cy="13" r="1.1" fill="currentColor"/></svg></button>
     <a href="https://github.com/nlqh7" target="_blank" rel="noopener noreferrer" aria-label="我的 GitHub">GitHub <span aria-hidden="true">↗</span></a>
     <button type="button" data-index="${landing ? 'search' : 'all'}" class="open-index" aria-label="搜索全部专题">${icon('search')}<span>${landing ? '搜索' : '全部专题'}</span><kbd>/</kbd></button>
     </nav>
@@ -42,7 +43,7 @@ export function coast(returning) {
     </a>`;
   });
   return `<main class="coast" data-return="${returning}" id="main-content">
-    <div class="horizon" aria-hidden="true"><img src="/coast.webp" fetchpriority="high" alt=""><img src="/starlight.webp" fetchpriority="low" alt=""></div>
+    <div class="horizon" aria-hidden="true"><img src="/coast.webp" fetchpriority="high" alt=""><img data-src="/starlight.webp" fetchpriority="low" alt=""></div>
     <canvas aria-hidden="true"></canvas>
     <div class="wordmark">
       <h1 aria-label="NLQH Lab">NLQH${signature}</h1>
@@ -72,9 +73,34 @@ export function setupCoast(root) {
     light.setAttribute('aria-label', dark ? '切换到白昼' : '切换到星夜');
     light.title = light.ariaLabel;
   }
+  // Only request the full night image after the visitor chooses night mode (including returning to a chosen mode).
+  if (dark) {
+    const night = root.querySelector('.horizon img:last-child');
+    if (!night.getAttribute('src')) night.src = night.dataset.src;
+  }
   paintScene();
+  const dayImage = root.querySelector('.horizon img:first-child');
+  const markDayReady = () => { if (dayImage.naturalWidth) root.dataset.coastReady = 'true'; };
+  dayImage.addEventListener('load', markDayReady, opts);
+  markDayReady();
+  const dock = root.querySelector('.dock');
+  const dockMeasure = () => { dock.dataset.overflow = String(dock.scrollWidth > dock.clientWidth + 2); };
+  const dockObserver = new ResizeObserver(dockMeasure);
+  dockObserver.observe(dock);
+  dockMeasure();
+  dock.addEventListener('wheel', event => {
+    if (Math.abs(event.deltaX) >= Math.abs(event.deltaY) || event.ctrlKey || !event.deltaY) return;
+    const max = dock.scrollWidth - dock.clientWidth;
+    if (max <= 2) return;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? dock.clientWidth : 1);
+    if (delta > 0 ? dock.scrollLeft < max - 1 : dock.scrollLeft > 1) {
+      event.preventDefault();
+      dock.scrollLeft += delta;
+    }
+  }, { passive: false, signal: controller.signal });
   light.onclick = async () => {
     const next = root.querySelector(dark ? '.horizon img:first-child' : '.horizon img:last-child');
+    if (!next.getAttribute('src')) next.src = next.dataset.src;
     await next.decode().catch(() => {});
     if (!light.isConnected) return;
     blendUntil = performance.now() + 1250;
@@ -82,7 +108,7 @@ export function setupCoast(root) {
     paintScene();
     wind = 1;
   };
-  if (!ctx) return;
+  if (!ctx) return () => { controller.abort(); dockObserver.disconnect(); delete root.dataset.coastReady; };
   const nightSky = root.querySelector('.horizon img:last-child');
   const breeze = coastalWind(ctx, root.querySelector('.horizon img'));
   const brand = root.querySelector('.brand');
@@ -256,7 +282,9 @@ export function setupCoast(root) {
   smallMotion.addEventListener('change', resize, opts);
   return () => {
     controller.abort();
+    dockObserver.disconnect();
     cancelAnimationFrame(frame);
     delete root.dataset.sky;
+    delete root.dataset.coastReady;
   };
 }

@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const isolationHeaders = {
@@ -33,8 +33,26 @@ function pdfRoutes() {
   };
 }
 
+// Share the shipped Mote renderer and motion state machine without modifying the demo files.
+function siteMoteEngine() {
+  const id = 'virtual:site-mote-engine';
+  const resolved = '\0' + id;
+  return {
+    name: 'site-mote-engine',
+    resolveId(source) { if (source === id) return resolved; },
+    load(source) {
+      if (source !== resolved) return;
+      return ['pose.js', 'ink.js', 'follow.js'].map(name => {
+        const file = resolve(__dirname, 'public', 'mote', 'runtime', name);
+        this.addWatchFile(file);
+        return readFileSync(file, 'utf8');
+      }).join('\n;\n') + '\nexport { Mote };';
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [pdfRoutes()],
+  plugins: [pdfRoutes(), siteMoteEngine()],
   server: { headers: isolationHeaders },
   preview: { headers: isolationHeaders },
 });
