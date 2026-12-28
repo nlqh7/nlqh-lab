@@ -33,6 +33,7 @@ export const topics = [
   },
   {
     slug: 'ielts',
+    hidden: true,
     zh: '学习',
     categories: ['学习'],
     short: '口语计时、ZYZ 的雅思',
@@ -53,7 +54,8 @@ export const topics = [
     keywords: '播放器 音乐 抖音 GitHub 桌面 SparkKeeper 视频 下载 X Twitter B站 哔哩哔哩 NCM MP3 FLAC WAV 音频 转换',
   },
 ];
-const categories = ['全部', ...new Set(topics.flatMap((topic) => topic.categories))];
+export const visibleTopics = topics.filter(topic => !topic.hidden);
+const categories = ['全部', ...new Set(visibleTopics.flatMap((topic) => topic.categories))];
 const state = { category: '全部', search: '', layout: 'grid' };
 const icons = {
   grid: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
@@ -85,7 +87,7 @@ export function directory() {
         ${['grid', 'list'].map((k) => `<button type="button" data-layout="${k}" aria-label="${k === 'grid' ? '插画' : '列表'}视图">${icon(k)}</button>`).join('')}
       </div>
     </div>
-    <section class="collection" aria-label="专题">${topics.map(entry).join('')}</section>
+    <section class="collection" aria-label="专题">${visibleTopics.map(entry).join('')}</section>
     <p class="result" role="status"></p>
     <button type="button" class="clear-search" hidden>查看全部</button>
   </dialog>`;
@@ -147,7 +149,7 @@ export function setupDirectory(app) {
     const query = state.search.toLowerCase().trim();
     let count = 0;
     entries.forEach((el, i) => {
-      const { zh, categories, short, keywords, slug, shortcuts } = topics[i];
+      const { zh, categories, short, keywords, slug, shortcuts } = visibleTopics[i];
       const target =
         query &&
         !zh.toLowerCase().includes(query) &&

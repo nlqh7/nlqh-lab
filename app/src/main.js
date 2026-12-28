@@ -134,7 +134,7 @@ function renderRoute(focus = false) {
       setup = setupTimer;
       break;
     case '/downloads':
-      content = page(mediaEntries() + `<div class="tool-list">${downloads.map(toolItem).join('')}</div>`);
+      content = page(`<div class="tool-list tool-shelf">${mediaEntries()}${downloads.map(toolItem).join('')}</div>`);
       break;
     case '/downloads/video':
       content = page(videoPage());

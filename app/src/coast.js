@@ -1,5 +1,5 @@
 import { coastalWind } from './coastal-wind.js';
-import { topics, icon } from './catalog.js';
+import { topics, visibleTopics, icon } from './catalog.js';
 import './coast.css';
 
 // Slots are coordinates in the sticker sheet, independent of catalog order.
@@ -35,7 +35,7 @@ const signature = `<svg class="signature" viewBox="0 0 191 140" aria-hidden="tru
 </svg>`;
 
 export function coast(returning) {
-  const shortcuts = pins.map((slug, i) => {
+  const shortcuts = pins.filter(slug => visibleTopics.some(topic => topic.slug === slug)).map((slug, i) => {
     const { zh, href, short } = topics.find((t) => t.slug === slug);
     return `<a data-entry="${slug}" href="${href ?? '#/' + slug}" style="--i:${i}">
       <span class="dock-tip">${short}</span>${stamp(slug)}<span>${zh}</span>

@@ -1,4 +1,5 @@
 import './discovery.css';
+import { visibleTopics } from './catalog.js';
 import { makeSeal } from './pack-seal.js';
 import { createSoundController } from './pack-audio.js';
 
@@ -30,7 +31,7 @@ const picks = [
   ['games', '翻牌配对', '#/games/match'],
   ['ielts', '口语计时', '#/ielts'],
   ['light', '萤火互动', '#/games/firefly'],
-];
+].filter(([slug]) => slug === 'light' || visibleTopics.some(topic => topic.slug === slug));
 
 function sample(items) {
   return items[Math.floor(Math.random() * items.length)];
