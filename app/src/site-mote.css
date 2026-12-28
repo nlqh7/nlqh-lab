@@ -2,9 +2,9 @@
 .site-mote-layer{position:fixed;inset:0;z-index:2147483000;pointer-events:none!important;overflow:hidden;isolation:isolate;}
 .site-mote-layer *{pointer-events:none!important;}
 .site-mote-cat,.site-mote-hotspot{position:absolute;left:0;top:0;will-change:transform;}
-.site-mote-hotspot{width:4px;height:4px;border-radius:50%;background:#13141a;box-shadow:0 0 0 1px #fff9;}
+.site-mote-hotspot{width:5px;height:5px;border-radius:50%;background:#ff3038;box-shadow:0 0 1px 1px #ff28383d,0 0 3px .5px #ff243638;}
 html.site-mote-active:not(:has(dialog[open])) #app,html.site-mote-active:not(:has(dialog[open])) #app *{cursor:none!important;}
 html:has(dialog[open]) .site-mote-layer{display:none!important;}
 .main-nav .site-mote-toggle{display:grid;place-items:center;min-width:34px;min-height:34px;border-radius:50%;color:inherit;opacity:.9;}
 .site-mote-toggle[aria-pressed=false]{opacity:.46;}
-@media (any-hover:none),(any-pointer:coarse) and (any-pointer:none),(prefers-reduced-motion:reduce){.site-mote-layer,.main-nav .site-mote-toggle{display:none!important;}html.site-mote-active #app,html.site-mote-active #app *{cursor:revert!important;}}
+@media (any-hover:none),(any-pointer:none),(prefers-reduced-motion:reduce){.site-mote-layer,.main-nav .site-mote-toggle{display:none!important;}html.site-mote-active #app,html.site-mote-active #app *{cursor:revert!important;}}

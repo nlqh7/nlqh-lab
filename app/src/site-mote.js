@@ -1,6 +1,6 @@
 import './site-mote.css';
 
-const SIZE = 40; // Mote desktop's small preset, in CSS pixels.
+const SIZE = 64; // Mote v0.6.0 desktop standard preset, in CSS pixels.
 const AX = Math.floor(SIZE * 1.65), AY = Math.floor(SIZE * 1.7);
 const WIDTH = Math.ceil(SIZE * 3.3), HEIGHT = Math.ceil(SIZE * 2.48);
 const STORAGE_KEY = 'nlqh-site-mote';
@@ -32,7 +32,7 @@ export function setupSiteMote() {
     if (!ready() || !pos || !engine) { hide(); return; }
     // Full-speed movement, inexpensive idle. Use the existing native-compatible Ink renderer in a tiny canvas.
     const active = now-lastInput < 800 || cat.action || Math.hypot(cat.vx,cat.vy)>1;
-    const interval = active ? 1000/90 - 1 : 1000/24 - 1;
+    const interval = active ? 1000/60 - 1 : 1000/24 - 1;
     if (!drawn || now-lastFrame >= interval) {
       const dt = last ? Math.min(.05, Math.max(0,(now-last)/1000)) : 0;
       last=now; lastFrame=now;
@@ -48,15 +48,16 @@ export function setupSiteMote() {
   function start() {
     if (!engine || !pos || !ready() || frame) return;
     cat = new engine.Follower(pos.x*40/SIZE+19,pos.y*40/SIZE,0);
-    ink = new engine.Ink(70);
+    ink = new engine.Ink(114);
+    cat.unitCss = SIZE/40;
     frame = requestAnimationFrame(tick);
   }
   function onMove(event) {
     if (event.pointerType !== 'mouse' || !ready() || !interactive(event.target)) { if (drawn || frame) hide(); return; }
     pos={x:event.clientX,y:event.clientY}; lastInput=performance.now();
-    hotspot.style.transform=`translate3d(${pos.x-2}px,${pos.y-2}px,0)`;
+    hotspot.style.transform=`translate3d(${pos.x-2.5}px,${pos.y-2.5}px,0)`;
     if (engine) { start(); return; }
-    if (!loading && performance.now() >= retryAt) loading=import('virtual:site-mote-engine').then(module=>{ engine=module.Mote; start(); }).catch(()=>{loading=null; retryAt=performance.now()+30000; hide();});
+    if (!loading && performance.now() >= retryAt) loading=import('./site-mote-engine-v060.js').then(module=>{ engine=module.Mote; start(); }).catch(()=>{loading=null; retryAt=performance.now()+30000; hide();});
   }
   document.addEventListener('pointermove', onMove, {passive:true,capture:true});
   document.addEventListener('pointerdown',event=>{
