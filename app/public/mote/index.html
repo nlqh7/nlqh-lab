@@ -22,6 +22,7 @@
     <a class="tab" href="#play" id="playTab">Play</a>
     <a class="tab" href="#sheet" id="sheetTab">Sprite sheet</a>
     <button id="theme" class="plain" aria-label="Switch theme" title="Switch theme"><i></i></button>
+    <button id="laser" class="plain" aria-label="Laser pointer" title="Laser pointer" aria-pressed="false"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="6.8" fill="none" stroke="currentColor" stroke-width="1.55"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></button>
     <button id="size" class="plain" title="Switch cursor size">Auto</button>
     <button id="freeze" class="plain" title="Pause cursor (Esc)" aria-label="Pause cursor"></button>
     <div id="coats" aria-label="Coats">
@@ -39,7 +40,7 @@
       <h2>Mote <small>微灵</small></h2>
       <ul><li>Walk, run and chase a ball of yarn</li><li>Try two coats and three sizes</li><li>Explore all 16 motions, frame by frame</li></ul>
       <div class="cta"><a href="#play">Playground <span>↗</span></a><a href="#sheet">Sprite sheet</a></div>
-      <small><a class="lab-return" href="/#/games">← NLQH Lab</a> · Mouse or touch</small>
+      <small>Local preview · Mouse or touch</small>
     </div>
   </article>
   <a id="hero" href="#play" aria-label="Open playground"><canvas></canvas></a>
@@ -47,8 +48,8 @@
 <main id="play" hidden>
   <button id="yarn" aria-label="Drag yarn" title="Drag yarn">
     <svg viewBox="0 0 82 58" fill="none" stroke="#f9f8f4" stroke-width="2.6" stroke-linecap="round">
-      <path d="M22 41Q39 56 49 46T76 48" stroke-width="7"/>
-      <path d="M22 41Q39 56 49 46T76 48" stroke="#e8af32"/>
+      <path class="strand" d="M22 41Q39 56 49 46T76 48" stroke-width="7"/>
+      <path class="strand" d="M22 41Q39 56 49 46T76 48" stroke="#e8af32"/>
       <circle cx="24" cy="25" r="21" fill="#f3bd43"/>
       <g stroke="#b88021" stroke-width="1.45">
         <path d="M8 19Q26 20 31 8M6 24Q24 25 35 10M9 29Q26 29 38 14M10 34Q32 32 41 19M18 18L13 12M22 16L17 10M26 13L21 7M32 27L41 33M28 30L38 38M23 32L33 41M18 33L26 43"/>
