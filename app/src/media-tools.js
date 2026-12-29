@@ -14,10 +14,60 @@ export function mediaEntries() {
   return [['video','视频下载','X、抖音、哔哩哔哩','打开工具'],['audio','音频转换','NCM、FLAC、WAV 转 MP3','打开工具']].map(([id,name,formats,action])=>'<a class="tool-item media-entry" href="#/downloads/'+id+'">'+poster(id)+'<div class="tool-info"><h2>'+name+'</h2><p>'+formats+'</p><span class="tool-links"><span class="tool-action">'+action+' '+mark('arrow',19)+'</span></span></div></a>').join('');
 }
 export function videoPage() {
-  return '<section class="media-workspace" aria-label="视频下载"><div class="media-board"><div class="media-board-head"><h2>保存视频与动图</h2></div><nav class="media-platforms" aria-label="视频来源"><span data-platform-chip="x">X / Twitter</span><span data-platform-chip="douyin">抖音</span><span data-platform-chip="bilibili">哔哩哔哩</span></nav><form class="media-form" id="video-form"><label for="media-url">作品链接</label><div class="media-url-row"><input id="media-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="粘贴视频链接或分享文本"><button class="media-primary" type="submit">解析链接 '+mark('arrow',19)+'</button></div><label class="media-check"><input type="checkbox" id="video-rights"> 我有权保存该作品（含其中的音频），且未被创作者禁止下载。</label><p class="media-service">X 链接由 FxEmbed 解析，不需要登录。</p></form><p class="media-status" data-status role="status" aria-live="polite"></p><div class="media-results" data-video-results hidden></div></div><aside class="media-side"><h3>支持范围</h3><dl><div><dt>X / Twitter</dt><dd>公开、允许保存的动图与 MP4。原始文件可保留清晰度。</dd></div><div><dt>抖音</dt><dd>创作者文件直链；分享页使用官方保存入口。</dd></div><div><dt>哔哩哔哩</dt><dd>创作者文件直链；分享页使用官方缓存或创作中心导出。</dd></div></dl><p>仅支持有权保存的内容。</p></aside></section>';
+  return '<section class="media-workspace" aria-label="视频下载"><div class="media-stack"><div class="media-board"><div class="media-board-head"><h2>保存视频与动图</h2></div><nav class="media-platforms" aria-label="视频来源"><span data-platform-chip="x">X / Twitter</span><span data-platform-chip="douyin">抖音</span><span data-platform-chip="bilibili">哔哩哔哩</span></nav><form class="media-form" id="video-form"><label for="media-url">作品链接</label><div class="media-url-row"><input id="media-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="粘贴视频链接或分享文本"><button class="media-primary" type="submit">解析链接 '+mark('arrow',19)+'</button></div><label class="media-check"><input type="checkbox" id="video-rights"> 我有权保存该作品（含其中的音频），且未被创作者禁止下载。</label><p class="media-service">X 链接由 FxEmbed 解析，不需要登录。</p></form><p class="media-status" data-status role="status" aria-live="polite"></p><div class="media-results" data-video-results hidden></div></div>'+animationPage()+'</div><aside class="media-side"><h3>支持范围</h3><dl><div><dt>X / Twitter</dt><dd>公开、允许保存的动图与 MP4。X 动图可以转回 GIF。</dd></div><div><dt>抖音</dt><dd>创作者文件直链；分享页使用官方保存入口。</dd></div><div><dt>哔哩哔哩</dt><dd>创作者文件直链；分享页使用官方缓存或创作中心导出。</dd></div></dl><p>仅支持有权保存的内容。</p><a href="/media-tools/NOTICE.txt" target="_blank" rel="noopener">第三方许可</a></aside></section>';
 }
 export function audioPage() {
   return '<section class="media-workspace" aria-label="音频转换"><div class="media-board"><div class="media-board-head"><h2>音频转 MP3</h2><p>文件不上传</p></div><form id="audio-form" class="media-form"><label class="media-drop" id="audio-drop" for="audio-files">'+mark('upload',27)+'<strong>选择或拖入音频</strong><span>NCM、MP3、FLAC、WAV、M4A、OGG，每批最多 12 个，单个小于 128 MB</span><input id="audio-files" type="file" accept=".ncm,.mp3,.flac,.wav,.m4a,.ogg,.aac,audio/*" multiple></label><div class="media-audio-options"><label for="audio-bitrate">MP3 码率</label><select id="audio-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option></select></div><label class="media-check"><input type="checkbox" id="audio-rights"> 我有权转换选中的本地音频文件。</label><button class="media-primary" id="audio-convert" type="submit" disabled>转换为 MP3 '+mark('arrow',19)+'</button></form><p class="media-status" data-status role="status" aria-live="polite"></p><div class="media-results" data-audio-results hidden></div></div><aside class="media-side"><h3>本地转换</h3><dl><div><dt>NCM</dt><dd>标准文件容器解包后识别原始格式，需有权转换；不支持额外 DRM 或服务权限。</dd></div><div><dt>MP3</dt><dd>原始 MP3 直接导出，不重复编码。</dd></div><div><dt>其他音频</dt><dd>由本地浏览器解码，真实编码为 MP3，会有有损压缩。</dd></div></dl><p>源文件保留。</p><a href="/media-tools/NOTICE.txt" target="_blank" rel="noopener">第三方许可</a></aside></section>';
+}
+
+function animationPage() {
+  return '<div class="media-board media-animation"><div class="media-board-head"><h2>GIF ↔ MP4</h2><p>本地转换 · 无需上传</p></div><form id="animation-form" class="media-form"><label class="media-drop" id="animation-drop" for="animation-file">'+mark('upload',27)+'<strong>选择或拖入 GIF / MP4</strong><span>最多 32 MB、30 秒</span><input id="animation-file" type="file" accept="image/gif,video/mp4,.gif,.mp4"></label><div class="media-audio-options"><label for="animation-format">输出格式</label><select id="animation-format"><option value="gif">GIF</option><option value="mp4">MP4</option></select></div><div class="media-animation-actions"><button class="media-primary" id="animation-convert" type="submit" disabled>转换并下载 '+mark('arrow',19)+'</button><button class="media-secondary" id="animation-cancel" type="button" hidden>取消</button></div></form><p class="media-status" data-animation-status role="status" aria-live="polite"></p><progress class="media-progress" data-animation-progress max="1" value="0" hidden></progress><p class="media-service">GIF 输出 15 FPS，长边最多 720 px；MP4 无声，透明背景转为白底。</p></div>';
+}
+function saveBlob(blob,name,onObjectUrl){
+  const objectUrl=URL.createObjectURL(blob);onObjectUrl(objectUrl);const a=node('a');a.href=objectUrl;a.download=name;document.body.append(a);a.click();a.remove();
+}
+async function fetchAnimation(url,signal){
+  const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal,redirect:'error'});
+  if(!response.ok||!['video/mp4','application/octet-stream'].includes((response.headers.get('content-type')||'').split(';')[0]))throw new Error('源站文件不可读取。');
+  const max=32*1024*1024;
+  if(Number(response.headers.get('content-length'))>max)throw new Error('文件超过 32 MB。');
+  const reader=response.body?.getReader();if(!reader)throw new Error('不能读取视频文件。');
+  const chunks=[];let size=0;
+  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max)throw new Error('文件超过 32 MB。');chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}
+  if(!size)throw new Error('视频文件为空。');
+  return new Blob(chunks,{type:'video/mp4'});
+}
+function setupAnimation(root){
+  const form=root.querySelector('#animation-form'),input=root.querySelector('#animation-file'),drop=root.querySelector('#animation-drop'),format=root.querySelector('#animation-format'),submit=root.querySelector('#animation-convert'),cancel=root.querySelector('#animation-cancel'),status=root.querySelector('[data-animation-status]'),progress=root.querySelector('[data-animation-progress]');
+  let file=null,active=true,busy=false,controller=null;const urls=new Set();
+  function load(f){
+    if(busy)return;
+    urls.forEach(URL.revokeObjectURL);urls.clear();file=null;drop.querySelector("strong").textContent="选择或拖入 GIF / MP4";
+    if(!f){submit.disabled=true;setStatus(status,'');return;}
+    const ext=f.name.split('.').pop().toLowerCase();
+    if(!['gif','mp4'].includes(ext)||!f.size||f.size>32*1024*1024){submit.disabled=true;setStatus(status,'请选择 32 MB 以内的 GIF 或 MP4。',true);return;}
+    file=f;drop.querySelector('strong').textContent=f.name;format.value=ext==='gif'?'mp4':'gif';format.querySelector('option[value="'+ext+'"]').disabled=true;format.querySelector('option[value="'+format.value+'"]').disabled=false;
+    submit.disabled=false;setStatus(status,f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB');
+  }
+  input.addEventListener('change',()=>load(input.files[0]));
+  ['dragenter','dragover'].forEach(event=>drop.addEventListener(event,e=>{e.preventDefault();if(!busy)drop.classList.add('dragged');}));
+  ['dragleave','drop'].forEach(event=>drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove('dragged');if(event==='drop')load(e.dataTransfer.files[0]);}));
+  cancel.addEventListener('click',()=>controller?.abort());
+  form.addEventListener('submit',async(e)=>{
+    e.preventDefault();if(!file||busy)return;
+    busy=true;controller=new AbortController();const signal=controller.signal;
+    input.disabled=format.disabled=submit.disabled=true;cancel.hidden=false;progress.hidden=false;progress.value=0;
+    setStatus(status,'准备转换…');
+    try{
+      const {convertAnimation}=await import('./animation-converter.js');
+      const blob=await convertAnimation(file,format.value,{signal,onProgress:p=>{if(active){progress.value=p;setStatus(status,'转换 '+Math.round(p*100)+'%');}}});
+      if(!active||signal.aborted)return;
+      progress.value=1;saveBlob(blob,fileName(file.name.replace(/\.[^.]+$/,''))+'.'+format.value,u=>urls.add(u));
+      setStatus(status,'转换完成 · '+(blob.size/1024/1024).toFixed(2)+' MB');
+    }catch(error){if(active)setStatus(status,signal.aborted?'已取消转换。':(error.message||'转换失败。'),!signal.aborted);}
+    finally{if(active){busy=false;input.disabled=format.disabled=false;submit.disabled=!file;cancel.hidden=true;progress.hidden=true;}}
+  });
+  return ()=>{active=false;controller?.abort();urls.forEach(URL.revokeObjectURL);};
 }
 function node(tag,className,text){
   const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;
@@ -42,10 +92,10 @@ async function downloadDirect(url,name,signal,onObjectUrl){
 }
 export function setupVideo(root) {
   const form=root.querySelector('#video-form'),input=root.querySelector('#media-url'),rights=root.querySelector('#video-rights'),button=form.querySelector('button'),status=root.querySelector('[data-status]'),results=root.querySelector('[data-video-results]');
-  let active=true,controller,revision=0;const urls=new Set();
+  let active=true,controller,revision=0;const urls=new Set();const cleanupAnimation=setupAnimation(root);
   function clear(){results.replaceChildren();results.hidden=true;root.querySelectorAll('[data-platform-chip]').forEach(c=>c.classList.remove('selected'));}
   function invalidate(){revision++;controller?.abort();clear();button.disabled=false;setStatus(status,'');}
-  function directButtons(actions,url,name,allowFetch) {
+  function directButtons(actions,url,name,allowFetch,isGif=false) {
     if(allowFetch){
       const label='下载 '+(name.split('.').pop()||'MP4').toUpperCase();const download=node('button','media-secondary',label);download.type='button';actions.append(download);
       download.addEventListener('click',async()=>{
@@ -54,6 +104,20 @@ export function setupVideo(root) {
         try{await downloadDirect(url,name,controller.signal,u=>urls.add(u));if(active&&current===revision)setStatus(status,'文件已交给浏览器下载。');}
         catch(error){if(active&&current===revision&&error.name!=='AbortError')setStatus(status,'浏览器无法直接保存，请打开原始文件后使用浏览器保存。',true);}
         finally{if(active&&current===revision){download.disabled=false;download.textContent=label;}}
+      });
+    }
+    if(isGif&&allowFetch){
+      const gif=node('button','media-secondary','下载 GIF');gif.type='button';actions.append(gif);
+      gif.addEventListener('click',async()=>{
+        if(!rights.checked){setStatus(status,'请确认有权保存文件。',true);return;}
+        const current=revision,signal=controller.signal;gif.disabled=true;gif.textContent='准备中…';
+        try{
+          const file=await fetchAnimation(url,signal);
+          const {convertAnimation}=await import('./animation-converter.js');
+          const blob=await convertAnimation(file,'gif',{signal,onProgress:p=>{if(active&&current===revision&&gif.isConnected)gif.textContent='转换 '+Math.round(p*100)+'%';}});
+          if(active&&current===revision&&gif.isConnected){saveBlob(blob,name.replace(/\.mp4$/i,'.gif'),u=>urls.add(u));setStatus(status,'GIF 已转换并下载。');}
+        }catch(error){if(active&&current===revision&&gif.isConnected&&error.name!=='AbortError')setStatus(status,'无法直接转换：'+(error.message||'源站限制')+'。可先保存 MP4，再用下方本地转换。',true);}
+        finally{if(active&&current===revision&&gif.isConnected){gif.disabled=false;gif.textContent='下载 GIF';}}
       });
     }
     const open=external('打开原始文件',url);open.addEventListener('click',e=>{if(!rights.checked){e.preventDefault();setStatus(status,'请确认有权保存文件。',true);}});actions.append(open);
@@ -85,7 +149,7 @@ export function setupVideo(root) {
           item.formats.forEach((f,i)=>{const opt=node('option','',formatQuality(f,i));opt.value=String(i);select.append(opt);});
           const choices=node('div','media-file-actions');actions.append(select,choices);
           const name='x-'+link.id+(media.length>1?'-'+(index+1):'')+'.mp4';
-          const update=()=>{choices.replaceChildren();directButtons(choices,item.formats[Number(select.value)].url,name,true);};
+          const update=()=>{choices.replaceChildren();directButtons(choices,item.formats[Number(select.value)].url,name,true,item.type==='gif');};
           select.addEventListener('change',update);update();results.append(row);
         }
         setStatus(status,'已找到原始 MP4。动图在 X 上由 MP4 承载。');
@@ -95,7 +159,7 @@ export function setupVideo(root) {
     } catch(error){if(active&&current===revision){setStatus(status,error.name==='AbortError'?'解析超时，请稍后再试。':(error.message||'解析失败，请使用原帖。'),true);if(link.kind==='post'){const {row,actions}=resultLine(platformNames[link.platform]+' · 原帖','可在平台允许时使用原生保存入口。');actions.append(linkToSource('打开作品',link.url));results.append(row);results.hidden=false;}}}
     finally{clearTimeout(timeout);if(active&&current===revision)button.disabled=false;}
   });
-  return ()=>{active=false;controller?.abort();urls.forEach(URL.revokeObjectURL);};
+  return ()=>{active=false;controller?.abort();urls.forEach(URL.revokeObjectURL);cleanupAnimation();};
 }
 export function setupAudio(root) {
   const form=root.querySelector('#audio-form'),input=root.querySelector('#audio-files'),drop=root.querySelector('#audio-drop'),bitrate=root.querySelector('#audio-bitrate'),rights=root.querySelector('#audio-rights'),button=root.querySelector('#audio-convert'),status=root.querySelector('[data-status]'),results=root.querySelector('[data-audio-results]');

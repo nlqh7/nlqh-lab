@@ -62,3 +62,11 @@
 @media(max-width:900px) { .media-workspace { grid-template-columns:minmax(0,1fr); gap:22px; } }
 @media(max-width:730px) { .media-board { padding:20px 16px; border-radius:18px; } .media-board-head { margin-bottom:20px; } .media-url-row { grid-template-columns:minmax(0,1fr); } .media-result { align-items:flex-start; flex-direction:column; gap:10px; } .media-result-actions { justify-content:start; } .media-drop { min-height:150px; } .media-audio-options select { max-width:50%; } .tool-shelf .media-entry .tool-info p { margin:8px 0 15px; } }
 @media(prefers-reduced-motion:reduce) { .wave-bar { animation:none; } .film-art,.wave-art,.media-primary,.media-platforms span,.media-drop { transition:none; } .media-entry:is(:hover,:focus-visible) :is(.film-art,.wave-art) { transform:rotate(8deg); } }
+
+.media-stack { display:grid; gap:22px; min-width:0; }
+.media-animation .media-service { margin-top:14px; }
+.media-animation-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.media-animation-actions [hidden],.media-progress[hidden] { display:none; }
+.media-progress { display:block; width:100%; height:5px; margin-top:12px; accent-color:var(--ink); }
+
+.media-animation .media-drop strong { max-width:100%; overflow-wrap:anywhere; }

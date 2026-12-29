@@ -13,3 +13,8 @@ NCM standard local format: independently implemented browser parser; public form
 CryptoJS 4.2.0: MIT; full upstream notice in CRYPTO-JS-LICENSE.txt.
 FxEmbed status API: https://github.com/FxEmbed/FxEmbed/wiki/Status-Fetch-API (public metadata lookup; no account keys or media proxy).
 Design reference only: https://ncm.worthsee.com/ (no source or assets copied).
+GIF/MP4 local conversion (silent video only; no uploaded files):
+Mediabunny 1.66.8 (MPL-2.0), unmodified source bundled by Vite; complete corresponding source and license: https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz (contains src/), see MEDIABUNNY-LICENSE.txt.
+gifenc 1.0.3 (MIT): https://registry.npmjs.org/gifenc/-/gifenc-1.0.3.tgz; see GIFENC-LICENSE.txt.
+gifuct-js 2.1.2 (MIT): https://registry.npmjs.org/gifuct-js/-/gifuct-js-2.1.2.tgz; see GIFUCT-JS-LICENSE.txt.
+js-binary-schema-parser 2.0.3 (MIT): https://registry.npmjs.org/js-binary-schema-parser/-/js-binary-schema-parser-2.0.3.tgz; see JS-BINARY-SCHEMA-PARSER-LICENSE.txt.
