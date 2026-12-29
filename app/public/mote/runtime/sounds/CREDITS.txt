@@ -1,0 +1,9 @@
+Mote playground sound effects
+Cat Growling and Hissing, dinoroki, CC0 1.0: https://freesound.org/people/dinoroki/sounds/679954/
+Public high-quality preview, SHA256 526479C2CC0D1D859B620570947C610DD2F3856C3A5440C7EE90AE0BB0E1AC08.
+Cat hissing, Zabuhailo, CC0 1.0: https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav
+Original SHA1 F7DF5552D045BFF90274A4069AA5635BEDF5E4C6, verified.
+growl-hiss.mp3 is a trimmed, filtered, crossfaded mono composition of the two CC0 animal sound recordings. No music.
+Kitten meows, Luke100000, CC0 1.0: https://freesound.org/people/Luke100000/sounds/476918/
+meow.mp3 is a mono compression of Mote's previously prepared meow0.wav based on that recording.
+License: https://creativecommons.org/publicdomain/zero/1.0/

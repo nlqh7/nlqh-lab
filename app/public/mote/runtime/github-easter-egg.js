@@ -4,6 +4,40 @@
   const header = document.querySelector('header');
   if (!toy || !header || !Mote?.Ink) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Local, licensed recordings only. Browser sound starts after a genuine interaction.
+  const audioRoot=new URL('sounds/',document.currentScript.src);
+  let gesture=false, pendingMeow=null, lastMeow=-Infinity, lastHiss=-Infinity,hissPlayed=false;
+  const clips={};
+  function prepareAudio(){
+    if(gesture)return;
+    gesture=true;
+    for(const [id,file] of Object.entries({hiss:'growl-hiss.mp3',meow:'meow.mp3'})){
+      const a=new Audio(new URL(file,audioRoot));a.preload='auto';clips[id]=a;
+      a.load();
+    }
+  }
+  addEventListener('pointerdown',prepareAudio,{capture:true,once:true});
+  addEventListener('keydown',prepareAudio,{capture:true,once:true});
+  function stopAudio(){for(const a of Object.values(clips)){a.pause();a.currentTime=0}pendingMeow=null}
+  addEventListener('hashchange',()=>{stopAudio();hissPlayed=false});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});
+  function level(){
+    try{const v=localStorage.getItem('mote-demo-volume');if(v!==null)return Math.max(0,Math.min(1,Number(v)/100||0))}catch{}
+    return .5
+  }
+  function playClip(id,loud){
+    if(!gesture||document.hidden||document.body.dataset.view!=='play'||loud<=0||!clips[id])return false;
+    const a=clips[id],other=clips[id==='meow'?'hiss':'meow'];
+    if(other&&!other.paused)other.pause();
+    a.volume=Math.min(.85,Math.max(0,loud*.78));a.currentTime=0;
+    a.play().catch(()=>{});return true
+  }
+  const vocalize=Mote.Follower.prototype.vocalize;
+  Mote.Follower.prototype.vocalize=function(loud){
+    const result=vocalize.call(this,loud);
+    if(document.body.dataset.view==='play'&&this.action?.kind==='meow')pendingMeow={level:loud,at:performance.now()};
+    return result
+  };
   let bounds = null;
   const layout = () => {
     toy.style.top = Math.round(header.getBoundingClientRect().bottom + 58) + 'px';
@@ -55,13 +89,22 @@
     const now=performance.now(),dt=last?Math.min(.05,Math.max(0,(now-last)/1000)):0;last=now;
     const dist=Math.hypot(x-bounds.x,(y-size*.47)-bounds.y);
     const close=dist<Math.max(52,size*.99+14),far=dist>Math.max(78,size*1.48+18);
-    if(!inside&&close){inside=true;activated=now;lookYaw=yaw;}
+    if(!inside&&close){inside=true;activated=now;lookYaw=yaw;hissPlayed=false;}
     else if(inside&&far)inside=false;
     const k=reduced.matches?1:1-Math.exp(-dt/(inside?.075:.16));
     amount=mix(amount,inside?1:0,k);
     if(amount<.012&&!inside)amount=0;
     const state=inside?'puffed':amount>0?'recovering':'idle';
     if(toy.dataset.reaction!==state)toy.dataset.reaction=state;
+    if(pendingMeow&&now-pendingMeow.at>650)pendingMeow=null;
+    // Only play when the displayed pose has actually entered the speaking animation.
+    if(pendingMeow&&p.fx==='meow'&&p.mouth>.035&&now-lastMeow>300){
+      if(playClip('meow',pendingMeow.level)){lastMeow=now;hissPlayed=true}
+      pendingMeow=null
+    }
+    if(inside&&amount>.32&&!hissPlayed&&!pendingMeow&&p.fx!=='meow'&&now-lastHiss>1800&&playClip('hiss',level())){
+      hissPlayed=true;lastHiss=now
+    }
     if(amount===0)return draw.call(this,ctx,p,yaw,x,y,size,bones);
     patchSoft();
     const w=ease(amount);
@@ -77,9 +120,9 @@
       shoulder:raised(base.shoulder,-1.2),hip:raised(base.hip,4),
       spine:raised(base.spine,15.5),head:raised(base.head,-7.5),
       blink:mix(base.blink,0,w),ears:base.ears.map(v=>mix(v,1.06,w)),
-      pitch:mix(base.pitch,-.15,w),mouth:Math.max(base.mouth||0,.55*w),
+      pitch:mix(base.pitch,-.15,w),mouth:p.fx==='meow'?p.mouth:Math.max(base.mouth||0,.55*w),
       tuck:mix(base.tuck||0,.46,w),smile:0,headYaw:0,twirl:(base.twirl||0)*(1-w),
-      bank:(base.bank||0)*(1-w),somersault:(base.somersault||0)*(1-w),fx:undefined,hit:undefined
+      bank:(base.bank||0)*(1-w),somersault:(base.somersault||0)*(1-w),fx:p.fx==='meow'?'meow':undefined,bubble:p.fx==='meow'?p.bubble:0,hit:undefined
     };
     q.legs=base.legs.map(leg=>({...leg,root:raised(leg.root,leg.front?-1.2:4)}));
     q.tail=[raised(base.tail[0],4)];
