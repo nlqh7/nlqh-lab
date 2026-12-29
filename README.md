@@ -32,6 +32,9 @@ Add a topic to `app/src/catalog.js` with a stable slug, Chinese title, short des
 
 Keep unavailable tools out of the main catalog. The five-card draw in `app/src/discovery.js` uses a separate pool of playable or immediately usable actions. The tearing and dealing interaction is inspired by [Yash’s Card pack](https://holo.yashb.xyz/). The spring model, segmented foil seal, synthesizer and character sprites are adapted from [PRISM](https://github.com/Lone3m-tech/prism-holo-pack) under MIT, with card foil rendering by [cards-css](https://github.com/kongyo2/cards-css).
 
+## Ability challenges
+
+Open `/#/games` to play eight browser-based reaction, speed and memory challenges. They are original implementations inspired by the publicly described test mechanics at [Human Benchmark](https://humanbenchmark.com/), with original artwork, wording and word/passage lists. No Human Benchmark implementation, scores or percentile data are included. Personal bests are stored locally; timing depends on browser, hardware and device. The site's animated cursor is suppressed inside the test field to keep pointing and timing consistent.
 ## Mote playground
 
 Open `/#/games` then Mote, or visit `/mote/index.html#play`. The independent Mote demo is delivered as a minified browser build of revision `41a1cb09c577f235401fe8990aa3026c50f3d2b5`, without source maps. The HTML adds a return link to NLQH Lab and the site favicon. Its separately maintained development repository, research files and original-site resources are excluded. The Mote demo has a separate distribution notice in `app/public/mote/NOTICE.txt`; this delivery build is not part of the site AGPL source. All interactions are local to the browser.

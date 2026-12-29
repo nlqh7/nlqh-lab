@@ -23,7 +23,7 @@ export function setupSiteMote() {
   let engine, loading, retryAt = 0, cat, ink, frame = 0, last = 0, pos, drawn = false, lastInput = 0, lastFrame = 0;
   const ready = () => enabled && pointerMedia.matches && !quiet.matches && !document.hidden && document.hasFocus();
   const sync = () => document.querySelectorAll('[data-site-mote-toggle]').forEach(b => { b.hidden = !pointerMedia.matches || quiet.matches; b.setAttribute('aria-pressed', String(enabled)); b.title = enabled ? '关闭猫咪光标' : '开启猫咪光标'; });
-  const interactive = target => target instanceof Element && !target.closest('input,textarea,select,[contenteditable],dialog[open],iframe');
+  const interactive = target => target instanceof Element && !target.closest('input,textarea,select,[contenteditable],dialog[open],iframe,[data-no-mote]');
   const wrap = () => { const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.ceil(WIDTH*dpr); canvas.height = Math.ceil(HEIGHT*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); };
   wrap();
   const hide = () => { cancelAnimationFrame(frame); frame=0; last=0; cat=null; drawn=false; pos=null; layer.hidden=true; root.classList.remove('site-mote-active'); };
