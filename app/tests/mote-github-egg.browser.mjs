@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+import {mkdir,writeFile} from 'node:fs/promises';
+const {chromium}=createRequire(resolve('tmp/browser-check/package.json'))('playwright');
+const out=resolve('tmp/mote-github-qa');await mkdir(out,{recursive:true});
+const base=process.env.PLAY_TEST_URL||'http://127.0.0.1:4431';
+const b=await chromium.launch({channel:'chrome',headless:true});const results=[];
+try{for(const [width,height,mobile,model,motion] of [[1440,900,false,'05','no-preference'],[390,844,true,'05','no-preference'],[320,750,true,'05','reduce'],[1440,900,false,'softstep','no-preference']]){
+const c=await b.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:motion});const p=await c.newPage();let errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.goto(base+'/mote/'+(model==='softstep'?'?model=softstep':'')+'#play');
+let toy=p.locator('#github-toy');await toy.waitFor();assert.equal(await toy.getAttribute('href'),'https://github.com/nlqh7/Mote');await p.waitForTimeout(1100);
+const box=await toy.boundingBox();assert(box.x>=0&&box.y>=0&&box.x+box.width<=width);assert(box.y>await p.locator('header').evaluate(e=>e.getBoundingClientRect().bottom));
+assert.equal(await toy.getAttribute('data-reaction'),'idle');
+const touch=mobile?await c.newCDPSession(p):null;let touching=false;const move=async(x,y)=>{if(mobile){await touch.send('Input.dispatchTouchEvent',{type:touching?'touchMove':'touchStart',touchPoints:[{x,y}]});touching=true}else await p.mouse.move(x,y,{steps:14})};
+await move(width*.6,height*.49);await p.waitForTimeout(700);assert.equal(await toy.getAttribute('data-reaction'),'idle');
+await move(box.x+box.width+25,box.y+box.height*.65+25);await p.waitForFunction(()=>document.querySelector('#github-toy').dataset.reaction==='puffed',null,{timeout:8000});await p.waitForTimeout(400);
+await p.screenshot({path:resolve(out,'puffed-'+width+'-'+model+'.png')});
+await move(width*.64,height*.48);await p.waitForFunction(()=>document.querySelector('#github-toy').dataset.reaction==='idle',null,{timeout:8000});
+await p.screenshot({path:resolve(out,'recovered-'+width+'-'+model+'.png')});
+if(touching)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.locator('#sheetTab').click();await p.waitForURL(u=>u.hash==='#sheet');assert.equal(await toy.isVisible(),false);await p.locator('#playTab').click();await p.waitForURL(u=>u.hash==='#play');assert.equal(await toy.isVisible(),true);
+assert.deepEqual(errors,[]);results.push({width,height,mobile,model,motion,puffed:true,recovered:true,errors});await c.close();console.log(width,model,'PASS');
+}}finally{await b.close()};await writeFile(resolve(out,'results.json'),JSON.stringify(results,null,2));

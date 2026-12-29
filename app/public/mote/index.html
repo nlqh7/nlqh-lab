@@ -15,6 +15,11 @@
   .mote-credit{padding:0 22px 8px;text-align:center;font-size:11px;line-height:1.45;color:var(--soft)}
   .mote-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   @media(max-width:800px){header .repo-link{height:32px;padding:0 10px;font-size:12px}body:not([data-view=home]) header .brand{font-size:0;gap:0}}
+  #github-toy{position:absolute;top:128px;left:24px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;z-index:4;background:transparent;color:var(--ink);opacity:.84;transition:background .16s,opacity .16s;touch-action:manipulation}
+  #github-toy svg{width:31px;height:31px;display:block;pointer-events:none}
+  #github-toy:hover,#github-toy:focus-visible{background:var(--chip);opacity:1}
+  #github-toy:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  @media(max-width:760px){#github-toy{left:12px;width:40px;height:40px}#github-toy svg{width:29px;height:29px}}
 </style>
 <body data-view="home">
 <header>
@@ -54,6 +59,7 @@
   <a id="hero" href="#play" aria-label="Open playground"><canvas></canvas></a>
 </main>
 <main id="play" hidden>
+  <a id="github-toy" data-reaction="idle" href="https://github.com/nlqh7/Mote" aria-label="Mote on GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.22.48-2.69-.94-2.69-.94-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.32.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.58.82-2.14-.08-.2-.36-1.01.08-2.11 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4.01 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.14 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.18c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
   <button id="yarn" aria-label="Drag yarn" title="Drag yarn">
     <svg viewBox="0 0 82 58" fill="none" stroke="#f9f8f4" stroke-width="2.6" stroke-linecap="round">
       <path class="strand" d="M22 41Q39 56 49 46T76 48" stroke-width="7"/>
@@ -111,4 +117,5 @@ One more nap.</textarea></dialog>
 <script src="runtime/ink.js"></script>
 <script src="runtime/follow.js"></script>
 <script src="runtime/app.js"></script>
+<script src="runtime/github-easter-egg.js"></script>
 </body></html>

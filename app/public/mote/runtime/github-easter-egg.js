@@ -1,0 +1,88 @@
+// Web playground-only easter egg. The desktop engine and normal cat poses are unchanged.
+;(() => {
+  const toy = document.getElementById('github-toy');
+  const header = document.querySelector('header');
+  if (!toy || !header || !Mote?.Ink) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let bounds = null;
+  const layout = () => {
+    toy.style.top = Math.round(header.getBoundingClientRect().bottom + 35) + 'px';
+    const r = toy.getBoundingClientRect();
+    bounds = r.width ? {x:r.left+r.width/2,y:r.top+r.height/2} : null;
+  };
+  const observer = new ResizeObserver(layout);
+  observer.observe(header);
+  observer.observe(toy);
+  addEventListener('resize',layout);
+  addEventListener('hashchange',()=>{inside=false;amount=0;last=0;toy.dataset.reaction='idle';requestAnimationFrame(layout)});
+  let inside=false,amount=0,last=0,activated=0;
+  const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const ease=t=>clamp(t)**2*(3-2*clamp(t));
+  const fur = (ink,p,soft) => {
+    const w=p.githubPuff||0;
+    if(w<.02)return;
+    // Use the same implicit field, contour and cream outline as the real cat.
+    const tail=soft&&ink.softTail?.length===p.tail.length?ink.softTail:p.tail;
+    const plume=tail.map((a,i)=>[...a,(1.83+3.55*(1-i/16)**.95)+w*(2.3+6.4*Math.sin(Math.PI*i/16)**.62)]);
+    ink.sweep(plume,Math.max(2,6.5-3*w));
+    for(const [root,lift] of [[Mote.lerp(p.shoulder,p.spine,.52),17],[p.spine,21],[Mote.lerp(p.spine,p.hip,.53),17]]){
+      const base=[root[0],root[1],root[2]+10,5.5*w];
+      const tip=[root[0]+3.0*w,root[1],root[2]+16+lift*w*.63,.8];
+      ink.sweep([base,tip],2.5);
+    }
+  };
+  const body=Mote.Ink.prototype.body;
+  Mote.Ink.prototype.body=function(p){body.call(this,p);if(p.githubPuff)fur(this,p,false)};
+  let patchedSoft=null;
+  function patchSoft(){
+    if(typeof Mote.skinSoftStep!=='function'||Mote.skinSoftStep===patchedSoft)return;
+    const old=Mote.skinSoftStep;
+    patchedSoft=function(ink,p){old(ink,p);if(p.githubPuff)fur(ink,p,true)};
+    Mote.skinSoftStep=patchedSoft;
+  }
+  const draw=Mote.Ink.prototype.draw;
+  Mote.Ink.prototype.draw=function(ctx,p,yaw,x,y,size=40,bones=false){
+    if(ctx.canvas.id!=='stage'||document.body.dataset.view!=='play'||bones||!bounds)
+      return draw.call(this,ctx,p,yaw,x,y,size,bones);
+    const now=performance.now(),dt=last?Math.min(.05,Math.max(0,(now-last)/1000)):0;last=now;
+    const dist=Math.hypot(x-bounds.x,(y-size*.47)-bounds.y);
+    const close=dist<Math.max(52,size*.99+14),far=dist>Math.max(78,size*1.48+18);
+    if(!inside&&close){inside=true;activated=now;}
+    else if(inside&&far)inside=false;
+    const k=reduced.matches?1:1-Math.exp(-dt/(inside?.075:.16));
+    amount=mix(amount,inside?1:0,k);
+    if(amount<.012&&!inside)amount=0;
+    const state=inside?'puffed':amount>0?'recovering':'idle';
+    if(toy.dataset.reaction!==state)toy.dataset.reaction=state;
+    if(amount===0)return draw.call(this,ctx,p,yaw,x,y,size,bones);
+    patchSoft();
+    const w=ease(amount);
+    // The shape is built from the existing pose rather than scaling a sprite.
+    const raised=(a,z)=>[a[0],a[1],a[2]+z*w];
+    const idle=Mote.pose('idle',0);
+    const base=Mote.blend(p,idle,w*.66);
+    const q={...base,githubPuff:w,
+      shoulder:raised(base.shoulder,4),hip:raised(base.hip,4.5),
+      spine:raised(base.spine,14),head:raised(base.head,-3),
+      blink:mix(base.blink,0,w),ears:base.ears.map(v=>mix(v,.92,w)),
+      pitch:mix(base.pitch,-.09,w),mouth:Math.max(base.mouth||0,.64*w),
+      smile:0,headYaw:0,fx:undefined,hit:undefined
+    };
+    q.legs=base.legs.map(leg=>({...leg,root:raised(leg.root,leg.front?4:4.5)}));
+    q.tail=[raised(base.tail[0],4.5)];
+    for(let i=1;i<base.tail.length;i++){
+      const old=base.tail[i].map((v,j)=>v-base.tail[i-1][j]);
+      const u=(i-.5)/16, ang=.57+1.12*u;
+      const nx=mix(old[0],Math.cos(ang)*4.02,w);
+      const ny=mix(old[1],0.3*Math.sin(u*7),w);
+      const nz=mix(old[2],Math.sin(ang)*4.02,w);
+      const n=Math.hypot(nx,ny,nz)||1;
+      const v=q.tail[i-1];
+      q.tail.push([v[0]+nx*4.02/n,v[1]+ny*4.02/n,v[2]+nz*4.02/n]);
+    }
+    const burst=reduced.matches?0:Math.exp(-Math.max(0,now-activated)/240)*Math.sin((now-activated)/25)*w;
+    return draw.call(this,ctx,q,yaw,x+burst*size*.025,y-burst*size*.025,size,bones);
+  };
+  requestAnimationFrame(layout);
+})();
