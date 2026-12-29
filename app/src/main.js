@@ -14,7 +14,7 @@ import { atlasPage, setupAtlas, isAtlas, isGallery } from './atlas.js';
 import { heading, toolItem, ieltsPage, setupTimer, gamesPage, setupMatch } from './activities.js';
 import { mediaEntries, videoPage, audioPage, setupVideo, setupAudio } from './media-tools.js';
 import { setupSiteMote } from './site-mote.js';
-import { benchmarkTests, benchmarkPage, setupBenchmark } from './benchmark.js';
+import { benchmarkTests, benchmarkPage, setupBenchmark, setupBenchmarkShelf } from './benchmark.js';
 
 const downloads = [
   {
@@ -125,6 +125,7 @@ function renderRoute(focus = false) {
       break;
     case '/games':
       content = page(gamesPage(stamp));
+      setup = setupBenchmarkShelf;
       break;
     case '/games/match':
       content = page(
