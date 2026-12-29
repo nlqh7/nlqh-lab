@@ -9,15 +9,16 @@ const b=await chromium.launch({channel:'chrome',headless:true});const results=[]
 try{for(const [width,height,mobile,model,motion] of [[1440,900,false,'05','no-preference'],[390,844,true,'05','no-preference'],[320,750,true,'05','reduce'],[1440,900,false,'softstep','no-preference']]){
 const c=await b.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:motion});const p=await c.newPage();let errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.goto(base+'/mote/'+(model==='softstep'?'?model=softstep':'')+'#play');
-let toy=p.locator('#github-toy');await toy.waitFor();assert.equal(await toy.getAttribute('href'),'https://github.com/nlqh7/Mote');await p.waitForTimeout(1100);
+await p.evaluate(()=>{const draw=Mote.Ink.prototype.draw,face=Mote.Ink.prototype.face;Mote.Ink.prototype.draw=function(ctx,p,yaw,x,y,size,...rest){if(ctx.canvas.id==='stage')window.__moteGaze={x,y,size};return draw.call(this,ctx,p,yaw,x,y,size,...rest)};Mote.Ink.prototype.face=function(ctx,p,yaw,size){if(ctx.canvas.id==='stage'&&window.__moteGaze)window.__moteGaze.yaw=yaw;return face.call(this,ctx,p,yaw,size)}});let toy=p.locator('#github-toy');await toy.waitFor();assert.equal(await toy.getAttribute('href'),'https://github.com/nlqh7/Mote');await p.waitForTimeout(1100);
 const box=await toy.boundingBox();assert(box.x>=0&&box.y>=0&&box.x+box.width<=width);assert(box.y>await p.locator('header').evaluate(e=>e.getBoundingClientRect().bottom));
 assert.equal(await toy.getAttribute('data-reaction'),'idle');
 const touch=mobile?await c.newCDPSession(p):null;let touching=false;const move=async(x,y)=>{if(mobile){await touch.send('Input.dispatchTouchEvent',{type:touching?'touchMove':'touchStart',touchPoints:[{x,y}]});touching=true}else await p.mouse.move(x,y,{steps:14})};
 await move(width*.6,height*.49);await p.waitForTimeout(700);assert.equal(await toy.getAttribute('data-reaction'),'idle');
-await move(box.x+box.width+25,box.y+box.height*.65+25);await p.waitForFunction(()=>document.querySelector('#github-toy').dataset.reaction==='puffed',null,{timeout:8000});await p.waitForTimeout(400);
+await move(box.x+box.width+25,box.y+box.height*.65+25);await p.waitForFunction(()=>document.querySelector('#github-toy').dataset.reaction==='puffed',null,{timeout:8000});await p.waitForTimeout(580);
+const checkFacing=async()=>{const dot=await p.evaluate(()=>{let {x,y,size,yaw}=window.__moteGaze,b=document.querySelector('#github-toy').getBoundingClientRect(),dx=b.x+b.width/2-x,dy=b.y+b.height/2-(y-size*.4),fx=-Math.cos(yaw),fy=.37461*Math.sin(yaw);return (dx*fx+dy*fy)/(Math.hypot(dx,dy)*Math.hypot(fx,fy)||1)});assert.ok(dot>.94,'not facing icon: '+dot);return dot};const facing1=await checkFacing();
 await p.screenshot({path:resolve(out,'puffed-'+width+'-'+model+'.png')});
-await move(width*.64,height*.48);await p.waitForFunction(()=>document.querySelector('#github-toy').dataset.reaction==='idle',null,{timeout:8000});
+await move(box.x+box.width+9,box.y+box.height+48);await p.waitForTimeout(700);await p.waitForFunction(()=>document.querySelector('#github-toy').dataset.reaction==='puffed');const facing2=await checkFacing();await move(width*.64,height*.48);await p.waitForFunction(()=>document.querySelector('#github-toy').dataset.reaction==='idle',null,{timeout:8000});
 await p.screenshot({path:resolve(out,'recovered-'+width+'-'+model+'.png')});
 if(touching)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.locator('#sheetTab').click();await p.waitForURL(u=>u.hash==='#sheet');assert.equal(await toy.isVisible(),false);await p.locator('#playTab').click();await p.waitForURL(u=>u.hash==='#play');assert.equal(await toy.isVisible(),true);
-assert.deepEqual(errors,[]);results.push({width,height,mobile,model,motion,puffed:true,recovered:true,errors});await c.close();console.log(width,model,'PASS');
+assert.deepEqual(errors,[]);results.push({width,height,mobile,model,motion,puffed:true,recovered:true,facing1,facing2,errors});await c.close();console.log(width,model,'PASS');
 }}finally{await b.close()};await writeFile(resolve(out,'results.json'),JSON.stringify(results,null,2));
