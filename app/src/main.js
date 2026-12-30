@@ -11,9 +11,10 @@ import { coast, setupCoast, header, stamp } from './coast.js';
 import './rooms.css';
 import { galleryPage, setupGallery } from './gallery.js';
 import { atlasPage, setupAtlas, isAtlas, isGallery } from './atlas.js';
-import { heading, toolItem, ieltsPage, setupTimer, gamesPage, setupMatch } from './activities.js';
+import { heading, toolItem, ieltsPage, setupTimer, gamesPage, setupMatch, standaloneGamePage, setupStandaloneGame } from './activities.js';
 import { mediaEntries, videoPage, audioPage, setupVideo, setupAudio } from './media-tools.js';
 import { setupSiteMote } from './site-mote.js';
+import { featuredGames } from './content-catalog.js';
 import { benchmarkTests, benchmarkPage, setupBenchmark, setupBenchmarkShelf } from './benchmark.js';
 
 const downloads = [
@@ -86,9 +87,10 @@ function renderRoute(focus = false) {
   const topic = topics.find((t) => '/' + t.slug === path);
   const detail = path.startsWith('/games/');
   const benchmark = benchmarkTests.find(t => path === '/games/' + t.id);
+  const standalone = featuredGames.find(g=>g.href === '#' + path);
   const mediaDetail = path.startsWith('/downloads/');
   const title =
-    (path === '/interfaces' && !isGallery() && !isAtlas() ? '界面示例 · 动效实验室' : topic?.zh) ?? benchmark?.title ??
+    (path === '/interfaces' && !isGallery() && !isAtlas() ? '界面示例 · 动效实验室' : topic?.zh) ?? benchmark?.title ?? standalone?.title ??
     ({
       '/': '收藏与作品',
       '/games/match': '翻牌配对',
@@ -153,7 +155,10 @@ function renderRoute(focus = false) {
       content = page('<p>筹备中</p>');
       break;
     default:
-      if (benchmark) {
+      if (standalone) {
+        content = page(standaloneGamePage(standalone));
+        setup = setupStandaloneGame;
+      } else if (benchmark) {
         content = page(benchmarkPage(benchmark));
         setup = root => setupBenchmark(root, benchmark);
       } else content = page('<a class="primary-link" href="#/">查看全部专题 →</a>');

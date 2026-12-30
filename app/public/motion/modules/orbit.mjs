@@ -1,5 +1,5 @@
 // Motion Atlas · Pixel Orbit · orbit
-// Give the host an explicit height. Call destroy() on unmount.
+// const fx = mount(emptyHost); fx.destroy() on unmount. Give the host an explicit height.
 const defaults = {"speed":0.8,"count":14};
 
 function create(api) {
@@ -25,42 +25,48 @@ function create(api) {
     canvas.height = state.h * scale;
   }
   function frame(dt) {
-    const w = canvas.width,
-      h = canvas.height,
-      r = Math.min(w, h) * 0.21,
-      n = p.count;
-    c.clearRect(0, 0, w, h);
     t += dt * p.speed;
-    c.fillStyle = '#d0ff5a';
-    for (let i = 0; i < n; i++)
-      for (let j = 1; j < n / 2; j++) {
-        const a = ((i + (j % 2) * 0.5) * Math.PI * 2) / n + t * (mode === 0 ? 0.6 : 1);
-        const b = (j * 2 * Math.PI) / n;
-        const z = Math.sin(b) * Math.cos(a);
-        if (z <= 0) continue;
-        const y = Math.cos(b),
-          x = Math.sin(b) * Math.sin(a);
-        const light =
-          mode === 0
-            ? 0.76 + 0.24 * Math.sin(a * 2 + t * 2)
-            : mode === 1
-              ? 0.15 + 0.85 * Math.exp(-8 * (x - Math.sin(t * 2)) ** 2)
-              : 0.5 + 0.5 * Math.cos(5 * y - 4 * t);
-        const s = (r * 3.4) / n;
-        c.globalAlpha = (0.2 + 0.8 * z) * (0.15 + 0.85 * light);
-        c.save();
-        c.translate(0.5 * w + x * r, 0.35 * h + y * r);
-        c.transform(Math.cos(a), 0, -Math.cos(b) * Math.sin(a), Math.sin(b), 0, 0);
-        c.fillRect(-s / 2, -s / 2, s, s);
-        c.restore();
-      }
+    drawOrbit(c, t, mode, p.count);
     return true;
   }
   return { resize, frame, start: () => select(0) };
 }
 
+// Draw one frame in backing pixels. Supply elapsed seconds, freeze the clock for reduced motion.
+// drawOrbit(ctx, seconds)
+function drawOrbit(c, t, mode = 0, n = 14) {
+  const { width: w, height: h } = c.canvas;
+  c.save();
+  const r = Math.min(w, h) * 0.21;
+  c.clearRect(0, 0, w, h);
+  c.fillStyle = '#d0ff5a';
+  for (let i = 0; i < n; i++)
+    for (let j = 1; j < n / 2; j++) {
+      const a = ((i + (j % 2) * 0.5) * Math.PI * 2) / n + t * (mode === 0 ? 0.6 : 1);
+      const b = (j * 2 * Math.PI) / n;
+      const z = Math.sin(b) * Math.cos(a);
+      if (z <= 0) continue;
+      const y = Math.cos(b),
+        x = Math.sin(b) * Math.sin(a);
+      const light =
+        mode === 0
+          ? 0.76 + 0.24 * Math.sin(a * 2 + t * 2)
+          : mode === 1
+            ? 0.15 + 0.85 * Math.exp(-8 * (x - Math.sin(t * 2)) ** 2)
+            : 0.5 + 0.5 * Math.cos(5 * y - 4 * t);
+      const s = (r * 3.4) / n;
+      c.globalAlpha = (0.2 + 0.8 * z) * (0.15 + 0.85 * light);
+      c.save();
+      c.translate(0.5 * w + x * r, 0.35 * h + y * r);
+      c.transform(Math.cos(a), 0, -Math.cos(b) * Math.sin(a), Math.sin(b), 0, 0);
+      c.fillRect(-s / 2, -s / 2, s, s);
+      c.restore();
+    }
+  c.restore();
+}
+
 // One mount per host. The returned disposer releases events, observers and animation frames.
-function mount(host, options = {}) {
+function mount(host, options = {}, { still = false } = {}) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
   if (root.childNodes.length)
     throw Error('Use an empty host or destroy the previous effect first.');
@@ -69,11 +75,12 @@ function mount(host, options = {}) {
   const controller = new AbortController();
   const on = (el, event, fn) => el.addEventListener(event, fn, { signal: controller.signal });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const state = { w: 0, h: 0, reduce: media.matches, t: 0, paused: false };
+  const state = { w: 0, h: 0, reduce: still || media.matches, t: 0, paused: false };
   function view(html, css = '') {
     root.innerHTML = `<style>
       :host{display:block;position:relative;overflow:hidden;isolation:isolate}
       *{box-sizing:border-box}
+      [hidden]{display:none!important}
       section{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;
         font:500 16px/1.4 system-ui,"Microsoft YaHei",sans-serif; container-type:inline-size;
         user-select:none;-webkit-user-select:none;color:#181821;background:#f0f1f6;color-scheme:light}
@@ -90,13 +97,13 @@ function mount(host, options = {}) {
    nav{bottom:10%;gap:6px}
    nav button{border-radius:4px;color:#dffaaf;background:#2f381f;font:13px monospace;min-height:35px}
    nav [aria-pressed=true]{background:#cdff58}
- 
+
       @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
     </style><section>${html}</section>`;
     return root.querySelector('section');
   }
   const $ = (selector) => root.querySelector(selector);
-  const effect = create({ p, state, on, clamp, view, $ });
+  const effect = create({ p, state, on, clamp, view, $ }) ?? {};
   let raf = 0,
     last = 0,
     visible = true,
@@ -126,11 +133,13 @@ function mount(host, options = {}) {
     }
   }
   function sync() {
-    state.reduce = media.matches;
+    state.reduce = still || media.matches;
     for (const a of root.querySelectorAll('*'))
       for (const anim of a.getAnimations()) {
-        if (state.reduce) anim.cancel();
-        else if (state.paused || !visible || document.hidden) anim.pause();
+        if (state.reduce) {
+          if (Number.isFinite(anim.effect?.getComputedTiming().endTime)) anim.finish();
+          else anim.cancel();
+        } else if (state.paused || !visible || document.hidden) anim.pause();
         else if (anim.playState === 'paused') anim.play();
       }
     last = 0;
@@ -163,7 +172,9 @@ function mount(host, options = {}) {
       sync();
     },
     destroy() {
+      if (dead) return;
       dead = true;
+      effect.destroy?.();
       controller.abort();
       ro.disconnect();
       io.disconnect();

@@ -56,21 +56,28 @@ export function setupGallery(app) {
     { signal } = controller;
   const instances = new Map();
   let items = [];
+  const visible = new Set(), pending = new Set();
   const watch = new IntersectionObserver(
     (entries) => {
       for (const entry of entries)
         if (entry.isIntersecting) {
-          watch.unobserve(entry.target);
+          visible.add(entry.target);
           start(entry.target);
+        } else {
+          visible.delete(entry.target);
+          instances.get(entry.target)?.destroy();
+          instances.delete(entry.target);
         }
     },
     { rootMargin: '140px' },
   );
   async function start(host) {
+    if (pending.has(host) || instances.has(host)) return;
+    pending.add(host);
     const item = items.find((r) => r.id === host.dataset.art);
     try {
       const { code } = await loadEffect(item, signal);
-      if (signal.aborted) return;
+      if (signal.aborted || !visible.has(host)) return;
       const fx = code.mount(host);
       instances.set(host, fx);
     } catch {
@@ -80,7 +87,7 @@ export function setupGallery(app) {
         host.replaceChildren();
         start(host);
       };
-    }
+    } finally { pending.delete(host); }
   }
   function show(animate) {
     const q = input.value.trim().toLowerCase();
@@ -144,7 +151,7 @@ export function setupGallery(app) {
   readAtlas(signal)
     .then((rows) => {
       if (signal.aborted) return;
-      items = rows.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+      items = rows.sort((a, b) => (order.includes(a.id)?order.indexOf(a.id):order.length) - (order.includes(b.id)?order.indexOf(b.id):order.length));
       filters.innerHTML = ['全部', ...new Set(items.map((r) => r.group)), '收藏']
         .map((g) => `<button data-group="${g}">${g === '收藏' ? icon('star') : ''}${g}</button>`)
         .join('');

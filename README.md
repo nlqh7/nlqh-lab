@@ -35,6 +35,10 @@ Keep unavailable tools out of the main catalog. The five-card draw in `app/src/d
 ## Ability challenges
 
 Open `/#/games` to play eight browser-based reaction, speed and memory challenges. They are original implementations inspired by the publicly described test mechanics at [Human Benchmark](https://humanbenchmark.com/), with original artwork, wording and word/passage lists. No Human Benchmark implementation, scores or percentile data are included. Personal bests are stored locally; timing depends on browser, hardware and device. The site's animated cursor is suppressed inside the test field to keep pointing and timing consistent.
+## Standalone arcade
+
+The arcade links to the original free-flight browser runtime (Petalwake MIT adaptation, see games/flight/CREDITS.md), the Chromium BSD dinosaur runner, five-second local timing challenge, and Snowbody (third-party shared Claude artifact, see games/snowbody/CREDITS.md). These load independently of the main site; no embedded Claude page. Private flight preview extras and user-supplied soundtrack are not included.
+
 ## Mote playground
 
 Open `/#/games` then Mote, or visit `/mote/index.html#play`. The independent Mote demo is delivered as a minified browser build of revision `41a1cb09c577f235401fe8990aa3026c50f3d2b5`, without source maps. The HTML adds a return link to NLQH Lab and the site favicon. Its separately maintained development repository, research files and original-site resources are excluded. The Mote demo has a separate distribution notice in `app/public/mote/NOTICE.txt`; this delivery build is not part of the site AGPL source. All interactions are local to the browser.
@@ -45,7 +49,7 @@ Open `/#/interfaces` for the interactive gallery. Each title opens the correspon
 
 For agents, fetch `/motion/registry.json`, select an item using its group, keywords and use case, then resolve `module` and `preview` relative to the registry URL. Verify the SHA-256 of the original module. Mount it in an empty container with an explicit height, call `fx.update(options)` to adjust it and `fx.destroy()` on unmount. Check the interaction against the item's `check` field.
 
-The site adapts twelve standalone examples from Motion Atlas revision `565f62f2483c`. The sync step applies the designs in `app/motion-art.mjs` to each module. The registry records both `upstreamSha256` and the distributed module's `sha256`. To refresh, build the reviewed upstream project, then run `node app/sync-motion.mjs <atlas-project-root>` here. The script checks the selected modules before writing them, omits note references and rewrites preview links. Run `node app/sync-motion.mjs` without an upstream path or environment variable to verify the local snapshot. No private site, notes or local paths are required at runtime.
+The site adapts 46 standalone examples from Motion Atlas revision `38d849fbed1be9e2cfbc781d5fb36f0c3f2c4a63`. The sync step applies the designs in `app/motion-art.mjs` to each module. The registry records both `upstreamSha256` and the distributed module's `sha256`. To refresh, build the reviewed upstream project, then run `node app/sync-motion.mjs <atlas-project-root>` here. The script checks the selected modules before writing them, omits note references and rewrites preview links. Run `node app/sync-motion.mjs` without an upstream path or environment variable to verify the local snapshot. No private site, notes or local paths are required at runtime.
 
 ## Deployment
 

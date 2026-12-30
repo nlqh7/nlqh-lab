@@ -1,6 +1,7 @@
 import { poster } from './posters.js';
 import { cover } from './covers.js';
 import { benchmarkShelf } from './benchmark.js';
+import { featuredGames } from './content-catalog.js';
 
 export function heading(title, path = '#/', label = '返回首页', illustration = '', edition = '') {
   return `<div class="hub-intro"><a class="back-link" href="${path}"><span aria-hidden="true">←</span> ${label}</a>
@@ -103,10 +104,11 @@ export function setupTimer(root) {
 }
 
 export function gamesPage(stamp) {
-  return `${benchmarkShelf()}<section class="game-options">
+  return `<section class="game-options">
     <div class="mote-game-card"><a href="/mote/index.html#play"><span class="mote-art" aria-hidden="true"><em>Mote</em><svg viewBox="0 0 44 44" fill="none"><path fill="#09090e" stroke="#faf9f3" stroke-width="2.2" d="M4 24Q2 11 6 4Q8 0 18 12Q22 11 26 12Q36 1 38 5Q41 13 39 24Q40 38 22 40Q4 39 4 24Z"/><g fill="#0c0a0b" stroke="#ffca48" stroke-width="2.1"><ellipse cx="15" cy="26" rx="3.6" ry="4.2"/><ellipse cx="29" cy="26" rx="3.6" ry="4.2"/></g></svg></span><strong>Mote 微灵 <span aria-hidden="true">↗</span></strong></a><a class="mote-project-link" href="https://github.com/nlqh7/Mote" target="_blank" rel="noopener noreferrer" aria-label="Mote on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.22.48-2.69-.94-2.69-.94-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.32.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.58.82-2.14-.08-.2-.36-1.01.08-2.11 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4.01 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.14 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.18c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a></div>
     <a href="#/games/match"><span class="play-art" aria-hidden="true"><em>Pairs</em>${['ielts', 'games', 'ielts'].map((k) => `<i>${stamp(k)}</i>`).join('')}</span><strong>翻牌配对 <span>↗</span></strong></a>
-  </section>`;
+    ${featuredGames.map(g => `<a href="${g.href}" class="arcade-entry" data-art="${g.art}"><span class="play-art arcade-art" aria-hidden="true"><em>${g.mark}</em></span><strong>${g.title}<span aria-hidden="true">↗</span></strong></a>`).join('')}
+  </section>${benchmarkShelf()}`;
 }
 
 export function setupMatch(root, topics) {
@@ -166,4 +168,12 @@ export function setupMatch(root, topics) {
   root.querySelector('[data-deal]').onclick = deal;
   deal();
   return () => clearTimeout(timeout);
+}
+
+export function standaloneGamePage(game) {
+ return `<section class="arcade-player" data-no-mote><iframe title="${game.title}" src="${game.runtime}?embedded=1" allow="camera; autoplay; fullscreen" allowfullscreen></iframe><div class="arcade-player-controls"><button type="button" class="tool-action" data-game-fullscreen>全屏体验</button><span>${game.desc}</span></div></section>`;
+}
+export function setupStandaloneGame(root) {
+ const frame = root.querySelector('.arcade-player iframe');
+ root.querySelector('[data-game-fullscreen]').onclick = () => { if(frame.requestFullscreen) frame.requestFullscreen().catch(()=>{}); };
 }

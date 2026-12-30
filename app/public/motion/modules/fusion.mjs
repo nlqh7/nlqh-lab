@@ -1,9 +1,9 @@
 // Motion Atlas · Metaballs · fusion
-// Give the host an explicit height. Call destroy() on unmount.
+// const fx = mount(emptyHost); fx.destroy() on unmount. Give the host an explicit height.
 const defaults = {"speed":0.8,"radius":23,"soft":5};
 
 function create(api) {
-  const { state, p, clamp } = api;
+  const { p } = api;
   const { canvas, ctx, pointer: q, resize } = surface(api, '#101011', 640);
   let t = 0,
     x = 0,
@@ -17,31 +17,43 @@ function create(api) {
     const follow = 1 - Math.exp(-7 * dt);
     x += ((q.active ? ((q.x - 0.5) * w) / unit : 0.38 * Math.cos(1.1 * t)) - x) * follow;
     y += ((q.active ? ((q.y - 0.5) * h) / unit : 0.24 * Math.sin(1.8 * t)) - y) * follow;
-    const r = (p.radius / 100) ** 2,
-      b = 0.35 * Math.cos(0.91 * t),
-      d = 0.17 * Math.sin(1.45 * t + 0.6);
     if (!image || image.width !== w || image.height !== h) image = ctx.createImageData(w, h);
-    const out = image.data;
-    for (let j = 0, k = 0; j < h; j++)
-      for (let i = 0; i < w; i++, k += 4) {
-        const u = (i - w * 0.5) / unit,
-          v = (j - h * 0.5) / unit;
-        const a =
-          r / (0.001 + (u - b) ** 2 + (v - d) ** 2) +
-          (0.52 * r) / (0.001 + (u + b) ** 2 + (v + d) ** 2) +
-          (0.35 * r) / (0.001 + (u - x) ** 2 + (v - y) ** 2);
-        const l = clamp(((a - 0.78) * 100) / p.soft, 0, 1);
-        
+    paintMetaballs(image, t, x, y, p);
+    ctx.putImageData(image, 0, 0);
+    return true;
+  }
+  return { resize, frame };
+}
+
+// Paint into a reusable ImageData buffer. x,y are offsets from center in short-side units.
+// paintMetaballs(image, seconds, 0, 0)
+function paintMetaballs(image, t, x = 0, y = 0, { radius = 23, soft = 5 } = {}) {
+  const { width: w, height: h } = image,
+    unit = Math.min(w, h);
+  const p = { radius, soft };
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const r = (p.radius / 100) ** 2,
+    b = 0.35 * Math.cos(0.91 * t),
+    d = 0.17 * Math.sin(1.45 * t + 0.6);
+
+  const out = image.data;
+  for (let j = 0, k = 0; j < h; j++)
+    for (let i = 0; i < w; i++, k += 4) {
+      const u = (i - w * 0.5) / unit,
+        v = (j - h * 0.5) / unit;
+      const a =
+        r / (0.001 + (u - b) ** 2 + (v - d) ** 2) +
+        (0.52 * r) / (0.001 + (u + b) ** 2 + (v + d) ** 2) +
+        (0.35 * r) / (0.001 + (u - x) ** 2 + (v - y) ** 2);
+      const l = clamp(((a - 0.78) * 100) / p.soft, 0, 1);
+
         const rim = clamp(1.4 / (1+a*a), 0, 1);
         out[k] = 255*(1-l) + (40 + 68*rim)*l;
         out[k + 1] = 173*(1-l) + (23 + 90*rim + 52*v)*l;
         out[k + 2] = 204*(1-l) + (231 + 23*rim)*l;
         out[k + 3] = 255;
-      }
-    ctx.putImageData(image, 0, 0);
-    return true;
-  }
-  return { resize, frame };
+    }
+  return image;
 }
 
 // Normalized pointer values and a bounded backing buffer.
@@ -75,7 +87,7 @@ function surface({ view, on, state, clamp }, color, pixels = 0) {
 }
 
 // One mount per host. The returned disposer releases events, observers and animation frames.
-function mount(host, options = {}) {
+function mount(host, options = {}, { still = false } = {}) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
   if (root.childNodes.length)
     throw Error('Use an empty host or destroy the previous effect first.');
@@ -84,11 +96,12 @@ function mount(host, options = {}) {
   const controller = new AbortController();
   const on = (el, event, fn) => el.addEventListener(event, fn, { signal: controller.signal });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const state = { w: 0, h: 0, reduce: media.matches, t: 0, paused: false };
+  const state = { w: 0, h: 0, reduce: still || media.matches, t: 0, paused: false };
   function view(html, css = '') {
     root.innerHTML = `<style>
       :host{display:block;position:relative;overflow:hidden;isolation:isolate}
       *{box-sizing:border-box}
+      [hidden]{display:none!important}
       section{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;
         font:500 16px/1.4 system-ui,"Microsoft YaHei",sans-serif; container-type:inline-size;
         user-select:none;-webkit-user-select:none;color:#181821;background:#f0f1f6;color-scheme:light}
@@ -102,13 +115,13 @@ function mount(host, options = {}) {
       /* NLQH Lab */
    section{background:#ffafcc}
    section:after{content:"";inset:0;position:absolute;background:radial-gradient(#65124b33 .85px,transparent 1px) 50%/6px 6px;pointer-events:none;mix-blend-mode:multiply}
- 
+
       @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
     </style><section>${html}</section>`;
     return root.querySelector('section');
   }
   const $ = (selector) => root.querySelector(selector);
-  const effect = create({ p, state, on, clamp, view, $ });
+  const effect = create({ p, state, on, clamp, view, $ }) ?? {};
   let raf = 0,
     last = 0,
     visible = true,
@@ -138,11 +151,13 @@ function mount(host, options = {}) {
     }
   }
   function sync() {
-    state.reduce = media.matches;
+    state.reduce = still || media.matches;
     for (const a of root.querySelectorAll('*'))
       for (const anim of a.getAnimations()) {
-        if (state.reduce) anim.cancel();
-        else if (state.paused || !visible || document.hidden) anim.pause();
+        if (state.reduce) {
+          if (Number.isFinite(anim.effect?.getComputedTiming().endTime)) anim.finish();
+          else anim.cancel();
+        } else if (state.paused || !visible || document.hidden) anim.pause();
         else if (anim.playState === 'paused') anim.play();
       }
     last = 0;
@@ -175,7 +190,9 @@ function mount(host, options = {}) {
       sync();
     },
     destroy() {
+      if (dead) return;
       dead = true;
+      effect.destroy?.();
       controller.abort();
       ro.disconnect();
       io.disconnect();

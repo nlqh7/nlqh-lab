@@ -1,171 +1,1123 @@
 {
   "schemaVersion": 1,
-  "origin": "Motion Atlas · original examples / NLQH Lab adaptations",
+  "origin": "Motion Atlas · native examples / NLQH Lab adaptations",
   "dependencies": [],
   "environment": "Browser ES module, Shadow DOM, ResizeObserver, IntersectionObserver, Web Animations, Canvas 2D",
   "usage": "import {mount} from \"./modules/<id>.mjs\"; const fx=mount(emptyHost, options); fx.update(options); fx.destroy();",
   "items": [
     {
-      "id": "harmonic",
-      "name": "谐波曲面",
-      "en": "Harmonic Field",
-      "group": "氛围背景",
-      "icon": "wave",
-      "hint": "移动指针，拨动波面",
-      "principle": "多层相位错开的曲线在交汇处叠亮，指针只改变附近的波形。",
-      "use": "首屏留白、音乐封面或局部背景。把标题放在线束之外，避免细线穿过文字。",
-      "check": "调低速度后扫过波峰，离开时应自然回落。没有音频输入，不能表示真实音量。",
-      "keywords": "波浪 丝带 声波 线条 粒子 曲线 canvas",
+      "id": "tilt",
+      "name": "悬浮倾斜",
+      "en": "Tilt",
+      "group": "指针与质感",
+      "trigger": "悬停",
+      "reference": "https://motion-primitives.com/docs/tilt",
+      "concepts": [
+        "直接操纵"
+      ],
+      "icon": "",
+      "hint": "移动指针或轻点邮票",
+      "principle": "在静止外框测量坐标，图面倾斜时高光与阴影反向变化。",
+      "use": "适合印刷品、藏品、作品封面。文字密集时缩小角度。",
+      "check": "反复进出边缘无抖动，指针离开平稳归位。",
+      "keywords": "3D 卡片 透视 悬浮 高光 跟随 鼠标 邮票 视差 parallax 邮票倾斜 卡片倾斜 Basic Tilt Card 聚光倾斜 Tilt with Spotlight tilt tilt motion primitives react tsx",
       "params": [
         {
-          "key": "speed",
-          "label": "速度",
-          "min": 0.2,
-          "max": 2,
-          "step": 0.1,
-          "value": 0.8,
-          "unit": "×"
-        },
-        {
-          "key": "amplitude",
-          "label": "振幅",
-          "min": 10,
-          "max": 100,
+          "key": "angle",
+          "label": "转角",
+          "min": 3,
+          "max": 20,
           "step": 1,
-          "value": 68,
-          "unit": "%"
-        },
-        {
-          "key": "density",
-          "label": "线条数",
-          "min": 12,
-          "max": 96,
-          "step": 2,
-          "value": 62,
-          "unit": ""
+          "value": 14,
+          "unit": "°"
         }
       ],
-      "module": "modules/harmonic.mjs",
-      "sha256": "5ed5186ca20074b5db46e0996abdd27482843f887a7ed47b1f1d84b041d4727b",
+      "variant": "邮票倾斜",
+      "module": "modules/tilt.mjs",
+      "sha256": "21980e3d31b1ef57ab4524942d5a3c9a830bcf966334fa63505e7a6ff7b30e6b",
       "defaults": {
-        "speed": 0.8,
-        "amplitude": 68,
-        "density": 62
+        "angle": 14
       },
-      "preview": "../#/interfaces?effect=harmonic",
-      "upstreamSha256": "23c5627b5cee3ab4f6b9599990f2c9fe717d8d201166bb5c218165afd7260f28"
+      "preview": "../#/interfaces?effect=tilt",
+      "upstreamSha256": "21980e3d31b1ef57ab4524942d5a3c9a830bcf966334fa63505e7a6ff7b30e6b"
     },
     {
-      "id": "mist",
-      "name": "流动雾团",
-      "en": "Drifting Mist",
-      "group": "氛围背景",
-      "icon": "cloud",
-      "hint": "滑过雾面，推开云团",
-      "principle": "让柔边遮罩缓慢漂移，用两层噪声扭曲内部纹理，指针局部偏移采样位置。",
-      "use": "适合留白较多的背景。先收小云团范围，再调整亮度。低分辨率采样可以柔化边缘。",
-      "check": "指针移开后雾气仍应缓慢变化。这是视觉形变，不会留下真实的流体尾迹。",
-      "keywords": "雾气 烟雾 流体 噪声 cloud fog canvas",
-      "params": [
-        {
-          "key": "speed",
-          "label": "速度",
-          "min": 0.2,
-          "max": 2,
-          "step": 0.1,
-          "value": 0.8,
-          "unit": "×"
-        },
-        {
-          "key": "scale",
-          "label": "雾团大小",
-          "min": 40,
-          "max": 130,
-          "step": 5,
-          "value": 95,
-          "unit": "%"
-        },
-        {
-          "key": "force",
-          "label": "扰动",
-          "min": 0,
-          "max": 100,
-          "step": 5,
-          "value": 65,
-          "unit": "%"
-        }
+      "id": "spotlight",
+      "name": "局部聚光",
+      "en": "Spotlight",
+      "group": "指针与质感",
+      "trigger": "悬停",
+      "reference": "https://motion-primitives.com/docs/spotlight",
+      "concepts": [
+        "图底关系"
       ],
-      "module": "modules/mist.mjs",
-      "sha256": "eae7f4bbe29ab47d965b3d2fe6cd6b83d51cc0319762c9fac561b1cdaa574400",
-      "defaults": {
-        "speed": 0.8,
-        "scale": 95,
-        "force": 65
-      },
-      "preview": "../#/interfaces?effect=mist",
-      "upstreamSha256": "83e11bc0c689db025f41e3452392ba728dff42a40192f1163770d653428697fb"
-    },
-    {
-      "id": "fusion",
-      "name": "液态融合",
-      "en": "Metaballs",
-      "group": "氛围背景",
-      "icon": "circles",
-      "hint": "移动指针，牵引液滴",
-      "principle": "把每个圆心的距离转成场强，再对场强之和取等值线。相近的液滴会自然连成一片。",
-      "use": "适合品牌符号、等待占位或艺术背景。减小半径可以避免所有液滴粘在一起。",
-      "check": "移动小球，连接处应连续分离。需要实际碰撞与体积守恒时换用物理模拟。",
-      "keywords": "团块 液滴 球 融合 流体 blob canvas",
+      "icon": "",
+      "hint": "在字面上移动指针",
+      "principle": "保留底层轮廓，仅以径向蒙版照亮局部。",
+      "use": "适合短标题或纹理细节，正文对比度不能依赖悬停。",
+      "check": "离开后光区复位，缩放后光心仍对齐。",
+      "keywords": "跟随鼠标 光斑 遮罩 聚光灯 mask 字面扫光 基础聚光 Spotlight Basic 1 边缘聚光 Spotlight Border 自定义颜色 Spotlight Custom Color spotlight spotlight motion primitives react tsx",
       "params": [
-        {
-          "key": "speed",
-          "label": "速度",
-          "min": 0.2,
-          "max": 2,
-          "step": 0.1,
-          "value": 0.8,
-          "unit": "×"
-        },
         {
           "key": "radius",
           "label": "半径",
-          "min": 12,
-          "max": 40,
+          "min": 18,
+          "max": 60,
           "step": 1,
-          "value": 23,
-          "unit": "%"
-        },
-        {
-          "key": "soft",
-          "label": "柔边",
-          "min": 1,
-          "max": 30,
-          "step": 1,
-          "value": 5,
+          "value": 36,
           "unit": "%"
         }
       ],
-      "module": "modules/fusion.mjs",
-      "sha256": "5447f15b1a8036208708af8d87ee1cc4de96a1b46397aeed9666e9cb4a2fbbbd",
+      "variant": "字面扫光",
+      "module": "modules/spotlight.mjs",
+      "sha256": "dd95ba8a24b7a7f9bd3f8f14bc3d3e7460935992cab7f051d2eaf19de9ef18e6",
+      "defaults": {
+        "radius": 36
+      },
+      "preview": "../#/interfaces?effect=spotlight",
+      "upstreamSha256": "dd95ba8a24b7a7f9bd3f8f14bc3d3e7460935992cab7f051d2eaf19de9ef18e6"
+    },
+    {
+      "id": "magnet",
+      "name": "磁吸按钮",
+      "en": "Magnetic",
+      "group": "指针与质感",
+      "trigger": "悬停",
+      "reference": "https://motion-primitives.com/docs/magnetic",
+      "concepts": [
+        "触摸容差"
+      ],
+      "icon": "",
+      "hint": "靠近心形后点击收藏",
+      "principle": "固定按钮的命中区域，内部图形按距离衰减偏移。",
+      "use": "适合孤立的轻操作。相邻按钮紧密时容易指向不清。",
+      "check": "在原位点击、按空格都能切换，移开归零。",
+      "keywords": "靠近吸附 磁力 指针 磁吸效果 hover 磁吸收藏 基础磁吸 Magnetic Basic 嵌套磁吸 Magnetic Nested magnetic magnetic motion primitives react tsx",
+      "params": [
+        {
+          "key": "reach",
+          "label": "位移",
+          "min": 6,
+          "max": 24,
+          "step": 1,
+          "value": 18,
+          "unit": "px"
+        }
+      ],
+      "variant": "磁吸收藏",
+      "module": "modules/magnet.mjs",
+      "sha256": "86902a6c2364fe3c6ee0342ab1c5567e760842e33d562d4c09048cc27e3bae5d",
+      "defaults": {
+        "reach": 18
+      },
+      "preview": "../#/interfaces?effect=magnet",
+      "upstreamSha256": "86902a6c2364fe3c6ee0342ab1c5567e760842e33d562d4c09048cc27e3bae5d"
+    },
+    {
+      "id": "pointer",
+      "name": "指针徽标",
+      "en": "Cursor",
+      "group": "指针与质感",
+      "trigger": "悬停",
+      "reference": "https://motion-primitives.com/docs/cursor",
+      "concepts": [
+        "自然映射"
+      ],
+      "icon": "",
+      "hint": "在画面两侧移动并点击",
+      "principle": "从容器内局部坐标判断方向，并把指示图形约束在边缘以内。",
+      "use": "局部提示上一张和下一张。",
+      "check": "离开后恢复，原生指针保持可见。",
+      "keywords": "鼠标跟随 光标跟随 自定义光标 画作翻页 图片弹簧跟随 Cursor with image and spring 自定义指针 Cursor with custom component 图片浮标 Cursor with image and spring cursor cursor motion primitives react tsx",
+      "params": [],
+      "variant": "画作翻页",
+      "module": "modules/pointer.mjs",
+      "sha256": "40e67715ae404af919bee9e2e4cf69f4a4e56161440364cc1302f3186c7c3689",
+      "defaults": {},
+      "preview": "../#/interfaces?effect=pointer",
+      "upstreamSha256": "40e67715ae404af919bee9e2e4cf69f4a4e56161440364cc1302f3186c7c3689"
+    },
+    {
+      "id": "dialog",
+      "name": "封面展开",
+      "en": "Morphing Dialog",
+      "group": "展开与转场",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/morphing-dialog",
+      "concepts": [
+        "对象恒常性",
+        "焦点管理"
+      ],
+      "icon": "",
+      "hint": "点击封面，按 Esc 返回",
+      "principle": "以同一封面的起止位置连接列表和详情。",
+      "use": "适合图集、唱片和商品详情。长文详情应单独导航。",
+      "check": "Esc、遮罩和关闭按钮都能退出，焦点回到封面。",
+      "keywords": "变形弹窗 放大图片 共享元素 对话框 弹窗 模态框 FLIP modal 唱片展开 封面展开 Morphing Dialog Basic 详情展开 Morphing Dialog Basic 2 图片放大 Morphing Dialog Image morphing-dialog morphing dialog motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 120,
+          "max": 850,
+          "step": 10,
+          "value": 440,
+          "unit": "ms"
+        }
+      ],
+      "variant": "唱片展开",
+      "module": "modules/dialog.mjs",
+      "sha256": "528359cc4c1199f6b6c4b9c7f205b2e6a8f53a9775e26f17fb073df05dc4a871",
+      "defaults": {
+        "duration": 440
+      },
+      "preview": "../#/interfaces?effect=dialog",
+      "upstreamSha256": "528359cc4c1199f6b6c4b9c7f205b2e6a8f53a9775e26f17fb073df05dc4a871"
+    },
+    {
+      "id": "popover",
+      "name": "按钮展开",
+      "en": "Morphing Popover",
+      "group": "展开与转场",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/morphing-popover",
+      "concepts": [
+        "渐进式披露",
+        "焦点管理"
+      ],
+      "icon": "",
+      "hint": "点击评分并选择星级",
+      "principle": "在原控件中心展开裁剪边界，保持文字比例。",
+      "use": "适合评分、轻量选项。复杂输入不塞入小浮层。",
+      "check": "选择后结果留在原处，按 Esc 放弃选择。",
+      "keywords": "变形按钮 变形浮层 评分 气泡 弹出菜单 星级评分 基础浮层 Morphing popover basic 自定义过渡 Morphing popover with custom transition variants 文本输入 Morphing popover with textarea morphing-popover morphing popover motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 120,
+          "max": 850,
+          "step": 10,
+          "value": 320,
+          "unit": "ms"
+        }
+      ],
+      "variant": "星级评分",
+      "module": "modules/popover.mjs",
+      "sha256": "96bd9bafdbfa6031351516fa9e86cd1bbfe0c7139f0cb7cad993f9ac07c2f95f",
+      "defaults": {
+        "duration": 320
+      },
+      "preview": "../#/interfaces?effect=popover",
+      "upstreamSha256": "96bd9bafdbfa6031351516fa9e86cd1bbfe0c7139f0cb7cad993f9ac07c2f95f"
+    },
+    {
+      "id": "disclosure",
+      "name": "折叠详情",
+      "en": "Disclosure",
+      "group": "展开与转场",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/disclosure",
+      "concepts": [
+        "渐进式披露"
+      ],
+      "icon": "",
+      "hint": "点击航线展开行程",
+      "principle": "实测内容高度，快速反向时从当前高度接续。",
+      "use": "适合补充信息和常见问题。主操作保持可见。",
+      "check": "快速连按并检查最终高度、展开状态和隐藏内容的焦点。",
+      "keywords": "折叠面板 展开收起 手风琴 自适应高度 accordion 航班详情 基础展开 Basic Disclosure 卡片展开 Disclosure with custom animation disclosure disclosure motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 120,
+          "max": 850,
+          "step": 10,
+          "value": 300,
+          "unit": "ms"
+        }
+      ],
+      "variant": "航班详情",
+      "module": "modules/disclosure.mjs",
+      "sha256": "8839f8db10f33e44b639f07eb4ec45874d989806a29528b63fe65c81c423ed56",
+      "defaults": {
+        "duration": 300
+      },
+      "preview": "../#/interfaces?effect=disclosure",
+      "upstreamSha256": "8839f8db10f33e44b639f07eb4ec45874d989806a29528b63fe65c81c423ed56"
+    },
+    {
+      "id": "panel",
+      "name": "面板切换",
+      "en": "Transition Panel",
+      "group": "展开与转场",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/transition-panel",
+      "concepts": [
+        "空间连续性"
+      ],
+      "icon": "",
+      "hint": "选择时段切换天气",
+      "principle": "从索引差取方向，离场和入场在同一占位交叠。",
+      "use": "适合等高时段、详情和设置页。内容高度变化很大时先处理布局。",
+      "check": "反向连点后仅最后选择可见。",
+      "keywords": "标签页 tab 内容切换 分页 方向 转场 天气切换 卡片切换 Card with Transition Panel 标签切换 Tabs with Transition Panel transition-panel transition panel motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 120,
+          "max": 850,
+          "step": 10,
+          "value": 370,
+          "unit": "ms"
+        }
+      ],
+      "variant": "天气切换",
+      "module": "modules/panel.mjs",
+      "sha256": "a122344954da4d38ddd92afb27c68cae1eeff8af682f2509d172d7adc01bed22",
+      "defaults": {
+        "duration": 370
+      },
+      "preview": "../#/interfaces?effect=panel",
+      "upstreamSha256": "a122344954da4d38ddd92afb27c68cae1eeff8af682f2509d172d7adc01bed22"
+    },
+    {
+      "id": "modal",
+      "name": "模态对话框",
+      "en": "Dialog",
+      "group": "展开与转场",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/dialog",
+      "concepts": [
+        "焦点管理"
+      ],
+      "icon": "",
+      "hint": "点击阅读展签",
+      "principle": "交给原生对话框隔离焦点，离场结束后再关闭。",
+      "use": "短暂聚焦说明，使用原生对话框管理焦点。",
+      "check": "Esc 后焦点回到入口。",
+      "keywords": "弹窗 弹层 弹出框 modal 展签弹窗 基础弹窗 Basic Dialog 外部控制 Controlled Dialog 遮罩 Dialog with custom backdrop 退场动画 Dialog with custom exit animation 自定义过渡 Dialog with custom variants and transition dialog dialog motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "展签弹窗",
+      "module": "modules/modal.mjs",
+      "sha256": "59ce8845b50d6b09508b6d7d9c4caa01107629772551649acc704b4901e3d951",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=modal",
+      "upstreamSha256": "59ce8845b50d6b09508b6d7d9c4caa01107629772551649acc704b4901e3d951"
+    },
+    {
+      "id": "accordion",
+      "name": "手风琴",
+      "en": "Accordion",
+      "group": "展开与转场",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/accordion",
+      "concepts": [
+        "渐进式披露"
+      ],
+      "icon": "",
+      "hint": "点击纸张、印刷和装裱",
+      "principle": "记录当前展开项，在同一组内切换内容高度和可聚焦性。",
+      "use": "多段说明只保留一个展开项。",
+      "check": "快速切换只展开最后一项。",
+      "keywords": "FAQ 常见问题 折叠列表 互斥展开 纸张选项 基础折叠 Accordion Basic 图标指示 Accordion with icons 自定义过渡 Accordion custom variants accordion accordion motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "纸张选项",
+      "module": "modules/accordion.mjs",
+      "sha256": "fdfbfdace615146b589458016880f7b670ba90d872de6cb7c29179fd8f61e7ce",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=accordion",
+      "upstreamSha256": "fdfbfdace615146b589458016880f7b670ba90d872de6cb7c29179fd8f61e7ce"
+    },
+    {
+      "id": "loop",
+      "name": "词组轮换",
+      "en": "Text Loop",
+      "group": "文字排版",
+      "trigger": "循环",
+      "reference": "https://motion-primitives.com/docs/text-loop",
+      "concepts": [
+        "视觉节奏"
+      ],
+      "icon": "",
+      "hint": "观察固定前缀后的词组",
+      "principle": "为最长词留足宽度，只移动变化的词。",
+      "use": "适合短标题和角色轮换，重要说明应常驻。",
+      "check": "跨过末词无闪帧，窄屏前缀位置不动。",
+      "keywords": "轮播文字 文字循环 滚动单词 标题 文案 短句轮换 基础轮换 Text Loop Basic 自定义过渡 Text Loop with custom variants and transition 索引联动 Text Loop with onIndexChange text-loop text loop motion primitives react tsx",
+      "params": [
+        {
+          "key": "interval",
+          "label": "间隔",
+          "min": 1100,
+          "max": 5000,
+          "step": 100,
+          "value": 2300,
+          "unit": "ms"
+        }
+      ],
+      "variant": "短句轮换",
+      "module": "modules/loop.mjs",
+      "sha256": "96b4cdda0887ce47e0378da9c5dbaf8907221bc0cc3c91d3c45ce2b35af3b8e0",
+      "defaults": {
+        "interval": 2300
+      },
+      "preview": "../#/interfaces?effect=loop",
+      "upstreamSha256": "96b4cdda0887ce47e0378da9c5dbaf8907221bc0cc3c91d3c45ce2b35af3b8e0"
+    },
+    {
+      "id": "morph",
+      "name": "字形重排",
+      "en": "Text Morph",
+      "group": "文字排版",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/text-morph",
+      "concepts": [
+        "对象恒常性"
+      ],
+      "icon": "",
+      "hint": "点击单词重排字母",
+      "principle": "按出现顺序配对重复字符，共有字符从原位置移动。",
+      "use": "适用于共享字母的短词，连写或组合字素先做正确分段。",
+      "check": "连续点击后字序正确，重复字符不重复占用旧位置。",
+      "keywords": "变形文字 单词 字母重排 文字变换 字符匹配 字母重排 按钮变形 Text Morph Button 输入联动 Text Morph Input text-morph text morph motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 120,
+          "max": 850,
+          "step": 10,
+          "value": 620,
+          "unit": "ms"
+        }
+      ],
+      "variant": "字母重排",
+      "module": "modules/morph.mjs",
+      "sha256": "bcec4a18ad132c6ec536b93b10c2d7dc9b0838a1cfac6e4fa7c41f0b791888cd",
+      "defaults": {
+        "duration": 620
+      },
+      "preview": "../#/interfaces?effect=morph",
+      "upstreamSha256": "bcec4a18ad132c6ec536b93b10c2d7dc9b0838a1cfac6e4fa7c41f0b791888cd"
+    },
+    {
+      "id": "roll",
+      "name": "逐字翻滚",
+      "en": "Text Roll",
+      "group": "文字排版",
+      "trigger": "悬停",
+      "reference": "https://motion-primitives.com/docs/text-roll",
+      "concepts": [
+        "视觉节奏"
+      ],
+      "icon": "",
+      "hint": "悬停或聚焦 Explore",
+      "principle": "把两行相同字形置于裁剪框内，按字序向上移动一行。",
+      "use": "为短链接提供轻量反馈。",
+      "check": "连续进入后字形归位。",
+      "keywords": "文字翻滚 悬停文字 翻字 悬停翻字 基础翻滚 Text Roll basic 延迟翻滚 Text Roll custom transition delay 自定义变体 Text Roll custom variants text-roll text roll motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "悬停翻字",
+      "module": "modules/roll.mjs",
+      "sha256": "630853ce7bdb00ec0c6791a1b437783f87971d5aca4150cd4f8bd43d242db0b6",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=roll",
+      "upstreamSha256": "630853ce7bdb00ec0c6791a1b437783f87971d5aca4150cd4f8bd43d242db0b6"
+    },
+    {
+      "id": "spin",
+      "name": "环形文字",
+      "en": "Spinning Text",
+      "group": "文字排版",
+      "trigger": "循环",
+      "reference": "https://motion-primitives.com/docs/spinning-text",
+      "concepts": [
+        "视觉节奏"
+      ],
+      "icon": "",
+      "hint": "观察印章旋转",
+      "principle": "按字符数量均分整圆，在统一坐标系中旋转字环。",
+      "use": "短词组成装饰性印章。",
+      "check": "窗口变窄后字环仍居中。",
+      "keywords": "圆环文字 旋转文字 印章 旋转印章 环形排字 Basic Usage 自定义过渡 Custom Transition 变体旋转 Custom Variants spinning-text spinning text motion primitives react tsx",
+      "params": [
+        {
+          "key": "period",
+          "label": "周期",
+          "min": 4,
+          "max": 30,
+          "step": 1,
+          "value": 20,
+          "unit": "s"
+        }
+      ],
+      "variant": "旋转印章",
+      "module": "modules/spin.mjs",
+      "sha256": "6bd9e7a3058f4ff0d69c3348e7543c43ea4f464da5a3e728ca0b57102dedd5de",
+      "defaults": {
+        "period": 20
+      },
+      "preview": "../#/interfaces?effect=spin",
+      "upstreamSha256": "6bd9e7a3058f4ff0d69c3348e7543c43ea4f464da5a3e728ca0b57102dedd5de"
+    },
+    {
+      "id": "reveal",
+      "name": "错峰揭字",
+      "en": "Staggered Reveal",
+      "group": "文字排版",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/text-effect",
+      "concepts": [
+        "视觉节奏"
+      ],
+      "icon": "type",
+      "hint": "点击文字，重播入场",
+      "principle": "让字形从各自的基线下方进入，保留整句语义，逐字错开启动时间。",
+      "use": "短标题与标识可按字出现，长文按词组或整行呈现。阅读区不宜反复触发。",
+      "check": "快速重播不能叠加残影，读屏只读一次整句。降低动态后文本立即可见。",
+      "keywords": "标题 text effect 入场 文字 遮罩 文字数字 逐字 逐字出现 文字入场 标题入场 stagger text reveal 点击揭字 延迟揭字 Text Effect with custom delay 退场动画 Text Effect with exit animation 逐行 Text Effect per line 逐字 Text Effect per character 逐词 Text Effect per word 预设入场 Text Effect with preset 速度控制 Text Effect with speed 自定义变体 Text Effect with custom variants text-effect text effect motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 150,
+          "max": 900,
+          "step": 10,
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "key": "gap",
+          "label": "字间延时",
+          "min": 0,
+          "max": 120,
+          "step": 5,
+          "value": 45,
+          "unit": "ms"
+        },
+        {
+          "key": "rise",
+          "label": "上移距离",
+          "min": 10,
+          "max": 110,
+          "step": 5,
+          "value": 90,
+          "unit": "%"
+        }
+      ],
+      "variant": "点击揭字",
+      "module": "modules/reveal.mjs",
+      "sha256": "0639072e3b45c9b04db58f426126d5b5beb4daba93bcb4bd4d05c37bbdd6736c",
+      "defaults": {
+        "duration": 460,
+        "gap": 45,
+        "rise": 90
+      },
+      "preview": "../#/interfaces?effect=reveal",
+      "upstreamSha256": "95d4f1b862f3e2763eea4a12949102e8df2e84c258d2ff43698d216f523cfc48"
+    },
+    {
+      "id": "scramble",
+      "name": "字符解码",
+      "en": "Text Scramble",
+      "group": "文字排版",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/text-scramble",
+      "concepts": [
+        "注意力捕获"
+      ],
+      "icon": "decode",
+      "hint": "点击单词，重新解码",
+      "principle": "锁定字符占位，从左到右逐步固定真实字母。随机字符只承担短暂纹理。",
+      "use": "适合短英文标识或章节标题。代码、金额、验证码和关键信息应直接展示。",
+      "check": "中途重播后仍回到原词，减少动态时不出现随机字母，读屏不播报中间值。",
+      "keywords": "乱码 随机 字母 标题 解密 文字数字 文字解码 文字乱码 解码动画 随机字符 glitch decode 单词解码 基础解码 Text Scramble Basic 字符与时长 Text Scramble with custom character and duration 自定义触发 Text Scramble with custom trigger text-scramble text scramble motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "总时长",
+          "min": 400,
+          "max": 2000,
+          "step": 50,
+          "value": 1050,
+          "unit": "ms"
+        },
+        {
+          "key": "rate",
+          "label": "刷新间隔",
+          "min": 35,
+          "max": 155,
+          "step": 5,
+          "value": 75,
+          "unit": "ms"
+        }
+      ],
+      "variant": "单词解码",
+      "module": "modules/scramble.mjs",
+      "sha256": "88446c595700c65eabe10c88ab702d946274ac3f533de00596022164c3e912d4",
+      "defaults": {
+        "duration": 1050,
+        "rate": 75
+      },
+      "preview": "../#/interfaces?effect=scramble",
+      "upstreamSha256": "e0c873ad7697db1c85d01880cbc76104a5be1796c1dd88ab4b678c976fed51e5"
+    },
+    {
+      "id": "number",
+      "name": "数值缓动",
+      "en": "Animated Number",
+      "group": "数值与进度",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/animated-number",
+      "concepts": [
+        "速度连续性"
+      ],
+      "icon": "",
+      "hint": "按加减号改变目标值",
+      "principle": "以当前显示值为起点，在新目标附近渐缓停止。",
+      "use": "从当前显示值重定向到新数值。",
+      "check": "连按后准确停止在目标值。",
+      "keywords": "数字变化 数值跳动 计数器 数字动画 加减调值 数值过渡 Basic 计数器 Basic counter 滚入触发 With useInView animated-number animated number motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "加减调值",
+      "module": "modules/number.mjs",
+      "sha256": "e59068b545ea7ad7372ef271be646991ae643ac92536c505fbfe3609a27e7bcc",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=number",
+      "upstreamSha256": "e59068b545ea7ad7372ef271be646991ae643ac92536c505fbfe3609a27e7bcc"
+    },
+    {
+      "id": "counter",
+      "name": "滚动数字",
+      "en": "Rolling Number",
+      "group": "数值与进度",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/sliding-number",
+      "concepts": [
+        "等宽数字"
+      ],
+      "icon": "number",
+      "hint": "切换数值，比较进位",
+      "principle": "按数位分别滚动，固定数字宽度，分隔符静止。读屏一次性获得最终数值。",
+      "use": "适合计数变化或报价试算。高频数值避免反复滚动，先合并更新。",
+      "check": "连续换值时优先显示最新目标，进位后数字与目标一致。示例限定四位非负整数。",
+      "keywords": "数值 计数 等宽数字 数据 滚轮 文字数字 数字滚动 数字跳 数字抖 数值变化 翻牌 倒计时 odometer digits 多位进位 时钟 Clock 数字翻动 Sliding number basic 滑块联动 Sliding number with slider sliding-number sliding number motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 150,
+          "max": 900,
+          "step": 10,
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "key": "delay",
+          "label": "位间延时",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "value": 35,
+          "unit": "ms"
+        }
+      ],
+      "variant": "多位进位",
+      "module": "modules/counter.mjs",
+      "sha256": "1cf22f87d147c107b7b4d08b4c45c1bbc5b1dfa585980f56f1a8f4c72959484d",
+      "defaults": {
+        "duration": 460,
+        "delay": 35
+      },
+      "preview": "../#/interfaces?effect=counter",
+      "upstreamSha256": "a11e9bb608d096bbfe20ce095249d2b112874d5c60f49e45c73623ca6914cd20"
+    },
+    {
+      "id": "progress",
+      "name": "阅读进度",
+      "en": "Scroll Progress",
+      "group": "数值与进度",
+      "trigger": "滚动",
+      "reference": "https://motion-primitives.com/docs/scroll-progress",
+      "concepts": [
+        "直接操纵"
+      ],
+      "icon": "",
+      "hint": "在短笺中滚动",
+      "principle": "用当前滚动量除以容器最大可滚动距离。",
+      "use": "标记长文阅读位置。",
+      "check": "顶部归零，底部满格。",
+      "keywords": "滚动进度 阅读进度条 长文章 短笺进度 阅读进度 Scroll Progress Basic 导航进度 Scroll Progress Navigation 渐变进度 Scroll Progress Gradient scroll-progress scroll progress motion primitives react tsx",
+      "params": [],
+      "variant": "短笺进度",
+      "module": "modules/progress.mjs",
+      "sha256": "21b1626e7ff02eadd0f8797ffbb8fe910ac42d6876973757bf9f1ecd785761f4",
+      "defaults": {},
+      "preview": "../#/interfaces?effect=progress",
+      "upstreamSha256": "21b1626e7ff02eadd0f8797ffbb8fe910ac42d6876973757bf9f1ecd785761f4"
+    },
+    {
+      "id": "trail",
+      "name": "边缘流光",
+      "en": "Border Trail",
+      "group": "光影与强调",
+      "trigger": "循环",
+      "reference": "https://motion-primitives.com/docs/border-trail",
+      "concepts": [
+        "注意力捕获"
+      ],
+      "icon": "",
+      "hint": "观察轮廓亮边",
+      "principle": "以锥形渐变在外层描边，用实色内层遮住中心。",
+      "use": "单个重点入口的细线提示。",
+      "check": "暂停后文字不被遮挡。",
+      "keywords": "发光边框 跑马边框 流光按钮 轮廓亮边 卡片描边 Border Trail Card 加载状态 Border Trail Loading Card 输入框 Border Trail Textarea border-trail border trail motion primitives react tsx",
+      "params": [
+        {
+          "key": "period",
+          "label": "周期",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "value": 3,
+          "unit": "s"
+        }
+      ],
+      "variant": "轮廓亮边",
+      "module": "modules/trail.mjs",
+      "sha256": "5173e7fc5a26065075ae8014ddd88a749358b70111ecc9014a8525b4c6cbcd4c",
+      "defaults": {
+        "period": 3
+      },
+      "preview": "../#/interfaces?effect=trail",
+      "upstreamSha256": "5173e7fc5a26065075ae8014ddd88a749358b70111ecc9014a8525b4c6cbcd4c"
+    },
+    {
+      "id": "glow",
+      "name": "环境辉光",
+      "en": "Glow Effect",
+      "group": "光影与强调",
+      "trigger": "循环",
+      "reference": "https://motion-primitives.com/docs/glow-effect",
+      "concepts": [
+        "图底关系"
+      ],
+      "icon": "",
+      "hint": "观察边缘渐变",
+      "principle": "只模糊文字背后的渐变层，保持前景边缘清晰。",
+      "use": "不遮盖文字的背景光晕。",
+      "check": "前景文字保持清晰。",
+      "keywords": "光晕 光效 霓虹 渐变发光 渐变光晕 按钮辉光 Glow effect button 静态背景 Glow effect static background 卡片光效 Glow effect card mode glow-effect glow effect motion primitives react tsx",
+      "params": [
+        {
+          "key": "period",
+          "label": "周期",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "value": 5,
+          "unit": "s"
+        }
+      ],
+      "variant": "渐变光晕",
+      "module": "modules/glow.mjs",
+      "sha256": "7bb07b289c43db9020219646e525d7e060ad4b5d370a6e24bb3bdaaeebd60d17",
+      "defaults": {
+        "period": 5
+      },
+      "preview": "../#/interfaces?effect=glow",
+      "upstreamSha256": "7bb07b289c43db9020219646e525d7e060ad4b5d370a6e24bb3bdaaeebd60d17"
+    },
+    {
+      "id": "shimmer",
+      "name": "文字微光",
+      "en": "Text Shimmer",
+      "group": "光影与强调",
+      "trigger": "循环",
+      "reference": "https://motion-primitives.com/docs/text-shimmer",
+      "concepts": [
+        "信任校准"
+      ],
+      "icon": "",
+      "hint": "观察文字上的光带",
+      "principle": "把移动渐变裁进文字轮廓，保留静态可读性。",
+      "use": "可配合真实的等待状态。任务结束必须切换文案，不能代表进度。",
+      "check": "暂停后可读，减少动态时不扫光。",
+      "keywords": "加载 思考中 AI 闪光 扫光 文字流光 loading 笔记状态 文字微光 Text Shimmer Basic 彩色微光 Text Shimmer Color text-shimmer text shimmer motion primitives react tsx",
+      "params": [
+        {
+          "key": "period",
+          "label": "周期",
+          "min": 1,
+          "max": 5,
+          "step": 0.2,
+          "value": 2.4,
+          "unit": "s"
+        }
+      ],
+      "variant": "笔记状态",
+      "module": "modules/shimmer.mjs",
+      "sha256": "9b7709229f863238eb5cf16a4c48c47fc14b58be13e821296bef2979a1a7ac9c",
+      "defaults": {
+        "period": 2.4
+      },
+      "preview": "../#/interfaces?effect=shimmer",
+      "upstreamSha256": "9b7709229f863238eb5cf16a4c48c47fc14b58be13e821296bef2979a1a7ac9c"
+    },
+    {
+      "id": "wave",
+      "name": "波浪微光",
+      "en": "Text Shimmer Wave",
+      "group": "光影与强调",
+      "trigger": "循环",
+      "reference": "https://motion-primitives.com/docs/text-shimmer-wave",
+      "concepts": [
+        "信任校准"
+      ],
+      "icon": "",
+      "hint": "观察光带和字母起伏",
+      "principle": "随着时间移动高斯波峰，用同一权重驱动明度和抬升。",
+      "use": "真实等待中的短状态文字。",
+      "check": "减弱动态时文字仍完整。",
+      "keywords": "AI 思考 加载 文字波浪 字母起伏 波浪微光 Text Shimmer Wave Basic 彩色波浪 Text Shimmer Wave Color text-shimmer-wave text shimmer wave motion primitives react tsx",
+      "params": [
+        {
+          "key": "period",
+          "label": "周期",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "value": 2.1,
+          "unit": "s"
+        }
+      ],
+      "variant": "字母起伏",
+      "module": "modules/wave.mjs",
+      "sha256": "e31a469fce2530a3e884d334bbae454df47fe52e84c38ff8bd65247020019159",
+      "defaults": {
+        "period": 2.1
+      },
+      "preview": "../#/interfaces?effect=wave",
+      "upstreamSha256": "e31a469fce2530a3e884d334bbae454df47fe52e84c38ff8bd65247020019159"
+    },
+    {
+      "id": "marquee",
+      "name": "无缝横移",
+      "en": "Infinite Slider",
+      "group": "连续与景深",
+      "trigger": "循环",
+      "reference": "https://motion-primitives.com/docs/infinite-slider",
+      "concepts": [
+        "视觉节奏"
+      ],
+      "icon": "",
+      "hint": "悬停减速，移开恢复",
+      "principle": "按一组内容的实际宽度取模，用重复组填满视口。",
+      "use": "适合无操作的标识带。可点击内容优先可控轮播。",
+      "check": "重复边界没有空白，减少动态时允许手动滚动。",
+      "keywords": "无限滚动 跑马灯 循环轮播 无缝滚动 marquee logo 文字横移 水平滚动 Infinite Slider basic 悬停变速 Infinite Slider hover speed 垂直滚动 Infinite Slider vertical infinite-slider infinite slider motion primitives react tsx",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 20,
+          "max": 110,
+          "step": 2,
+          "value": 48,
+          "unit": "px/s"
+        }
+      ],
+      "variant": "文字横移",
+      "module": "modules/marquee.mjs",
+      "sha256": "14504986be7b3eebefd5fb0b220faa816dfa789339cd1f3df02d32a694e2dc43",
+      "defaults": {
+        "speed": 48
+      },
+      "preview": "../#/interfaces?effect=marquee",
+      "upstreamSha256": "14504986be7b3eebefd5fb0b220faa816dfa789339cd1f3df02d32a694e2dc43"
+    },
+    {
+      "id": "blur",
+      "name": "渐进模糊",
+      "en": "Progressive Blur",
+      "group": "连续与景深",
+      "trigger": "悬停",
+      "reference": "https://motion-primitives.com/docs/progressive-blur",
+      "concepts": [
+        "图底关系"
+      ],
+      "icon": "",
+      "hint": "上下移动调整清晰边界",
+      "principle": "叠加具有不同遮罩的背景模糊层，逐步增加模糊半径。",
+      "use": "适合图片边界和沉浸式封面。正文和按钮放在遮罩之外。",
+      "check": "指针移出恢复，低性能设备先减少层数。",
+      "keywords": "毛玻璃 渐变模糊 模糊边缘 玻璃 glass 纵向调焦 基础模糊 Progressive blur basic 悬停模糊 Progressive blur with hover 方向与强度 Progressive blur with slider and different directions progressive-blur progressive blur motion primitives react tsx",
+      "params": [
+        {
+          "key": "radius",
+          "label": "模糊半径",
+          "min": 4,
+          "max": 18,
+          "step": 1,
+          "value": 11,
+          "unit": "px"
+        }
+      ],
+      "variant": "纵向调焦",
+      "module": "modules/blur.mjs",
+      "sha256": "20ad18c16917b1c47abba8456b5f21ec59a1bcd4d7d8c8d7b9448a13d8fe4fd7",
+      "defaults": {
+        "radius": 11
+      },
+      "preview": "../#/interfaces?effect=blur",
+      "upstreamSha256": "20ad18c16917b1c47abba8456b5f21ec59a1bcd4d7d8c8d7b9448a13d8fe4fd7"
+    },
+    {
+      "id": "inview",
+      "name": "进入视口",
+      "en": "In View",
+      "group": "连续与景深",
+      "trigger": "滚动",
+      "reference": "https://motion-primitives.com/docs/in-view",
+      "concepts": [
+        "渐进式披露"
+      ],
+      "icon": "",
+      "hint": "滚动海报区域",
+      "principle": "用滚动容器作为观察根，跨过可见比例阈值时触发。",
+      "use": "长页面按可见比例触发入场。",
+      "check": "反向滚动越过阈值后可再次触发。",
+      "keywords": "滚动出现 滚动到这里再出现 视口检测 intersection observer 海报入场 多项触发 Basic in view with margin option 滚入视口 Basic in view 图片网格 In view with images and margin option in-view in view motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "海报入场",
+      "module": "modules/inview.mjs",
+      "sha256": "5ef46d4777c533e5b0ff54545e9334d73e8e497f64d543a4fc3abb88a277f8fa",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=inview",
+      "upstreamSha256": "5ef46d4777c533e5b0ff54545e9334d73e8e497f64d543a4fc3abb88a277f8fa"
+    },
+    {
+      "id": "helix",
+      "name": "螺旋光环",
+      "en": "Helix",
+      "group": "几何与轨迹",
+      "trigger": "循环",
+      "concepts": [
+        "视觉节奏"
+      ],
+      "icon": "circles",
+      "hint": "左右移动，改变环面的扭转",
+      "principle": "让一圈椭圆依次转向，用明暗和前后遮挡表现厚度。",
+      "use": "适合标志、艺术封面和空闲状态。静态轮廓也要能识别。",
+      "check": "左右移动再离开，扭转平滑复位。减少动态时保留定帧。",
+      "keywords": "曲面 丝带 旋转 环形 立体 图形 canvas 几何造型 扭转 圆环 螺旋 环面 空闲 logo twist ring",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
+        },
+        {
+          "key": "count",
+          "label": "环片数量",
+          "min": 36,
+          "max": 132,
+          "step": 2,
+          "value": 88,
+          "unit": ""
+        },
+        {
+          "key": "width",
+          "label": "环片半径",
+          "min": 110,
+          "max": 235,
+          "step": 5,
+          "value": 185,
+          "unit": "‰"
+        }
+      ],
+      "module": "modules/helix.mjs",
+      "sha256": "e7c3c4c33eed193061fc460b293d0d494f98980f334a04b60243a7355021653f",
       "defaults": {
         "speed": 0.8,
-        "radius": 23,
-        "soft": 5
+        "count": 88,
+        "width": 185
       },
-      "preview": "../#/interfaces?effect=fusion",
-      "upstreamSha256": "da6270ef7703deef7f86df498e11d394a14a2254579cad2d8094c268233880f0"
+      "preview": "../#/interfaces?effect=helix",
+      "upstreamSha256": "e7c3c4c33eed193061fc460b293d0d494f98980f334a04b60243a7355021653f"
+    },
+    {
+      "id": "route",
+      "name": "航线描边",
+      "en": "Flight Path",
+      "group": "几何与轨迹",
+      "trigger": "点击",
+      "concepts": [
+        "空间连续性"
+      ],
+      "icon": "wave",
+      "hint": "点击重播示意航线",
+      "principle": "沿二次贝塞尔曲线同步绘制轨迹和机身方向。",
+      "use": "适合讲解移动路径。路线、地形和时长是示意，不能表示实时定位。",
+      "check": "重播不叠加飞机，机头始终沿切线，减少动态保留固定构图。",
+      "keywords": "飞机 轨迹 路径 切线 空间连续性 地图 SVG 几何造型 贝塞尔 沿路径移动 地图航线 路径动画 绘制路径 bezier trajectory",
+      "params": [
+        {
+          "key": "duration",
+          "label": "飞行时间",
+          "min": 800,
+          "max": 5000,
+          "step": 100,
+          "value": 2600,
+          "unit": "ms"
+        },
+        {
+          "key": "bend",
+          "label": "弯曲幅度",
+          "min": 30,
+          "max": 150,
+          "step": 5,
+          "value": 110,
+          "unit": ""
+        }
+      ],
+      "module": "modules/route.mjs",
+      "sha256": "dcd150dce3923a0c75d5707cda6f8d912fa1496e217ece4065359355bf1e9318",
+      "defaults": {
+        "duration": 2600,
+        "bend": 110
+      },
+      "preview": "../#/interfaces?effect=route",
+      "upstreamSha256": "dcd150dce3923a0c75d5707cda6f8d912fa1496e217ece4065359355bf1e9318"
+    },
+    {
+      "id": "ripple",
+      "name": "点阵涟漪",
+      "en": "Dot Ripple",
+      "group": "几何与轨迹",
+      "trigger": "点击",
+      "concepts": [
+        "直接操纵"
+      ],
+      "icon": "globe",
+      "hint": "点击任意位置，触发涟漪",
+      "principle": "按各点到输入位置的距离延迟波峰，新的输入会替代旧波。",
+      "use": "适合作品展示或画布落点反馈，数据图表应保留真实坐标。",
+      "check": "连续点击四角，涟漪中心随最后一次点击改变。",
+      "keywords": "波纹 点阵 波浪 粒子 直接操纵 几何造型 点击扩散 水波 触点 点击反馈 dots wave",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
+        },
+        {
+          "key": "columns",
+          "label": "横向点数",
+          "min": 16,
+          "max": 56,
+          "step": 2,
+          "value": 34,
+          "unit": ""
+        }
+      ],
+      "module": "modules/ripple.mjs",
+      "sha256": "981dc53644ed0d4bfa1e5f0f98e449c4a09d265649bfa3e092bfa7801a47a8dc",
+      "defaults": {
+        "speed": 0.8,
+        "columns": 34
+      },
+      "preview": "../#/interfaces?effect=ripple",
+      "upstreamSha256": "981dc53644ed0d4bfa1e5f0f98e449c4a09d265649bfa3e092bfa7801a47a8dc"
     },
     {
       "id": "spring",
       "name": "弹簧吸附",
       "en": "Spring Snap",
-      "group": "手势交互",
+      "group": "拖拽与吸附",
+      "trigger": "拖动",
+      "concepts": [
+        "速度连续性",
+        "指针捕获",
+        "指针取消"
+      ],
       "icon": "spring",
-      "hint": "拖动滑块后释放，或按方向键",
-      "principle": "按释放位置和近期速度选停靠点。阻尼消耗动量，重新抓住时从屏幕当前位置接管。",
+      "hint": "拖过两端再松手，或按方向键切换档位",
+      "principle": "轨内按释放位置和近期速度选档，越界时增加阻力，松手回到最近端点。阻尼消耗动量，重新抓住时从屏幕当前位置接管。",
       "use": "用于横向档位、工具抽屉和离散选择。精密输入先提高阻尼，再决定是否保留惯性。",
-      "check": "慢拖与快甩到同一位置，比较落点。回弹途中反向拖动、取消手势、按 Home 或 End 都应停在合法档位。",
-      "keywords": "弹性 速度 回弹 物理 滑块 snap 拖拽",
+      "check": "拖过两端时档位保持 1 或 5，松手回到该端点。慢拖和快甩比较落点。回弹途中反向拖动、取消手势、按 Home 或 End 都应停在合法档位。",
+      "keywords": "弹性 速度 回弹 越界阻力 橡皮筋 物理 滑块 snap 拖拽 物理手势 松手回弹 滑动吸附 拖动吸附 滑块吸附 惯性 阻尼 drag physics slider",
       "params": [
         {
           "key": "stiffness",
@@ -196,26 +1148,31 @@
         }
       ],
       "module": "modules/spring.mjs",
-      "sha256": "24ccfce04d4338aef1d7d7d90c0ff3bfaf91a6022033f8007c6787454e3f4d22",
+      "sha256": "043807fb426d28a67f77602b7c830f4a4aa0acf2f322650a1e7f869be94a77e8",
       "defaults": {
         "stiffness": 240,
         "damping": 19,
         "lead": 100
       },
       "preview": "../#/interfaces?effect=spring",
-      "upstreamSha256": "97a8db28615c47b3dcadb0d1edf68036f427933fb033aeb7a4b75a0175a4b1a9"
+      "upstreamSha256": "01b9afd0c40583dab57ae07cb8184853d8272eac0c156f1400f45ea4bf752a3c"
     },
     {
       "id": "edge",
       "name": "越界回弹",
       "en": "Rubber Band",
-      "group": "手势交互",
+      "group": "拖拽与吸附",
+      "trigger": "拖动",
+      "concepts": [
+        "橡皮筋效应",
+        "指针取消"
+      ],
       "icon": "edge",
       "hint": "横拖纸片，感受边界阻力",
       "principle": "用有上限的非线性函数压缩越界距离，松开后让纸片回到最近边界。",
       "use": "预览翻页边缘或有限范围面板。系统滚动已有边界反馈时无需叠加。",
       "check": "拖得越远，显示位移增量应越小。松手后实际位置回到边界内，取消拖动不应卡住。",
-      "keywords": "橡皮筋 物理 阻力 滚动 边缘 拖拽",
+      "keywords": "橡皮筋 物理 阻力 滚动 边缘 拖拽 物理手势 边界回弹 越界阻尼 拉伸 越界拖动 rubber band overscroll",
       "params": [
         {
           "key": "limit",
@@ -237,65 +1194,117 @@
         }
       ],
       "module": "modules/edge.mjs",
-      "sha256": "b933f3fd847e516ed37a4f178638b0eb719adde95631071adf2c272cc0e007f9",
+      "sha256": "77d245b9785bed1df6590ca565e2d58b6659b558203776cb377f5ef6946c98db",
       "defaults": {
         "limit": 46,
         "damping": 22
       },
       "preview": "../#/interfaces?effect=edge",
-      "upstreamSha256": "be0e3feab1079f8912f4b9c6db668d8f40fc12d78754ab1becb6d240d4f24b54"
+      "upstreamSha256": "fd6f1622fbd73f3b232ba85baaaaa4bb2a7d3bc8cbda67d7f4fcea5b886c4a06"
     },
     {
-      "id": "dock",
-      "name": "鱼眼工具栏",
-      "en": "Fisheye Dock",
-      "group": "手势交互",
-      "icon": "dock",
-      "hint": "沿图标滑动，或用 Tab 键聚焦",
-      "principle": "每个图标按指针距离获得不同放大率，固定槽位让命中区域保持稳定。",
-      "use": "适合低密度桌面快捷操作。触摸端用点选和文字反馈，高密度表格仍用普通工具栏。",
-      "check": "横移不应让邻项抖动，键盘能逐个选中。示例只切换选项，接入时绑定真实动作。",
-      "keywords": "悬停 缩放 hover 指针 放大 菜单",
+      "id": "ruler",
+      "name": "刻度吸附",
+      "en": "Snap Ruler",
+      "group": "拖拽与吸附",
+      "trigger": "拖动",
+      "concepts": [
+        "滞回机制"
+      ],
+      "icon": "edge",
+      "hint": "在刻度附近来回移动，或按方向键",
+      "principle": "越过中点后再多走一小段才换档，反向也要跨过这段距离。",
+      "use": "适合对齐标尺、剪辑吸附和离散值选择，精确自由输入时关闭滞回。",
+      "check": "在相邻档位中间左右微移，读数不应抖动。方向键每次走一档。",
+      "keywords": "滞回机制 拖拽 防抖 对齐 标尺 吸附 物理手势 拖着会抖 拖动抖动 反复跳 来回抖 吸附抖 刻度抖 滞回 hysteresis detent",
       "params": [
         {
-          "key": "zoom",
-          "label": "放大",
-          "min": 1.1,
-          "max": 1.8,
-          "step": 0.05,
-          "value": 1.5,
-          "unit": "×"
+          "key": "interval",
+          "label": "档距",
+          "min": 5,
+          "max": 10,
+          "step": 5,
+          "value": 10,
+          "unit": ""
         },
         {
-          "key": "spread",
-          "label": "影响范围",
-          "min": 30,
-          "max": 120,
+          "key": "band",
+          "label": "滞回带",
+          "min": 0,
+          "max": 40,
           "step": 5,
-          "value": 60,
-          "unit": "px"
+          "value": 18,
+          "unit": "%"
         }
       ],
-      "module": "modules/dock.mjs",
-      "sha256": "e68e7ef2cfd5e442a18567a765de5f984c2adc3cf4ddc2d7a389fad465fc1b01",
+      "module": "modules/ruler.mjs",
+      "sha256": "0f824a52f50d34a7c24b55fd4bf4794396920362c5134b247d69ac137ba38ab6",
       "defaults": {
-        "zoom": 1.5,
-        "spread": 60
+        "interval": 10,
+        "band": 18
       },
-      "preview": "../#/interfaces?effect=dock",
-      "upstreamSha256": "c9a5af259381752ee49b54a151da3c20a11a210ece1b9a0a1cfff7614f806e55"
+      "preview": "../#/interfaces?effect=ruler",
+      "upstreamSha256": "0f824a52f50d34a7c24b55fd4bf4794396920362c5134b247d69ac137ba38ab6"
+    },
+    {
+      "id": "deck",
+      "name": "卡片轮换",
+      "en": "Card Stack",
+      "group": "切换与重排",
+      "trigger": "点击",
+      "concepts": [
+        "对象恒常性"
+      ],
+      "icon": "tabs",
+      "hint": "点击卡片翻到下一张",
+      "principle": "同一张卡片沿弧线移到后方，露出下一张。",
+      "use": "适合少量封面连续浏览。需要并排比较时直接平铺。",
+      "check": "连续点击时当前内容和最上方卡片一致，键盘可翻页。",
+      "keywords": "翻页 卡片 堆叠 照片 轮播 对象恒常性 布局切换 照片轮播 卡片堆叠 切换卡片 stack carousel",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 150,
+          "max": 900,
+          "step": 10,
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "key": "angle",
+          "label": "展开角度",
+          "min": 4,
+          "max": 28,
+          "step": 1,
+          "value": 13,
+          "unit": "°"
+        }
+      ],
+      "module": "modules/deck.mjs",
+      "sha256": "7196d898c98ce9040f483d359bebe96ced0723d27e52728111848dbbee3c81aa",
+      "defaults": {
+        "duration": 460,
+        "angle": 13
+      },
+      "preview": "../#/interfaces?effect=deck",
+      "upstreamSha256": "7196d898c98ce9040f483d359bebe96ced0723d27e52728111848dbbee3c81aa"
     },
     {
       "id": "flip",
       "name": "列表重排",
       "en": "FLIP Reorder",
-      "group": "布局与状态",
+      "group": "切换与重排",
+      "trigger": "点击",
+      "concepts": [
+        "对象恒常性"
+      ],
       "icon": "list",
       "hint": "切换排序，观察同一行的位置",
       "principle": "先测旧位置，改完真实顺序再测新位置，用两次差值播放回正动画。",
       "use": "排序或优先级调整时帮助追踪同一个对象。数据 ID 保持稳定，新增和删除项单独处理。",
       "check": "连续切换排序，检查视觉终点与 DOM 阅读顺序一致。动画中重排应从当前位置继续。",
-      "keywords": "排序 位移 列表 FLIP 过渡",
+      "keywords": "排序 位移 列表 FLIP 过渡 布局切换 列表排序 列表跳 重排动画 排序动画 sort layout",
       "params": [
         {
           "key": "duration",
@@ -317,25 +1326,126 @@
         }
       ],
       "module": "modules/flip.mjs",
-      "sha256": "34da84e8b2aafa31583fbfb61e1d8bce07634209ec0de3b60c590edf421bc7b2",
+      "sha256": "8ee0983ac1d714e0163307cacddbb01d3e77bc7560c19bcf3777d9e79575bea4",
       "defaults": {
         "duration": 460,
         "stagger": 25
       },
       "preview": "../#/interfaces?effect=flip",
-      "upstreamSha256": "7d19dc638a32b7e92b148b36c725876730d81a98b7f0626cabd2f35b47647edc"
+      "upstreamSha256": "8eb2fb4e2b314204472f5b2edd1141b92cf9e39168fb4b313f4b35bb090e08a9"
+    },
+    {
+      "id": "group",
+      "name": "成组入场",
+      "en": "Animated Group",
+      "group": "切换与重排",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/animated-group",
+      "concepts": [
+        "视觉节奏"
+      ],
+      "icon": "",
+      "hint": "点击海报重播",
+      "principle": "子项按 DOM 顺序错开短延迟，首屏未进入视口时不提前播放。",
+      "use": "按阅读顺序呈现封面或结果。",
+      "check": "离开再进入不重复抢焦点。",
+      "keywords": "卡片依次出现 列表入场 错峰加载 stagger 海报编排 翻转入场 AnimatedGroup with custom variants 上移入场 Animated Group with custom variants 预设入场 Animated Group with preset animated-group animated group motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "海报编排",
+      "module": "modules/group.mjs",
+      "sha256": "9cff945a8190a13c4281cfab655c5979f75939ffa13784f737058fd8c6465b58",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=group",
+      "upstreamSha256": "9cff945a8190a13c4281cfab655c5979f75939ffa13784f737058fd8c6465b58"
+    },
+    {
+      "id": "carousel",
+      "name": "画作轮播",
+      "en": "Carousel",
+      "group": "切换与重排",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/carousel",
+      "concepts": [
+        "空间连续性"
+      ],
+      "icon": "",
+      "hint": "按箭头切换画作",
+      "principle": "对索引循环取模，沿横轴移动整组画面。",
+      "use": "同一位置逐张浏览图片。",
+      "check": "首尾循环且键盘方向正确。",
+      "keywords": "画廊 左右切图 图片轮播 slideshow 风景画廊 基础轮播 Carousel basic 自定义指示器 Carousel with custom indicators 不等宽 Carousel with custom sizes 间距与尺寸 Carousel with custom sizes and spacing carousel carousel motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "风景画廊",
+      "module": "modules/carousel.mjs",
+      "sha256": "48633c3d81ae2dc980f2d1cd40f2bccd85458d31ddc5562ed3727e7ae398143b",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=carousel",
+      "upstreamSha256": "48633c3d81ae2dc980f2d1cd40f2bccd85458d31ddc5562ed3727e7ae398143b"
+    },
+    {
+      "id": "compare",
+      "name": "双图对比",
+      "en": "Image Comparison",
+      "group": "切换与重排",
+      "trigger": "拖动",
+      "reference": "https://motion-primitives.com/docs/image-comparison",
+      "concepts": [
+        "直接操纵"
+      ],
+      "icon": "",
+      "hint": "拖动昼夜分界线",
+      "principle": "两层图严格对齐，只调整上层裁剪边界。",
+      "use": "同一视角下对比前后效果。",
+      "check": "左右端点和方向键均可达。",
+      "keywords": "前后对比 图片对比 图像对比 拖动对比 修图 滑杆 before after 昼夜分界 拖动对比 Image Comparison Basic 自定义滑块 Image Comparison with custom slider 悬停对比 Image Comparison with hover 弹簧滑块 Image Comparison with spring options image-comparison image comparison motion primitives react tsx",
+      "params": [],
+      "variant": "昼夜分界",
+      "module": "modules/compare.mjs",
+      "sha256": "44d4d0e9f2811f869c0fd6fb40ed82dc219db6bdc3702d965ea3146368c0d24c",
+      "defaults": {},
+      "preview": "../#/interfaces?effect=compare",
+      "upstreamSha256": "44d4d0e9f2811f869c0fd6fb40ed82dc219db6bdc3702d965ea3146368c0d24c"
     },
     {
       "id": "indicator",
       "name": "滑动选中",
       "en": "Sliding Indicator",
-      "group": "布局与状态",
+      "group": "导航与选择",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/animated-background",
+      "concepts": [
+        "空间连续性"
+      ],
       "icon": "tabs",
       "hint": "切换不同宽度的选项",
       "principle": "用同一块底色在选项之间移动，对齐真实文字宽度。先更新选中语义，再播放位移。",
       "use": "适合互斥筛选和视图切换。文字宽度变化后重新测量，不把每项假定为等宽。",
       "check": "快速连续切换并调整窗口，底色应贴合选项。方向键可切换，减少动态时直接就位。",
-      "keywords": "标签 tabs 共享元素 导航 segmented",
+      "keywords": "标签 tabs 共享元素 导航 segmented 布局切换 滑动导航 选中滑块 下划线 选项卡 切换标签 tab switch 变宽选项 卡片悬停 Animated Card Background 悬停标签 Animated Tabs Hover 点击标签 Animated Tabs 分段选择 Segmented Control animated-background animated background motion primitives react tsx",
       "params": [
         {
           "key": "duration",
@@ -356,26 +1466,149 @@
           "unit": "px"
         }
       ],
+      "variant": "变宽选项",
       "module": "modules/indicator.mjs",
-      "sha256": "b1ee6104fa9077bc58ea62a31e967126f63d98c35833638c221173abf99d6437",
+      "sha256": "1005988b1a36c33706f53e70ec6ca7a29f8493b5ddb9fc816720dd60a7d57348",
       "defaults": {
         "duration": 460,
         "inset": 1
       },
       "preview": "../#/interfaces?effect=indicator",
-      "upstreamSha256": "8d90f2f874f04a795c9e6c9881224c09f5b4ef1f42884af6cec6d88cd9efccf9"
+      "upstreamSha256": "4cd68178adb32ec6ae3b6b00eca854dd8d845eac7e12510fab476eca32e74012"
+    },
+    {
+      "id": "dock",
+      "name": "鱼眼工具栏",
+      "en": "Fisheye Dock",
+      "group": "导航与选择",
+      "trigger": "悬停",
+      "reference": "https://motion-primitives.com/docs/dock",
+      "concepts": [
+        "自然映射"
+      ],
+      "icon": "dock",
+      "hint": "沿图标滑动，或用 Tab 键聚焦",
+      "principle": "每个图标按指针距离获得不同放大率，固定槽位让命中区域保持稳定。",
+      "use": "适合低密度桌面快捷操作。触摸端用点选和文字反馈，高密度表格仍用普通工具栏。",
+      "check": "横移不应让邻项抖动，键盘能逐个选中。示例只切换选项，接入时绑定真实动作。",
+      "keywords": "悬停 缩放 hover 指针 放大 菜单 操作反馈 鼠标跟随 图标放大 鼠标悬停 任务栏 dock magnify 图标导航 鱼眼放大 Apple style dock dock dock motion primitives react tsx",
+      "params": [
+        {
+          "key": "zoom",
+          "label": "放大",
+          "min": 1.1,
+          "max": 1.8,
+          "step": 0.05,
+          "value": 1.5,
+          "unit": "×"
+        },
+        {
+          "key": "spread",
+          "label": "影响范围",
+          "min": 30,
+          "max": 120,
+          "step": 5,
+          "value": 60,
+          "unit": "px"
+        }
+      ],
+      "variant": "图标导航",
+      "module": "modules/dock.mjs",
+      "sha256": "564c46ded7c5e8dc557f0c438de32ea490962ce9f40f5e09c01278c0cc25f810",
+      "defaults": {
+        "zoom": 1.5,
+        "spread": 60
+      },
+      "preview": "../#/interfaces?effect=dock",
+      "upstreamSha256": "8bb05d0bfbd34077a39886557e92a6b2c3d561a0e9161cd31379354b2982566f"
+    },
+    {
+      "id": "toolbar",
+      "name": "变宽工具栏",
+      "en": "Toolbar Dynamic",
+      "group": "导航与选择",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/toolbar-dynamic",
+      "concepts": [
+        "渐进式披露"
+      ],
+      "icon": "",
+      "hint": "放大后展开更多并还原",
+      "principle": "在同步更新前后分别测量宽度，用已有内容撑开工具栏。",
+      "use": "按任务展开低频工具。",
+      "check": "展开和还原不影响相邻按钮。",
+      "keywords": "动态工具栏 更多操作 伸缩工具栏 缩放工具 动态宽度 toolbar-dynamic toolbar-dynamic toolbar dynamic motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "缩放工具",
+      "module": "modules/toolbar.mjs",
+      "sha256": "f498ca5be9101112dc2883615ae6c9a1cafc1715c15c4d8deeac929e0db8cbac",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=toolbar",
+      "upstreamSha256": "f498ca5be9101112dc2883615ae6c9a1cafc1715c15c4d8deeac929e0db8cbac"
+    },
+    {
+      "id": "expand",
+      "name": "图标展开",
+      "en": "Toolbar Expandable",
+      "group": "导航与选择",
+      "trigger": "点击",
+      "reference": "https://motion-primitives.com/docs/toolbar-expandable",
+      "concepts": [
+        "渐进式披露"
+      ],
+      "icon": "",
+      "hint": "点击图标显示名称",
+      "principle": "图标维持固定命中区域，仅对活动标签的宽度插值。",
+      "use": "窄栏内仅显示当前工具名称。",
+      "check": "切换后只有一个文字标签可见。",
+      "keywords": "可展开工具栏 图标导航 导航栏 标签切换 导航展开 展开工具栏 toolbar-expandable toolbar-expandable toolbar expandable motion primitives react tsx",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "min": 100,
+          "max": 1200,
+          "step": 10,
+          "value": 400,
+          "unit": "ms"
+        }
+      ],
+      "variant": "导航展开",
+      "module": "modules/expand.mjs",
+      "sha256": "b8635804dd7f4d0087d05fc2672d253da68c04c4132abf9669c06692061b07f0",
+      "defaults": {
+        "duration": 400
+      },
+      "preview": "../#/interfaces?effect=expand",
+      "upstreamSha256": "b8635804dd7f4d0087d05fc2672d253da68c04c4132abf9669c06692061b07f0"
     },
     {
       "id": "orbit",
       "name": "像素状态球",
       "en": "Pixel Orbit",
-      "group": "布局与状态",
+      "group": "状态与反馈",
+      "trigger": "循环",
+      "concepts": [
+        "信任校准"
+      ],
       "icon": "globe",
       "hint": "切换任务状态，观察光带",
       "principle": "将方片布置在球面上，让投影、明暗和扫描方向随状态变化。文字独立表达当前状态。",
       "use": "适合长任务的轻量反馈。示例手动切换，生产环境由真实任务事件驱动。",
       "check": "切换后文字立即改变。减少动态时保留状态，不用循环暗示完成百分比。",
-      "keywords": "AI 思考 搜索 生成 加载 球体 状态 canvas",
+      "keywords": "AI 思考 搜索 生成 加载 球体 状态 canvas 操作反馈 等待 加载动画 思考中 智能体 状态指示器 loading thinking agent",
       "params": [
         {
           "key": "speed",
@@ -397,25 +1630,29 @@
         }
       ],
       "module": "modules/orbit.mjs",
-      "sha256": "30437987d6d51107eea94a2ca7d8829267382e59a1df05d0e99c7cc20f22e431",
+      "sha256": "7c09a9e32e8190079bbcd7aeaf90d0fb5ef21cfb2625dc730aadba440a2bddb9",
       "defaults": {
         "speed": 0.8,
         "count": 14
       },
       "preview": "../#/interfaces?effect=orbit",
-      "upstreamSha256": "ea8c6214f44026195c44f7d2b9d78d55bde586695d618fce90b53b0b8ff0a3a2"
+      "upstreamSha256": "d506952d5f6596d4749c92f6b5077670423fb68b149fe62033346a5b5789e6c9"
     },
     {
-      "id": "reveal",
-      "name": "错峰揭字",
-      "en": "Staggered Reveal",
-      "group": "文字与数字",
-      "icon": "type",
-      "hint": "点击文字，重播入场",
-      "principle": "让字形从各自的基线下方进入，保留整句语义，逐字错开启动时间。",
-      "use": "短标题与标识可按字出现，长文按词组或整行呈现。阅读区不宜反复触发。",
-      "check": "快速重播不能叠加残影，读屏只读一次整句。降低动态后文本立即可见。",
-      "keywords": "标题 text effect 入场 文字 遮罩",
+      "id": "confirm",
+      "name": "完成反馈",
+      "en": "Completion",
+      "group": "状态与反馈",
+      "trigger": "点击",
+      "concepts": [
+        "可中断动画"
+      ],
+      "icon": "play",
+      "hint": "点击切换完成状态",
+      "principle": "状态先切换，勾线与按压只强化结果。",
+      "use": "适合本地任务勾选。远程写入要另行处理等待、失败和回退。",
+      "check": "重复点击不能积累动画，取消选择时图形、文字和按压语义一起变化。",
+      "keywords": "状态 确认 提交 按钮 勾选 可中断动画 操作反馈 按钮反馈 提交成功 打勾 成功动画 success checkmark button",
       "params": [
         {
           "key": "duration",
@@ -427,113 +1664,185 @@
           "unit": "ms"
         },
         {
-          "key": "gap",
-          "label": "字间延时",
-          "min": 0,
-          "max": 120,
-          "step": 5,
-          "value": 45,
-          "unit": "ms"
-        },
-        {
-          "key": "rise",
-          "label": "上移距离",
-          "min": 10,
-          "max": 110,
-          "step": 5,
-          "value": 90,
+          "key": "press",
+          "label": "按压深度",
+          "min": 1,
+          "max": 15,
+          "step": 1,
+          "value": 6,
           "unit": "%"
         }
       ],
-      "module": "modules/reveal.mjs",
-      "sha256": "66940d806d8a1493a920b6d448eeac7613cb8b41066f244a1d4ad76fdb6ab33e",
+      "module": "modules/confirm.mjs",
+      "sha256": "5a795c7d890eaf7b3142c7ebc12f8d783e6fe903cf001338b24f290a54575b2f",
       "defaults": {
         "duration": 460,
-        "gap": 45,
-        "rise": 90
+        "press": 6
       },
-      "preview": "../#/interfaces?effect=reveal",
-      "upstreamSha256": "18333c3e8f0a4382e3129e0d92e9d3aa80e02307df3916c185d36553386d2105"
+      "preview": "../#/interfaces?effect=confirm",
+      "upstreamSha256": "5a795c7d890eaf7b3142c7ebc12f8d783e6fe903cf001338b24f290a54575b2f"
     },
     {
-      "id": "counter",
-      "name": "滚动数字",
-      "en": "Rolling Number",
-      "group": "文字与数字",
-      "icon": "number",
-      "hint": "切换数值，比较进位",
-      "principle": "按数位分别滚动，固定数字宽度，分隔符静止。读屏一次性获得最终数值。",
-      "use": "适合计数变化或报价试算。高频数值避免反复滚动，先合并更新。",
-      "check": "连续换值时优先显示最新目标，进位后数字与目标一致。示例限定四位非负整数。",
-      "keywords": "数值 计数 等宽数字 数据 滚轮",
+      "id": "mist",
+      "name": "流动雾团",
+      "en": "Drifting Mist",
+      "group": "流体与背景",
+      "trigger": "循环",
+      "concepts": [
+        "图底关系"
+      ],
+      "icon": "cloud",
+      "hint": "滑过雾面，推开云团",
+      "principle": "让柔边遮罩缓慢漂移，用两层噪声扭曲内部纹理，指针局部偏移采样位置。",
+      "use": "适合留白较多的背景。先收小云团范围，再调整亮度。低分辨率采样可以柔化边缘。",
+      "check": "指针移开后雾气仍应缓慢变化。这是视觉形变，不会留下真实的流体尾迹。",
+      "keywords": "雾气 烟雾 流体 噪声 cloud fog canvas 氛围背景 鼠标跟随雾气 鼠标跟随 指针扰动 雾气背景 烟雾背景 团块 背景雾气 smoke pointer cursor noise",
       "params": [
         {
-          "key": "duration",
-          "label": "时长",
-          "min": 150,
-          "max": 900,
-          "step": 10,
-          "value": 460,
-          "unit": "ms"
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
         },
         {
-          "key": "delay",
-          "label": "位间延时",
+          "key": "scale",
+          "label": "雾团大小",
+          "min": 40,
+          "max": 130,
+          "step": 5,
+          "value": 95,
+          "unit": "%"
+        },
+        {
+          "key": "force",
+          "label": "扰动",
           "min": 0,
-          "max": 90,
+          "max": 100,
           "step": 5,
-          "value": 35,
-          "unit": "ms"
+          "value": 65,
+          "unit": "%"
         }
       ],
-      "module": "modules/counter.mjs",
-      "sha256": "565f31853b79104feb5bbb8edd6803b60481dd3c6ebba366c021585619bc5627",
+      "module": "modules/mist.mjs",
+      "sha256": "8131c80a04abbc0836f762bff9bb374fb96151034c49427c973dd2fcafae8765",
       "defaults": {
-        "duration": 460,
-        "delay": 35
+        "speed": 0.8,
+        "scale": 95,
+        "force": 65
       },
-      "preview": "../#/interfaces?effect=counter",
-      "upstreamSha256": "cd0724ff833fee6b9f08826750518ea2bf4ec5308adff623cb901c018d89f203"
+      "preview": "../#/interfaces?effect=mist",
+      "upstreamSha256": "0996216048e787f399d0e063ee975eed450b775fc4e061220240ddd2a45b7308"
     },
     {
-      "id": "scramble",
-      "name": "字符解码",
-      "en": "Text Scramble",
-      "group": "文字与数字",
-      "icon": "decode",
-      "hint": "点击单词，重新解码",
-      "principle": "锁定字符占位，从左到右逐步固定真实字母。随机字符只承担短暂纹理。",
-      "use": "适合短英文标识或章节标题。代码、金额、验证码和关键信息应直接展示。",
-      "check": "中途重播后仍回到原词，减少动态时不出现随机字母，读屏不播报中间值。",
-      "keywords": "乱码 随机 字母 标题 解密",
+      "id": "harmonic",
+      "name": "谐波曲面",
+      "en": "Harmonic Field",
+      "group": "流体与背景",
+      "trigger": "循环",
+      "concepts": [
+        "图底关系"
+      ],
+      "icon": "wave",
+      "hint": "移动指针，拨动波面",
+      "principle": "多层相位错开的曲线在交汇处叠亮，指针只改变附近的波形。",
+      "use": "首屏留白、音乐封面或局部背景。把标题放在线束之外，避免细线穿过文字。",
+      "check": "调低速度后扫过波峰，离开时应自然回落。没有音频输入，不能表示真实音量。",
+      "keywords": "波浪 丝带 声波 线条 粒子 曲线 canvas 氛围背景 鼠标跟随 波形 音频 声波背景 波浪背景 波浪线 waveform",
       "params": [
         {
-          "key": "duration",
-          "label": "总时长",
-          "min": 400,
-          "max": 2000,
-          "step": 50,
-          "value": 1050,
-          "unit": "ms"
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
         },
         {
-          "key": "rate",
-          "label": "刷新间隔",
-          "min": 35,
-          "max": 155,
-          "step": 5,
-          "value": 75,
-          "unit": "ms"
+          "key": "amplitude",
+          "label": "振幅",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "value": 68,
+          "unit": "%"
+        },
+        {
+          "key": "density",
+          "label": "线条数",
+          "min": 12,
+          "max": 96,
+          "step": 2,
+          "value": 62,
+          "unit": ""
         }
       ],
-      "module": "modules/scramble.mjs",
-      "sha256": "24937e2c6b0a4c0946fc20ba630be6ec01ac287bce63cdcbd40a9a002cde5eec",
+      "module": "modules/harmonic.mjs",
+      "sha256": "4068ca3925a5d63c5b29d16a962300f7664e5563a30195633eb93e0356fd1b94",
       "defaults": {
-        "duration": 1050,
-        "rate": 75
+        "speed": 0.8,
+        "amplitude": 68,
+        "density": 62
       },
-      "preview": "../#/interfaces?effect=scramble",
-      "upstreamSha256": "3e95e76e7a0256f97a15c100eebbc79764749a275acba04cff7ea861de2fcb0b"
+      "preview": "../#/interfaces?effect=harmonic",
+      "upstreamSha256": "9e02336ae6cc80ba358951512c54181f7720d4f820ef2fb00e6ad9c516b8718b"
+    },
+    {
+      "id": "fusion",
+      "name": "液态融合",
+      "en": "Metaballs",
+      "group": "流体与背景",
+      "trigger": "循环",
+      "concepts": [
+        "视觉重量"
+      ],
+      "icon": "circles",
+      "hint": "移动指针，牵引液滴",
+      "principle": "把每个圆心的距离转成场强，再对场强之和取等值线。相近的液滴会自然连成一片。",
+      "use": "适合品牌符号、等待占位或艺术背景。减小半径可以避免所有液滴粘在一起。",
+      "check": "移动小球，连接处应连续分离。需要实际碰撞与体积守恒时换用物理模拟。",
+      "keywords": "团块 液滴 球 融合 流体 blob canvas 氛围背景 黏连 水滴 团块背景 液态 小球粘连 鼠标跟随 liquid gooey",
+      "params": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": "×"
+        },
+        {
+          "key": "radius",
+          "label": "半径",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "value": 23,
+          "unit": "%"
+        },
+        {
+          "key": "soft",
+          "label": "柔边",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "module": "modules/fusion.mjs",
+      "sha256": "25b3654ed17a2b298c7add5175bc74eb2ec23c8a3b617959f44db454aa386509",
+      "defaults": {
+        "speed": 0.8,
+        "radius": 23,
+        "soft": 5
+      },
+      "preview": "../#/interfaces?effect=fusion",
+      "upstreamSha256": "cf3ea1e45dc74c04b887b9052824ff577177b876bf0ce49987ac065187343c3c"
     }
   ]
 }

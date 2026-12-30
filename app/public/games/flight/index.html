@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<link rel="icon" href="data:,">
+<title>自由飞行 · Petalwake Lite</title>
+<link rel="stylesheet" href="./src/ui/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div class="hud-tl"><div class="flight-mark">自由飞行</div><div class="place" id="place"></div></div>
+  <div class="hud-br"><span id="speed">0</span><small>km/h</small><div class="alt"><span id="altitude">0</span> m · 离地</div></div>
+  <div class="flight-actions"><button id="lookReset" hidden>回正</button><button id="cameraMode">视角</button><button id="soundMode">声音</button><button id="musicMode" aria-pressed="true">音乐</button></div>
+  <div class="toast" id="toast"></div>
+</div>
+<div id="touchControls" hidden>
+  <div id="flightStick" aria-label="飞行方向" role="button"><div id="flightKnob"></div></div>
+  <div class="touch-right"><button id="flightBrake">减速</button><button id="flightBoost">加速</button></div>
+</div>
+<div id="title">
+  <div class="title-inner">
+    <p class="kicker">海风 · 花海 · 无边飞行</p>
+    <h1>自由飞行</h1>
+    <div class="bar"><div class="bar-fill" id="loadFill"></div></div>
+    <p class="status" id="loadStatus">正在准备飞行…</p>
+    <button id="start" hidden>开始飞行</button>
+    <div class="keys" id="keys" hidden>
+      <div class="desktop-guide"><kbd>W</kbd><kbd>S</kbd> 俯冲 / 爬升　<kbd>A</kbd><kbd>D</kbd> 转向</div>
+      <div class="desktop-guide"><kbd>Shift</kbd> 加速（长按超速）　<kbd>Space</kbd> 减速　<kbd>C</kbd> 视角</div>
+      <div class="mobile-guide">左手摇杆控制飞行 · 右手拖动观察
+      · 右下加速（长按超速） / 减速</div>
+    </div><p class="credit">基于 Petalwake · Jacob Miller · MIT</p>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+<a href="/#/games" data-arcade-return style="position:fixed;top:12px;left:12px;z-index:9999;color:white;background:#152c3e99;border-radius:18px;padding:8px 12px;text-decoration:none;font:14px system-ui">← 返回</a><script>if(window.self!==window.top){document.querySelectorAll("[data-arcade-return]").forEach(a=>a.style.display="none")}</script></body>
+</html>

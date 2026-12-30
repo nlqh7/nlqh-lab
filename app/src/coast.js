@@ -24,7 +24,7 @@ export function header(landing) {
     ${landing ? `<button type="button" data-light>${sun}</button>` : `<a href="/pdf/">文档管理</a>`}
     <button class="site-mote-toggle" data-site-mote-toggle type="button" aria-label="猫咪光标" title="猫咪光标" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13V5l6 4 5 0 6-4v8a8.5 8.5 0 0 1-17 0Z"/><circle cx="9" cy="13" r="1.1" fill="currentColor"/><circle cx="15" cy="13" r="1.1" fill="currentColor"/></svg></button>
     <a href="https://github.com/nlqh7" target="_blank" rel="noopener noreferrer" aria-label="我的 GitHub">GitHub <span aria-hidden="true">↗</span></a>
-    <button type="button" data-index="${landing ? 'search' : 'all'}" class="open-index" aria-label="搜索全部专题">${icon('search')}<span>${landing ? '搜索' : '全部专题'}</span><kbd>/</kbd></button>
+    <button type="button" data-index="${landing ? 'search' : 'all'}" class="open-index" aria-label="搜索全部内容">${icon('search')}<span>${landing ? '搜索' : '全部内容'}</span><kbd>/</kbd></button>
     </nav>
   </header>`;
 }
@@ -48,7 +48,7 @@ export function coast(returning) {
     <div class="wordmark">
       <h1 aria-label="NLQH Lab">NLQH${signature}</h1>
       <p>这里收藏我喜欢的东西，也展示我做的作品。</p>
-      <button type="button" data-index="all">全部专题 ${icon('arrow')}</button>
+      <button type="button" data-index="all">全部内容 ${icon('arrow')}</button>
     </div>
     <nav class="dock" aria-label="常用专题">${shortcuts.join('')}</nav>
   </main>`;

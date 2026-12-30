@@ -1,43 +1,57 @@
 // Motion Atlas · Staggered Reveal · reveal
-// Give the host an explicit height. Call destroy() on unmount.
+// const fx = mount(emptyHost); fx.destroy() on unmount. Give the host an explicit height.
 const defaults = {"duration":460,"gap":45,"rise":90};
 
 function create({ p, state, view, $, on }) {
-  const title = 'Momentum';
+  const title = 'Imagine';
   view(
-    '<button aria-label="Momentum，重播">' +
+    '<button aria-label="Imagine，重播">' +
       [...title].map((ch) => '<span aria-hidden="true"><i>' + ch + '</i></span>').join('') +
       '</button>',
     `
-    section{background:#edece8}
-    button{font:italic clamp(38px,14cqw,126px)/1.2 Georgia,serif;letter-spacing:-.075em;color:#222239;padding:.1em}
+    section{background:#eaf3ff}
+    button{font:italic clamp(38px,14cqw,126px)/1.2 Georgia,serif;letter-spacing:-.075em;color:#245de3;padding:.1em}
     span{display:inline-block;overflow:hidden;vertical-align:top}
     i{display:block;padding:0 .11em;margin:0 -.07em}span:first-child i{margin-left:0}span:last-child i{margin-right:0}`,
   );
   function play() {
-    [...$('button').querySelectorAll('i')].forEach((el, i) => {
-      el.getAnimations().forEach((a) => a.cancel());
-      if (!state.reduce)
-        el.animate(
-          [
-            { transform: 'translateY(' + p.rise + '%)', opacity: 0 },
-            { transform: 'none', opacity: 1 },
-          ],
-          {
-            duration: p.duration,
-            delay: i * p.gap,
-            fill: 'backwards',
-            easing: 'cubic-bezier(.18,.84,.25,1)',
-          },
-        );
-    });
+    revealText($('button').querySelectorAll('i'), p, state.reduce);
   }
   on($('button'), 'click', play);
   return { start: play, update: play };
 }
 
+// Pass the inner nodes of clipped letters or words, with an accessible name on the parent.
+// revealText(title.querySelectorAll('i'))
+function revealText(
+  nodes,
+  { duration = 460, gap = 45, rise = 90 } = {},
+  reduce = matchMedia('(prefers-reduced-motion: reduce)').matches,
+) {
+  const p = { duration, gap, rise };
+  Array.from(nodes).forEach((el, i) => {
+    el.getAnimations()
+      .filter((a) => a.id === 'atlas-reveal')
+      .forEach((a) => a.cancel());
+    if (!reduce)
+      el.animate(
+        [
+          { transform: 'translateY(' + p.rise + '%)', opacity: 0 },
+          { transform: 'none', opacity: 1 },
+        ],
+        {
+          id: 'atlas-reveal',
+          duration: p.duration,
+          delay: i * p.gap,
+          fill: 'backwards',
+          easing: 'cubic-bezier(.18,.84,.25,1)',
+        },
+      );
+  });
+}
+
 // One mount per host. The returned disposer releases events, observers and animation frames.
-function mount(host, options = {}) {
+function mount(host, options = {}, { still = false } = {}) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
   if (root.childNodes.length)
     throw Error('Use an empty host or destroy the previous effect first.');
@@ -46,11 +60,12 @@ function mount(host, options = {}) {
   const controller = new AbortController();
   const on = (el, event, fn) => el.addEventListener(event, fn, { signal: controller.signal });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const state = { w: 0, h: 0, reduce: media.matches, t: 0, paused: false };
+  const state = { w: 0, h: 0, reduce: still || media.matches, t: 0, paused: false };
   function view(html, css = '') {
     root.innerHTML = `<style>
       :host{display:block;position:relative;overflow:hidden;isolation:isolate}
       *{box-sizing:border-box}
+      [hidden]{display:none!important}
       section{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;
         font:500 16px/1.4 system-ui,"Microsoft YaHei",sans-serif; container-type:inline-size;
         user-select:none;-webkit-user-select:none;color:#181821;background:#f0f1f6;color-scheme:light}
@@ -67,13 +82,13 @@ function mount(host, options = {}) {
    section:before{left:-9%;bottom:-13%;transform:rotate(-18deg)}
    section:after{right:-10%;top:-16%;transform:rotate(169deg)}
    button{color:#fff3c0;font-size:clamp(34px,13.8cqw,105px)}
- 
+
       @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
     </style><section>${html}</section>`;
     return root.querySelector('section');
   }
   const $ = (selector) => root.querySelector(selector);
-  const effect = create({ p, state, on, clamp, view, $ });
+  const effect = create({ p, state, on, clamp, view, $ }) ?? {};
   let raf = 0,
     last = 0,
     visible = true,
@@ -103,11 +118,13 @@ function mount(host, options = {}) {
     }
   }
   function sync() {
-    state.reduce = media.matches;
+    state.reduce = still || media.matches;
     for (const a of root.querySelectorAll('*'))
       for (const anim of a.getAnimations()) {
-        if (state.reduce) anim.cancel();
-        else if (state.paused || !visible || document.hidden) anim.pause();
+        if (state.reduce) {
+          if (Number.isFinite(anim.effect?.getComputedTiming().endTime)) anim.finish();
+          else anim.cancel();
+        } else if (state.paused || !visible || document.hidden) anim.pause();
         else if (anim.playState === 'paused') anim.play();
       }
     last = 0;
@@ -140,7 +157,9 @@ function mount(host, options = {}) {
       sync();
     },
     destroy() {
+      if (dead) return;
       dead = true;
+      effect.destroy?.();
       controller.abort();
       ro.disconnect();
       io.disconnect();

@@ -1,10 +1,9 @@
 // Motion Atlas · Text Scramble · scramble
-// Give the host an explicit height. Call destroy() on unmount.
+// const fx = mount(emptyHost); fx.destroy() on unmount. Give the host an explicit height.
 const defaults = {"duration":1050,"rate":75};
 
 function create({ view, state, p, $, on }) {
-  const word = 'SIGNAL',
-    chars = 'ABCDEFGHJKLMN0123456789/%#';
+  const word = 'SIGNAL';
   view(
     '<button aria-label="SIGNAL，重新解码"><span aria-hidden="true"></span></button>',
     `
@@ -26,13 +25,7 @@ function create({ view, state, p, $, on }) {
     }
     if (last < 0 || elapsed - last >= p.rate) {
       last = elapsed;
-      $('span').textContent = [...word]
-        .map((ch, i) =>
-          i < Math.floor((elapsed / p.duration) * word.length)
-            ? ch
-            : chars[Math.floor(Math.random() * chars.length)],
-        )
-        .join('');
+      $('span').textContent = decodeText(word, elapsed / p.duration);
     }
     return true;
   }
@@ -40,8 +33,22 @@ function create({ view, state, p, $, on }) {
   return { start: play, frame, update: play };
 }
 
+// Set textContent on a visually animated copy, keep its accessible name stable.
+// node.textContent = decodeText(title, elapsed / duration)
+function decodeText(text, progress, alphabet = 'ABCDEFGHJKLMN0123456789/%#') {
+  const chars = [...text],
+    symbols = [...alphabet],
+    cut = Math.floor(progress * chars.length);
+  if (!symbols.length) return text;
+  return chars
+    .map((c, i) =>
+      i < cut || /\s/.test(c) ? c : symbols[Math.floor(Math.random() * symbols.length)],
+    )
+    .join('');
+}
+
 // One mount per host. The returned disposer releases events, observers and animation frames.
-function mount(host, options = {}) {
+function mount(host, options = {}, { still = false } = {}) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
   if (root.childNodes.length)
     throw Error('Use an empty host or destroy the previous effect first.');
@@ -50,11 +57,12 @@ function mount(host, options = {}) {
   const controller = new AbortController();
   const on = (el, event, fn) => el.addEventListener(event, fn, { signal: controller.signal });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const state = { w: 0, h: 0, reduce: media.matches, t: 0, paused: false };
+  const state = { w: 0, h: 0, reduce: still || media.matches, t: 0, paused: false };
   function view(html, css = '') {
     root.innerHTML = `<style>
       :host{display:block;position:relative;overflow:hidden;isolation:isolate}
       *{box-sizing:border-box}
+      [hidden]{display:none!important}
       section{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;
         font:500 16px/1.4 system-ui,"Microsoft YaHei",sans-serif; container-type:inline-size;
         user-select:none;-webkit-user-select:none;color:#181821;background:#f0f1f6;color-scheme:light}
@@ -70,13 +78,13 @@ function mount(host, options = {}) {
    button{color:#ffb94c;font-family:monospace;text-shadow:0 0 18px #ff681e9c}
    button:after{content:"";display:inline-block;width:.46em;height:.97em;margin-left:.08em;background:#ffa850;vertical-align:bottom;animation:blink .86s step-end infinite}
    @keyframes blink{50%{opacity:0}}
- 
+
       @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
     </style><section>${html}</section>`;
     return root.querySelector('section');
   }
   const $ = (selector) => root.querySelector(selector);
-  const effect = create({ p, state, on, clamp, view, $ });
+  const effect = create({ p, state, on, clamp, view, $ }) ?? {};
   let raf = 0,
     last = 0,
     visible = true,
@@ -106,11 +114,13 @@ function mount(host, options = {}) {
     }
   }
   function sync() {
-    state.reduce = media.matches;
+    state.reduce = still || media.matches;
     for (const a of root.querySelectorAll('*'))
       for (const anim of a.getAnimations()) {
-        if (state.reduce) anim.cancel();
-        else if (state.paused || !visible || document.hidden) anim.pause();
+        if (state.reduce) {
+          if (Number.isFinite(anim.effect?.getComputedTiming().endTime)) anim.finish();
+          else anim.cancel();
+        } else if (state.paused || !visible || document.hidden) anim.pause();
         else if (anim.playState === 'paused') anim.play();
       }
     last = 0;
@@ -143,7 +153,9 @@ function mount(host, options = {}) {
       sync();
     },
     destroy() {
+      if (dead) return;
       dead = true;
+      effect.destroy?.();
       controller.abort();
       ro.disconnect();
       io.disconnect();

@@ -1,0 +1,508 @@
+[
+  {
+    "zh": "悬浮倾斜",
+    "short": "移动指针或轻点邮票",
+    "href": "#/interfaces?effect=tilt",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "3D 卡片 透视 悬浮 高光 跟随 鼠标 邮票 视差 parallax 邮票倾斜 卡片倾斜 Basic Tilt Card 聚光倾斜 Tilt with Spotlight tilt tilt motion primitives react tsx Tilt 指针与质感",
+    "slug": "tilt"
+  },
+  {
+    "zh": "局部聚光",
+    "short": "在字面上移动指针",
+    "href": "#/interfaces?effect=spotlight",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "跟随鼠标 光斑 遮罩 聚光灯 mask 字面扫光 基础聚光 Spotlight Basic 1 边缘聚光 Spotlight Border 自定义颜色 Spotlight Custom Color spotlight spotlight motion primitives react tsx Spotlight 指针与质感",
+    "slug": "spotlight"
+  },
+  {
+    "zh": "磁吸按钮",
+    "short": "靠近心形后点击收藏",
+    "href": "#/interfaces?effect=magnet",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "靠近吸附 磁力 指针 磁吸效果 hover 磁吸收藏 基础磁吸 Magnetic Basic 嵌套磁吸 Magnetic Nested magnetic magnetic motion primitives react tsx Magnetic 指针与质感",
+    "slug": "magnet"
+  },
+  {
+    "zh": "指针徽标",
+    "short": "在画面两侧移动并点击",
+    "href": "#/interfaces?effect=pointer",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "鼠标跟随 光标跟随 自定义光标 画作翻页 图片弹簧跟随 Cursor with image and spring 自定义指针 Cursor with custom component 图片浮标 Cursor with image and spring cursor cursor motion primitives react tsx Cursor 指针与质感",
+    "slug": "pointer"
+  },
+  {
+    "zh": "封面展开",
+    "short": "点击封面，按 Esc 返回",
+    "href": "#/interfaces?effect=dialog",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "变形弹窗 放大图片 共享元素 对话框 弹窗 模态框 FLIP modal 唱片展开 封面展开 Morphing Dialog Basic 详情展开 Morphing Dialog Basic 2 图片放大 Morphing Dialog Image morphing-dialog morphing dialog motion primitives react tsx Morphing Dialog 展开与转场",
+    "slug": "dialog"
+  },
+  {
+    "zh": "按钮展开",
+    "short": "点击评分并选择星级",
+    "href": "#/interfaces?effect=popover",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "变形按钮 变形浮层 评分 气泡 弹出菜单 星级评分 基础浮层 Morphing popover basic 自定义过渡 Morphing popover with custom transition variants 文本输入 Morphing popover with textarea morphing-popover morphing popover motion primitives react tsx Morphing Popover 展开与转场",
+    "slug": "popover"
+  },
+  {
+    "zh": "折叠详情",
+    "short": "点击航线展开行程",
+    "href": "#/interfaces?effect=disclosure",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "折叠面板 展开收起 手风琴 自适应高度 accordion 航班详情 基础展开 Basic Disclosure 卡片展开 Disclosure with custom animation disclosure disclosure motion primitives react tsx Disclosure 展开与转场",
+    "slug": "disclosure"
+  },
+  {
+    "zh": "面板切换",
+    "short": "选择时段切换天气",
+    "href": "#/interfaces?effect=panel",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "标签页 tab 内容切换 分页 方向 转场 天气切换 卡片切换 Card with Transition Panel 标签切换 Tabs with Transition Panel transition-panel transition panel motion primitives react tsx Transition Panel 展开与转场",
+    "slug": "panel"
+  },
+  {
+    "zh": "模态对话框",
+    "short": "点击阅读展签",
+    "href": "#/interfaces?effect=modal",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "弹窗 弹层 弹出框 modal 展签弹窗 基础弹窗 Basic Dialog 外部控制 Controlled Dialog 遮罩 Dialog with custom backdrop 退场动画 Dialog with custom exit animation 自定义过渡 Dialog with custom variants and transition dialog dialog motion primitives react tsx Dialog 展开与转场",
+    "slug": "modal"
+  },
+  {
+    "zh": "手风琴",
+    "short": "点击纸张、印刷和装裱",
+    "href": "#/interfaces?effect=accordion",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "FAQ 常见问题 折叠列表 互斥展开 纸张选项 基础折叠 Accordion Basic 图标指示 Accordion with icons 自定义过渡 Accordion custom variants accordion accordion motion primitives react tsx Accordion 展开与转场",
+    "slug": "accordion"
+  },
+  {
+    "zh": "词组轮换",
+    "short": "观察固定前缀后的词组",
+    "href": "#/interfaces?effect=loop",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "轮播文字 文字循环 滚动单词 标题 文案 短句轮换 基础轮换 Text Loop Basic 自定义过渡 Text Loop with custom variants and transition 索引联动 Text Loop with onIndexChange text-loop text loop motion primitives react tsx Text Loop 文字排版",
+    "slug": "loop"
+  },
+  {
+    "zh": "字形重排",
+    "short": "点击单词重排字母",
+    "href": "#/interfaces?effect=morph",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "变形文字 单词 字母重排 文字变换 字符匹配 字母重排 按钮变形 Text Morph Button 输入联动 Text Morph Input text-morph text morph motion primitives react tsx Text Morph 文字排版",
+    "slug": "morph"
+  },
+  {
+    "zh": "逐字翻滚",
+    "short": "悬停或聚焦 Explore",
+    "href": "#/interfaces?effect=roll",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "文字翻滚 悬停文字 翻字 悬停翻字 基础翻滚 Text Roll basic 延迟翻滚 Text Roll custom transition delay 自定义变体 Text Roll custom variants text-roll text roll motion primitives react tsx Text Roll 文字排版",
+    "slug": "roll"
+  },
+  {
+    "zh": "环形文字",
+    "short": "观察印章旋转",
+    "href": "#/interfaces?effect=spin",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "圆环文字 旋转文字 印章 旋转印章 环形排字 Basic Usage 自定义过渡 Custom Transition 变体旋转 Custom Variants spinning-text spinning text motion primitives react tsx Spinning Text 文字排版",
+    "slug": "spin"
+  },
+  {
+    "zh": "错峰揭字",
+    "short": "点击文字，重播入场",
+    "href": "#/interfaces?effect=reveal",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "标题 text effect 入场 文字 遮罩 文字数字 逐字 逐字出现 文字入场 标题入场 stagger text reveal 点击揭字 延迟揭字 Text Effect with custom delay 退场动画 Text Effect with exit animation 逐行 Text Effect per line 逐字 Text Effect per character 逐词 Text Effect per word 预设入场 Text Effect with preset 速度控制 Text Effect with speed 自定义变体 Text Effect with custom variants text-effect text effect motion primitives react tsx Staggered Reveal 文字排版",
+    "slug": "reveal"
+  },
+  {
+    "zh": "字符解码",
+    "short": "点击单词，重新解码",
+    "href": "#/interfaces?effect=scramble",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "乱码 随机 字母 标题 解密 文字数字 文字解码 文字乱码 解码动画 随机字符 glitch decode 单词解码 基础解码 Text Scramble Basic 字符与时长 Text Scramble with custom character and duration 自定义触发 Text Scramble with custom trigger text-scramble text scramble motion primitives react tsx Text Scramble 文字排版",
+    "slug": "scramble"
+  },
+  {
+    "zh": "数值缓动",
+    "short": "按加减号改变目标值",
+    "href": "#/interfaces?effect=number",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "数字变化 数值跳动 计数器 数字动画 加减调值 数值过渡 Basic 计数器 Basic counter 滚入触发 With useInView animated-number animated number motion primitives react tsx Animated Number 数值与进度",
+    "slug": "number"
+  },
+  {
+    "zh": "滚动数字",
+    "short": "切换数值，比较进位",
+    "href": "#/interfaces?effect=counter",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "数值 计数 等宽数字 数据 滚轮 文字数字 数字滚动 数字跳 数字抖 数值变化 翻牌 倒计时 odometer digits 多位进位 时钟 Clock 数字翻动 Sliding number basic 滑块联动 Sliding number with slider sliding-number sliding number motion primitives react tsx Rolling Number 数值与进度",
+    "slug": "counter"
+  },
+  {
+    "zh": "阅读进度",
+    "short": "在短笺中滚动",
+    "href": "#/interfaces?effect=progress",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "滚动进度 阅读进度条 长文章 短笺进度 阅读进度 Scroll Progress Basic 导航进度 Scroll Progress Navigation 渐变进度 Scroll Progress Gradient scroll-progress scroll progress motion primitives react tsx Scroll Progress 数值与进度",
+    "slug": "progress"
+  },
+  {
+    "zh": "边缘流光",
+    "short": "观察轮廓亮边",
+    "href": "#/interfaces?effect=trail",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "发光边框 跑马边框 流光按钮 轮廓亮边 卡片描边 Border Trail Card 加载状态 Border Trail Loading Card 输入框 Border Trail Textarea border-trail border trail motion primitives react tsx Border Trail 光影与强调",
+    "slug": "trail"
+  },
+  {
+    "zh": "环境辉光",
+    "short": "观察边缘渐变",
+    "href": "#/interfaces?effect=glow",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "光晕 光效 霓虹 渐变发光 渐变光晕 按钮辉光 Glow effect button 静态背景 Glow effect static background 卡片光效 Glow effect card mode glow-effect glow effect motion primitives react tsx Glow Effect 光影与强调",
+    "slug": "glow"
+  },
+  {
+    "zh": "文字微光",
+    "short": "观察文字上的光带",
+    "href": "#/interfaces?effect=shimmer",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "加载 思考中 AI 闪光 扫光 文字流光 loading 笔记状态 文字微光 Text Shimmer Basic 彩色微光 Text Shimmer Color text-shimmer text shimmer motion primitives react tsx Text Shimmer 光影与强调",
+    "slug": "shimmer"
+  },
+  {
+    "zh": "波浪微光",
+    "short": "观察光带和字母起伏",
+    "href": "#/interfaces?effect=wave",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "AI 思考 加载 文字波浪 字母起伏 波浪微光 Text Shimmer Wave Basic 彩色波浪 Text Shimmer Wave Color text-shimmer-wave text shimmer wave motion primitives react tsx Text Shimmer Wave 光影与强调",
+    "slug": "wave"
+  },
+  {
+    "zh": "无缝横移",
+    "short": "悬停减速，移开恢复",
+    "href": "#/interfaces?effect=marquee",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "无限滚动 跑马灯 循环轮播 无缝滚动 marquee logo 文字横移 水平滚动 Infinite Slider basic 悬停变速 Infinite Slider hover speed 垂直滚动 Infinite Slider vertical infinite-slider infinite slider motion primitives react tsx Infinite Slider 连续与景深",
+    "slug": "marquee"
+  },
+  {
+    "zh": "渐进模糊",
+    "short": "上下移动调整清晰边界",
+    "href": "#/interfaces?effect=blur",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "毛玻璃 渐变模糊 模糊边缘 玻璃 glass 纵向调焦 基础模糊 Progressive blur basic 悬停模糊 Progressive blur with hover 方向与强度 Progressive blur with slider and different directions progressive-blur progressive blur motion primitives react tsx Progressive Blur 连续与景深",
+    "slug": "blur"
+  },
+  {
+    "zh": "进入视口",
+    "short": "滚动海报区域",
+    "href": "#/interfaces?effect=inview",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "滚动出现 滚动到这里再出现 视口检测 intersection observer 海报入场 多项触发 Basic in view with margin option 滚入视口 Basic in view 图片网格 In view with images and margin option in-view in view motion primitives react tsx In View 连续与景深",
+    "slug": "inview"
+  },
+  {
+    "zh": "螺旋光环",
+    "short": "左右移动，改变环面的扭转",
+    "href": "#/interfaces?effect=helix",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "曲面 丝带 旋转 环形 立体 图形 canvas 几何造型 扭转 圆环 螺旋 环面 空闲 logo twist ring Helix 几何与轨迹",
+    "slug": "helix"
+  },
+  {
+    "zh": "航线描边",
+    "short": "点击重播示意航线",
+    "href": "#/interfaces?effect=route",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "飞机 轨迹 路径 切线 空间连续性 地图 SVG 几何造型 贝塞尔 沿路径移动 地图航线 路径动画 绘制路径 bezier trajectory Flight Path 几何与轨迹",
+    "slug": "route"
+  },
+  {
+    "zh": "点阵涟漪",
+    "short": "点击任意位置，触发涟漪",
+    "href": "#/interfaces?effect=ripple",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "波纹 点阵 波浪 粒子 直接操纵 几何造型 点击扩散 水波 触点 点击反馈 dots wave Dot Ripple 几何与轨迹",
+    "slug": "ripple"
+  },
+  {
+    "zh": "弹簧吸附",
+    "short": "拖过两端再松手，或按方向键切换档位",
+    "href": "#/interfaces?effect=spring",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "弹性 速度 回弹 越界阻力 橡皮筋 物理 滑块 snap 拖拽 物理手势 松手回弹 滑动吸附 拖动吸附 滑块吸附 惯性 阻尼 drag physics slider Spring Snap 拖拽与吸附",
+    "slug": "spring"
+  },
+  {
+    "zh": "越界回弹",
+    "short": "横拖纸片，感受边界阻力",
+    "href": "#/interfaces?effect=edge",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "橡皮筋 物理 阻力 滚动 边缘 拖拽 物理手势 边界回弹 越界阻尼 拉伸 越界拖动 rubber band overscroll Rubber Band 拖拽与吸附",
+    "slug": "edge"
+  },
+  {
+    "zh": "刻度吸附",
+    "short": "在刻度附近来回移动，或按方向键",
+    "href": "#/interfaces?effect=ruler",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "滞回机制 拖拽 防抖 对齐 标尺 吸附 物理手势 拖着会抖 拖动抖动 反复跳 来回抖 吸附抖 刻度抖 滞回 hysteresis detent Snap Ruler 拖拽与吸附",
+    "slug": "ruler"
+  },
+  {
+    "zh": "卡片轮换",
+    "short": "点击卡片翻到下一张",
+    "href": "#/interfaces?effect=deck",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "翻页 卡片 堆叠 照片 轮播 对象恒常性 布局切换 照片轮播 卡片堆叠 切换卡片 stack carousel Card Stack 切换与重排",
+    "slug": "deck"
+  },
+  {
+    "zh": "列表重排",
+    "short": "切换排序，观察同一行的位置",
+    "href": "#/interfaces?effect=flip",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "排序 位移 列表 FLIP 过渡 布局切换 列表排序 列表跳 重排动画 排序动画 sort layout FLIP Reorder 切换与重排",
+    "slug": "flip"
+  },
+  {
+    "zh": "成组入场",
+    "short": "点击海报重播",
+    "href": "#/interfaces?effect=group",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "卡片依次出现 列表入场 错峰加载 stagger 海报编排 翻转入场 AnimatedGroup with custom variants 上移入场 Animated Group with custom variants 预设入场 Animated Group with preset animated-group animated group motion primitives react tsx Animated Group 切换与重排",
+    "slug": "group"
+  },
+  {
+    "zh": "画作轮播",
+    "short": "按箭头切换画作",
+    "href": "#/interfaces?effect=carousel",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "画廊 左右切图 图片轮播 slideshow 风景画廊 基础轮播 Carousel basic 自定义指示器 Carousel with custom indicators 不等宽 Carousel with custom sizes 间距与尺寸 Carousel with custom sizes and spacing carousel carousel motion primitives react tsx Carousel 切换与重排",
+    "slug": "carousel"
+  },
+  {
+    "zh": "双图对比",
+    "short": "拖动昼夜分界线",
+    "href": "#/interfaces?effect=compare",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "前后对比 图片对比 图像对比 拖动对比 修图 滑杆 before after 昼夜分界 拖动对比 Image Comparison Basic 自定义滑块 Image Comparison with custom slider 悬停对比 Image Comparison with hover 弹簧滑块 Image Comparison with spring options image-comparison image comparison motion primitives react tsx Image Comparison 切换与重排",
+    "slug": "compare"
+  },
+  {
+    "zh": "滑动选中",
+    "short": "切换不同宽度的选项",
+    "href": "#/interfaces?effect=indicator",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "标签 tabs 共享元素 导航 segmented 布局切换 滑动导航 选中滑块 下划线 选项卡 切换标签 tab switch 变宽选项 卡片悬停 Animated Card Background 悬停标签 Animated Tabs Hover 点击标签 Animated Tabs 分段选择 Segmented Control animated-background animated background motion primitives react tsx Sliding Indicator 导航与选择",
+    "slug": "indicator"
+  },
+  {
+    "zh": "鱼眼工具栏",
+    "short": "沿图标滑动，或用 Tab 键聚焦",
+    "href": "#/interfaces?effect=dock",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "悬停 缩放 hover 指针 放大 菜单 操作反馈 鼠标跟随 图标放大 鼠标悬停 任务栏 dock magnify 图标导航 鱼眼放大 Apple style dock dock dock motion primitives react tsx Fisheye Dock 导航与选择",
+    "slug": "dock"
+  },
+  {
+    "zh": "变宽工具栏",
+    "short": "放大后展开更多并还原",
+    "href": "#/interfaces?effect=toolbar",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "动态工具栏 更多操作 伸缩工具栏 缩放工具 动态宽度 toolbar-dynamic toolbar-dynamic toolbar dynamic motion primitives react tsx Toolbar Dynamic 导航与选择",
+    "slug": "toolbar"
+  },
+  {
+    "zh": "图标展开",
+    "short": "点击图标显示名称",
+    "href": "#/interfaces?effect=expand",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "可展开工具栏 图标导航 导航栏 标签切换 导航展开 展开工具栏 toolbar-expandable toolbar-expandable toolbar expandable motion primitives react tsx Toolbar Expandable 导航与选择",
+    "slug": "expand"
+  },
+  {
+    "zh": "像素状态球",
+    "short": "切换任务状态，观察光带",
+    "href": "#/interfaces?effect=orbit",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "AI 思考 搜索 生成 加载 球体 状态 canvas 操作反馈 等待 加载动画 思考中 智能体 状态指示器 loading thinking agent Pixel Orbit 状态与反馈",
+    "slug": "orbit"
+  },
+  {
+    "zh": "完成反馈",
+    "short": "点击切换完成状态",
+    "href": "#/interfaces?effect=confirm",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "状态 确认 提交 按钮 勾选 可中断动画 操作反馈 按钮反馈 提交成功 打勾 成功动画 success checkmark button Completion 状态与反馈",
+    "slug": "confirm"
+  },
+  {
+    "zh": "流动雾团",
+    "short": "滑过雾面，推开云团",
+    "href": "#/interfaces?effect=mist",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "雾气 烟雾 流体 噪声 cloud fog canvas 氛围背景 鼠标跟随雾气 鼠标跟随 指针扰动 雾气背景 烟雾背景 团块 背景雾气 smoke pointer cursor noise Drifting Mist 流体与背景",
+    "slug": "mist"
+  },
+  {
+    "zh": "谐波曲面",
+    "short": "移动指针，拨动波面",
+    "href": "#/interfaces?effect=harmonic",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "波浪 丝带 声波 线条 粒子 曲线 canvas 氛围背景 鼠标跟随 波形 音频 声波背景 波浪背景 波浪线 waveform Harmonic Field 流体与背景",
+    "slug": "harmonic"
+  },
+  {
+    "zh": "液态融合",
+    "short": "移动指针，牵引液滴",
+    "href": "#/interfaces?effect=fusion",
+    "categories": [
+      "动效"
+    ],
+    "mark": "FX",
+    "keywords": "团块 液滴 球 融合 流体 blob canvas 氛围背景 黏连 水滴 团块背景 液态 小球粘连 鼠标跟随 liquid gooey Metaballs 流体与背景",
+    "slug": "fusion"
+  }
+]

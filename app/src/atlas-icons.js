@@ -36,5 +36,5 @@ export const icon = (k) =>
   '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
   (k === 'pause' ? 2.6 : 1.75) +
   '" stroke-linecap="round" stroke-linejoin="round"><path d="' +
-  icons[k] +
+  (icons[k] || icons.wave) +
   '"/></svg>';

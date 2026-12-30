@@ -271,8 +271,8 @@ export function setupMotionLab(root) {
       (item) => item.dataset.motionFilter === requested,
     );
     (button ?? lab.querySelector('[data-motion-filter="all"]')).click();
-    if (requestedSample === 'light' && requested === 'pointer') {
-      requestAnimationFrame(() => lab.querySelector('#motion-panel-light')?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    if (samples.some(item=>item.id===requestedSample && (requested==='all'||item.category===requested))) {
+      requestAnimationFrame(() => lab.querySelector('#motion-panel-'+requestedSample)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
     }
   }
 

@@ -1,23 +1,10 @@
 // Motion Atlas · Drifting Mist · mist
-// Give the host an explicit height. Call destroy() on unmount.
+// const fx = mount(emptyHost); fx.destroy() on unmount. Give the host an explicit height.
 const defaults = {"speed":0.8,"scale":95,"force":65};
 
 function create(api) {
-  const { state, p, clamp } = api;
+  const { state, p } = api;
   const { ctx, canvas, pointer: q, resize } = surface(api, '#0a1020', 320);
-  const noise = new Float32Array(65536);
-  for (let i = 0; i < noise.length; i++) noise[i] = (Math.sin(i * 12.9898 + 2) * 43758.54) % 1;
-  function field(x, y) {
-    const a = Math.floor(x),
-      b = Math.floor(y);
-    let u = x - a,
-      v = y - b;
-    u = u * u * (3 - 2 * u);
-    v = v * v * (3 - 2 * v);
-    const i = (a + b * 256) & 65535;
-    const l = noise[i] * (1 - u) + noise[(i + 1) & 65535] * u;
-    return l * (1 - v) + v * (noise[(i + 256) & 65535] * (1 - u) + noise[(i + 257) & 65535] * u);
-  }
   let phase = 0,
     pull = 0,
     image,
@@ -32,37 +19,66 @@ function create(api) {
       h = canvas.height,
       t = phase;
     if (!image || w !== image.width || h !== image.height) image = ctx.createImageData(w, h);
-    const data = image.data;
-    for (let j = 0, k = 0; j < h; j++)
-      for (let i = 0; i < w; i++, k += 4) {
-        const dx = ((i / w - q.x) * w) / h,
-          dy = j / h - q.y;
-        const force = pull * p.force * 0.038 * Math.exp(-10 * (dx * dx + dy * dy));
-        const x = (((i - w / 2) / h + dy * force) * 100) / p.scale;
-        const y = ((j / h - 0.5 - dx * force) * 100) / p.scale;
-        const r = field(2 * x + t, 2 * y - t * 0.6);
-        const s = field(3 * x + 0.7 * r - t, 3 * y + r * 0.63);
-        const f = field(4 * x + s + t, 4 * y + 0.8 * r + s);
-        const v =
-          0.5 +
-          0.28 * f +
-          0.16 * s +
-          0.1 * field(9 * x + f, 9 * y + s + t) +
-          0.09 * field(18 * x + s + f, 18 * y + r + f) +
-          0.035 * field(38 * x + s, 38 * y + f);
-        const mask = Math.exp(
-          -2 * (x + 0.18 * Math.sin(t)) ** 2 - 7 * (y + 0.12 * r + 0.13 * Math.sin(4 * x + t)) ** 2,
-        );
-        const a = clamp((v * mask - 0.04) * 1.32, 0, 1);
-        data[k] = 7 + a * a * 230;
-        data[k + 1] = 12 + a * (115 - 72 * x) + a * a * 57;
-        data[k + 2] = 28 + 246 * a;
-        data[k + 3] = 255;
-      }
+    paintMist(image, t, q, pull, p);
     ctx.putImageData(image, 0, 0);
     return true;
   }
   return { resize, frame };
+}
+
+// Reuse the ImageData buffer. Limit the longer side to about 320 px and upscale with CSS.
+// paintMist(image, seconds, {x:0.5, y:0.5}, 0.8)
+const noise = new Float32Array(65536);
+for (let i = 0; i < noise.length; i++) noise[i] = (Math.sin(i * 12.9898 + 2) * 43758.54) % 1;
+function field(x, y) {
+  const a = Math.floor(x),
+    b = Math.floor(y);
+  let u = x - a,
+    v = y - b;
+  u = u * u * (3 - 2 * u);
+  v = v * v * (3 - 2 * v);
+  const i = (a + b * 256) & 65535;
+  const l = noise[i] * (1 - u) + noise[(i + 1) & 65535] * u;
+  return l * (1 - v) + v * (noise[(i + 256) & 65535] * (1 - u) + noise[(i + 257) & 65535] * u);
+}
+
+function paintMist(
+  image,
+  t,
+  q = { x: 0.5, y: 0.5 },
+  pull = 0,
+  { scale = 95, force = 65 } = {},
+) {
+  const { width: w, height: h } = image;
+  const p = { scale, force };
+  const data = image.data;
+  for (let j = 0, k = 0; j < h; j++)
+    for (let i = 0; i < w; i++, k += 4) {
+      const dx = ((i / w - q.x) * w) / h,
+        dy = j / h - q.y;
+      const force = pull * p.force * 0.038 * Math.exp(-10 * (dx * dx + dy * dy));
+      const x = (((i - w / 2) / h + dy * force) * 100) / p.scale;
+      const y = ((j / h - 0.5 - dx * force) * 100) / p.scale;
+      const r = field(2 * x + t, 2 * y - t * 0.6);
+      const s = field(3 * x + 0.7 * r - t, 3 * y + r * 0.63);
+      const f = field(4 * x + s + t, 4 * y + 0.8 * r + s);
+      const v =
+        0.5 +
+        0.28 * f +
+        0.16 * s +
+        0.1 * field(9 * x + f, 9 * y + s + t) +
+        0.09 * field(18 * x + s + f, 18 * y + r + f) +
+        0.035 * field(38 * x + s, 38 * y + f);
+      const mask = Math.exp(
+        -2 * (x + 0.18 * Math.sin(t)) ** 2 - 7 * (y + 0.12 * r + 0.13 * Math.sin(4 * x + t)) ** 2,
+      );
+      const a = Math.max(0, Math.min(1, (v * mask - 0.04) * 1.32));
+      data[k] = 7 + a * a * 230;
+      data[k + 1] = 12 + a * (115 - 72 * x) + a * a * 57;
+      data[k + 2] = 28 + 246 * a;
+      data[k + 3] = 255;
+    }
+  return image;
 }
 
 // Normalized pointer values and a bounded backing buffer.
@@ -96,7 +112,7 @@ function surface({ view, on, state, clamp }, color, pixels = 0) {
 }
 
 // One mount per host. The returned disposer releases events, observers and animation frames.
-function mount(host, options = {}) {
+function mount(host, options = {}, { still = false } = {}) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
   if (root.childNodes.length)
     throw Error('Use an empty host or destroy the previous effect first.');
@@ -105,11 +121,12 @@ function mount(host, options = {}) {
   const controller = new AbortController();
   const on = (el, event, fn) => el.addEventListener(event, fn, { signal: controller.signal });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const state = { w: 0, h: 0, reduce: media.matches, t: 0, paused: false };
+  const state = { w: 0, h: 0, reduce: still || media.matches, t: 0, paused: false };
   function view(html, css = '') {
     root.innerHTML = `<style>
       :host{display:block;position:relative;overflow:hidden;isolation:isolate}
       *{box-sizing:border-box}
+      [hidden]{display:none!important}
       section{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;
         font:500 16px/1.4 system-ui,"Microsoft YaHei",sans-serif; container-type:inline-size;
         user-select:none;-webkit-user-select:none;color:#181821;background:#f0f1f6;color-scheme:light}
@@ -122,13 +139,13 @@ function mount(host, options = {}) {
       ${css}
       /* NLQH Lab */
    section:after{content:"Nebula";color:#f7f5ffd9;position:absolute;inset:0;display:grid;place-items:center;font:italic clamp(42px,16cqw,130px)/1 Georgia,serif;letter-spacing:-.07em;mix-blend-mode:overlay;pointer-events:none}
- 
+
       @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
     </style><section>${html}</section>`;
     return root.querySelector('section');
   }
   const $ = (selector) => root.querySelector(selector);
-  const effect = create({ p, state, on, clamp, view, $ });
+  const effect = create({ p, state, on, clamp, view, $ }) ?? {};
   let raf = 0,
     last = 0,
     visible = true,
@@ -158,11 +175,13 @@ function mount(host, options = {}) {
     }
   }
   function sync() {
-    state.reduce = media.matches;
+    state.reduce = still || media.matches;
     for (const a of root.querySelectorAll('*'))
       for (const anim of a.getAnimations()) {
-        if (state.reduce) anim.cancel();
-        else if (state.paused || !visible || document.hidden) anim.pause();
+        if (state.reduce) {
+          if (Number.isFinite(anim.effect?.getComputedTiming().endTime)) anim.finish();
+          else anim.cancel();
+        } else if (state.paused || !visible || document.hidden) anim.pause();
         else if (anim.playState === 'paused') anim.play();
       }
     last = 0;
@@ -195,7 +214,9 @@ function mount(host, options = {}) {
       sync();
     },
     destroy() {
+      if (dead) return;
       dead = true;
+      effect.destroy?.();
       controller.abort();
       ro.disconnect();
       io.disconnect();

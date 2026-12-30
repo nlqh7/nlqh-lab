@@ -1,4 +1,5 @@
 import { cover } from './covers.js';
+import { contentItems } from './content-catalog.js';
 
 export const topics = [
   {
@@ -55,7 +56,7 @@ export const topics = [
   },
 ];
 export const visibleTopics = topics.filter(topic => !topic.hidden);
-const categories = ['全部', ...new Set(visibleTopics.flatMap((topic) => topic.categories))];
+const categories = ['全部', ...new Set(contentItems.flatMap((topic) => topic.categories))];
 const state = { category: '全部', search: '', layout: 'grid' };
 const icons = {
   grid: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
@@ -74,20 +75,23 @@ export function entry({ slug, href, zh, short, art = slug }) {
   </a>`;
 }
 
+function contentEntry({href,zh,short,mark,categories}) {
+ return `<a class="entry content-entry" href="${href}" data-kind="${categories[0]}"><span class="content-mark" aria-hidden="true">${mark}</span><span class="entry-copy"><strong>${zh}</strong><span>${short}</span></span>${icon('arrow')}</a>`;
+}
 export function directory() {
-  return `<dialog class="directory" aria-label="全部专题">
+  return `<dialog class="directory" aria-label="内容搜索">
     <div class="shelf-head">
-      <label class="search">${icon('search')}<input type="search" aria-label="搜索收藏与作品" placeholder="搜索工具、作品…" autocomplete="off"></label><button data-dismiss aria-label="关闭目录">×</button>
+      <label class="search">${icon('search')}<input type="search" aria-label="搜索内容" placeholder="搜索游戏、动效、工具…" autocomplete="off"></label><button data-dismiss aria-label="关闭目录">×</button>
     </div>
     <div class="toolbar">
-      <nav aria-label="专题分类" class="filters">
+      <nav aria-label="内容分类" class="filters">
         ${categories.map((c) => `<button type="button" data-category="${c}">${c}</button>`).join('')}
       </nav>
       <div class="layouts" role="group" aria-label="显示方式">
-        ${['grid', 'list'].map((k) => `<button type="button" data-layout="${k}" aria-label="${k === 'grid' ? '插画' : '列表'}视图">${icon(k)}</button>`).join('')}
+        ${['grid', 'list'].map((k) => `<button type="button" data-layout="${k}" aria-label="${k === 'grid' ? '网格' : '列表'}视图">${icon(k)}</button>`).join('')}
       </div>
     </div>
-    <section class="collection" aria-label="专题">${visibleTopics.map(entry).join('')}</section>
+    <section class="collection" aria-label="内容">${contentItems.map(contentEntry).join('')}</section>
     <p class="result" role="status"></p>
     <button type="button" class="clear-search" hidden>查看全部</button>
   </dialog>`;
@@ -149,7 +153,7 @@ export function setupDirectory(app) {
     const query = state.search.toLowerCase().trim();
     let count = 0;
     entries.forEach((el, i) => {
-      const { zh, categories, short, keywords, slug, shortcuts } = visibleTopics[i];
+      const { zh, categories, short, keywords, slug, shortcuts } = contentItems[i];
       const target =
         query &&
         !zh.toLowerCase().includes(query) &&
