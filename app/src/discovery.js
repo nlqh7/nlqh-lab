@@ -3,6 +3,8 @@ import { visibleTopics } from './catalog.js';
 import { makeSeal } from './pack-seal.js';
 import { createSoundController } from './pack-audio.js';
 import { people, games } from './discovery-pools.js';
+import { paintings } from './discovery-paintings.js';
+import './discovery-paintings.css';
 import { drawDeck } from './draw-engine.js';
 
 const foils = {
@@ -123,7 +125,7 @@ export function discoveryPage() {
      <button class="speaker" type="button" aria-label="音效"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path fill="currentColor" d="M3 10h3l5-4v12l-5-4H3z"/><path class="sound-on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="sound-off" d="m15 10 5 5m0-5-5 5"/></svg></button>
    </header>
    <section class="discovery-scene" data-pack-stage aria-label="闪卡包">
-    <nav class="draw-pools" aria-label="卡池"><button type="button" data-pool="lab" aria-pressed="true">站内探索</button><button type="button" data-pool="people" aria-pressed="false">历史名人</button><button type="button" data-pool="games" aria-pressed="false">游戏</button></nav>
+    <nav class="draw-pools" aria-label="卡池"><button type="button" data-pool="lab" aria-pressed="true">站内探索</button><button type="button" data-pool="people" aria-pressed="false">历史名人</button><button type="button" data-pool="games" aria-pressed="false">游戏</button><button type="button" data-pool="paintings" aria-pressed="false">名画</button></nav>
     <div class="foil-orbit" aria-hidden="true">
        ${['sprout', 'helios', 'mochi', 'saturn'].map((id) => `<span class="planet">${sprite(id)}</span>`).join('')}
        <svg viewBox="0 0 1000 550" fill="none" stroke="#6b4829" stroke-width="2.4" stroke-linecap="round">
@@ -136,7 +138,7 @@ export function discoveryPage() {
       <svg class="foil-jet" aria-hidden="true" viewBox="0 0 100 144"></svg>
       <span class="pouch-face front" data-wrapper aria-hidden="true">
         <span class="tear-label">撕开 ⟶</span>
-        <span class="pack-title">NLQH <i>Lab</i></span>
+        <span class="folio-cover"><b>画中有画</b><i>THE PAINTING FOLIO · 01</i><span class="folio-plate"></span><small>十二幅馆藏 · 第一辑</small></span><span class="pack-title">NLQH <i>Lab</i></span>
         ${sprite('mascot')}
         <span class="pack-bottom"><span data-pool-caption>收藏与作品</span><span>随机闪卡</span></span>
         <i class="foil-lip"></i>
@@ -189,6 +191,7 @@ export function setupDiscovery(root) {
   const pools = {
     lab: { title: '收藏与作品', color: '#214ce1', cards: picks.map(([art,title,href])=>({id:href,art,title,href})) },
     people: { title: '历史名人', color: '#80552f', cards: people },
+    paintings: { title: '名画手札', color: '#23463c', cards: paintings },
     games: { title: '游戏发现', color: '#28675c', cards: games },
   };
   // Original symbolic artwork, not copied cover art from the game stores.
@@ -224,10 +227,10 @@ export function setupDiscovery(root) {
       const face = document.createElement('div');
       face.className = 'discovery-face';
       face.style.setProperty('--h', pool === 'people' ? [31,28,39][index%3] : hues[index]);
-      const artwork = pool === 'people' ? `<img class="archive-portrait" src="${item.image}" alt="" draggable="false">` : pool === 'games' ? `<svg class="game-mark" viewBox="0 0 120 94" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${marks[item.art] ?? marks.world}</svg>` : sprite(spirits[index]);
-      face.innerHTML = `<div class="portrait">${artwork}</div><div class="draw-copy"><strong>${item.title}</strong>${item.subtitle ? `<small>${item.subtitle}</small>` : ''}${item.detail ? `<span class="draw-detail">${item.detail}</span>` : ''}</div><span>${pool === 'people' ? '人物档案' : pool === 'games' ? 'STEAM' : 'NLQH'}<span aria-hidden="true">↗</span></span>`;
+      const artwork = pool === 'paintings' ? `<img class="folio-art" src="${item.image}" alt="" draggable="false">` : pool === 'people' ? `<img class="archive-portrait" src="${item.image}" alt="" draggable="false">` : pool === 'games' ? `<svg class="game-mark" viewBox="0 0 120 94" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${marks[item.art] ?? marks.world}</svg>` : sprite(spirits[index]);
+      face.innerHTML = `<div class="portrait">${artwork}</div><div class="draw-copy"><strong>${item.title}</strong>${item.subtitle ? `<small>${item.subtitle}</small>` : ''}${item.detail ? `<span class="draw-detail">${item.detail}</span>` : ''}</div><span>${pool === 'paintings' ? '馆藏 '+item.folio+' / 12' : pool === 'people' ? '人物档案' : pool === 'games' ? 'STEAM' : 'NLQH'}<span aria-hidden="true">↗</span></span>`;
       button.addEventListener('animationend', event => { if(event.target===button) sound.play('cardLand',index); });
-      const holo=createHoloCard?.({content:face,effect:foil,aspectRatio:0.71,gyroscope:false,interactive:!quiet.matches,depth:quiet.matches?false:{shadow:0.12},textureSeed:317+index,visual:{shineOpacity:pool==='people'?.24:.62,glareOpacity:pool==='people'?.12:.3},showcase:false});
+      const holo=createHoloCard?.({content:face,effect:foil,aspectRatio:0.71,gyroscope:false,interactive:!quiet.matches,depth:quiet.matches?false:{shadow:0.12},textureSeed:317+index,visual:{shineOpacity:pool==='paintings'?.09:pool==='people'?.24:.62,glareOpacity:pool==='paintings'?.06:pool==='people'?.12:.3},showcase:false});
       button.append(holo?.element ?? face);
       hand.append(button);
       button.addEventListener('click',()=>sound.play('click'));
@@ -279,6 +282,8 @@ export function setupDiscovery(root) {
   function resetPack() {
     clear();
     stage.style.setProperty('--pack', pools[pool].color);
+    stage.dataset.collection = pool;
+    if (pool === 'paintings') stage.querySelector('.folio-plate').style.backgroundImage = 'url(' + paintings[6].image + ')';
     stage.querySelector('[data-pool-caption]').textContent=pools[pool].title;
     seal.reset();
     opener.disabled = false;
