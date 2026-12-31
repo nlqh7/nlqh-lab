@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-31",
+  "exhibition": {
+    "title": "绘画漫游",
+    "en": "Painting Atlas",
+    "label": "西方绘画",
+    "short": "画墙"
+  },
+  "periods": [
+    {
+      "id": "northern-renaissance",
+      "label": "北方文艺复兴",
+      "count": 2
+    },
+    {
+      "id": "baroque",
+      "label": "巴洛克",
+      "count": 2
+    },
+    {
+      "id": "neoclassicism",
+      "label": "新古典主义",
+      "count": 1
+    },
+    {
+      "id": "symbolism",
+      "label": "象征主义",
+      "count": 1
+    },
+    {
+      "id": "impressionism",
+      "label": "印象派",
+      "count": 1
+    },
+    {
+      "id": "post-impressionism",
+      "label": "后印象派",
+      "count": 6
+    }
+  ],
+  "works": [
+    {
+      "id": "northern-renaissance/met-437056",
+      "period": "northern-renaissance",
+      "title": "波尔蒂纳里夫妇肖像",
+      "titleOriginal": "Tommaso di Folco Portinari (1428–1501); Maria Portinari (Maria Maddalena Baroncelli, born 1456)",
+      "artist": "汉斯·梅姆林",
+      "artistOriginal": "Hans Memling",
+      "date": "ca. 1470",
+      "year": 1470,
+      "medium": "Oil on oak",
+      "credit": "Bequest of Benjamin Altman, 1913",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/437056",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/437056",
+      "image": {
+        "url": "media/437056.jpg",
+        "thumbnailUrl": "media/437056-thumb.webp",
+        "tinyUrl": "media/437056-tiny.webp",
+        "width": 599,
+        "height": 392,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-44362-005.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "northern-renaissance/met-435809",
+      "period": "northern-renaissance",
+      "title": "收割者",
+      "titleOriginal": "The Harvesters",
+      "artist": "老彼得·勃鲁盖尔",
+      "artistOriginal": "Pieter Bruegel the Elder",
+      "date": "1565",
+      "year": 1565,
+      "medium": "Oil on oak",
+      "credit": "Rogers Fund, 1919",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/435809",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/435809",
+      "image": {
+        "url": "media/435809.jpg",
+        "thumbnailUrl": "media/435809-thumb.webp",
+        "tinyUrl": "media/435809-tiny.webp",
+        "width": 600,
+        "height": 442,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP119115.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "baroque/met-437329",
+      "period": "baroque",
+      "title": "劫夺萨宾妇女",
+      "titleOriginal": "The Abduction of the Sabine Women",
+      "artist": "尼古拉·普桑",
+      "artistOriginal": "Nicolas Poussin",
+      "date": "probably 1633–34",
+      "year": 1634,
+      "medium": "Oil on canvas",
+      "credit": "Harris Brisbane Dick Fund, 1946",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/437329",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/437329",
+      "image": {
+        "url": "media/437329.jpg",
+        "thumbnailUrl": "media/437329-thumb.webp",
+        "tinyUrl": "media/437329-tiny.webp",
+        "width": 599,
+        "height": 445,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-29324-001.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "baroque/met-437397",
+      "period": "baroque",
+      "title": "自画像",
+      "titleOriginal": "Self-Portrait",
+      "artist": "伦勃朗",
+      "artistOriginal": "Rembrandt (Rembrandt van Rijn)",
+      "date": "1660",
+      "year": 1660,
+      "medium": "Oil on canvas",
+      "credit": "Bequest of Benjamin Altman, 1913",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/437397",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/437397",
+      "image": {
+        "url": "media/437397.jpg",
+        "thumbnailUrl": "media/437397-thumb.webp",
+        "tinyUrl": "media/437397-tiny.webp",
+        "width": 515,
+        "height": 625,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-16323-001.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "neoclassicism/met-436105",
+      "period": "neoclassicism",
+      "title": "苏格拉底之死",
+      "titleOriginal": "The Death of Socrates",
+      "artist": "雅克-路易·大卫",
+      "artistOriginal": "Jacques Louis David",
+      "date": "1787",
+      "year": 1787,
+      "medium": "Oil on canvas",
+      "credit": "Catharine Lorillard Wolfe Collection, Wolfe Fund, 1931",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/436105",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/436105",
+      "image": {
+        "url": "media/436105.jpg",
+        "thumbnailUrl": "media/436105-thumb.webp",
+        "tinyUrl": "media/436105-tiny.webp",
+        "width": 599,
+        "height": 399,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-13139-001.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "symbolism/met-437153",
+      "period": "symbolism",
+      "title": "俄狄浦斯与斯芬克斯",
+      "titleOriginal": "Oedipus and the Sphinx",
+      "artist": "古斯塔夫·莫罗",
+      "artistOriginal": "Gustave Moreau",
+      "date": "1864",
+      "year": 1864,
+      "medium": "Oil on canvas",
+      "credit": "Bequest of William H. Herriman, 1920",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/437153",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/437153",
+      "image": {
+        "url": "media/437153.jpg",
+        "thumbnailUrl": "media/437153-thumb.webp",
+        "tinyUrl": "media/437153-tiny.webp",
+        "width": 323,
+        "height": 624,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14201-023.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "impressionism/met-436121",
+      "period": "impressionism",
+      "title": "花瓶旁的女子",
+      "titleOriginal": "A Woman Seated beside a Vase of Flowers (Madame Paul Valpinçon?)",
+      "artist": "埃德加·德加",
+      "artistOriginal": "Edgar Degas",
+      "date": "1865",
+      "year": 1865,
+      "medium": "Oil on canvas",
+      "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/436121",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/436121",
+      "image": {
+        "url": "media/436121.jpg",
+        "thumbnailUrl": "media/436121-thumb.webp",
+        "tinyUrl": "media/436121-tiny.webp",
+        "width": 600,
+        "height": 488,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-25460-001.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "post-impressionism/met-436532",
+      "period": "post-impressionism",
+      "title": "戴草帽的自画像",
+      "titleOriginal": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+      "artist": "文森特·梵高",
+      "artistOriginal": "Vincent van Gogh",
+      "date": "1887",
+      "year": 1887,
+      "medium": "Oil on canvas",
+      "credit": "Bequest of Miss Adelaide Milton de Groot (1876-1967), 1967",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/436532",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/436532",
+      "image": {
+        "url": "media/436532.jpg",
+        "thumbnailUrl": "media/436532-thumb.webp",
+        "tinyUrl": "media/436532-tiny.webp",
+        "width": 502,
+        "height": 625,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1502_cropped2.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "post-impressionism/met-436533",
+      "period": "post-impressionism",
+      "title": "鞋",
+      "titleOriginal": "Shoes",
+      "artist": "文森特·梵高",
+      "artistOriginal": "Vincent van Gogh",
+      "date": "1888",
+      "year": 1888,
+      "medium": "Oil on canvas",
+      "credit": "Purchase, The Annenberg Foundation Gift, 1992",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/436533",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/436533",
+      "image": {
+        "url": "media/436533.jpg",
+        "thumbnailUrl": "media/436533-thumb.webp",
+        "tinyUrl": "media/436533-tiny.webp",
+        "width": 599,
+        "height": 501,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1947.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "post-impressionism/met-459123",
+      "period": "post-impressionism",
+      "title": "鲁兰夫人与婴儿",
+      "titleOriginal": "Madame Roulin and Her Baby",
+      "artist": "文森特·梵高",
+      "artistOriginal": "Vincent van Gogh",
+      "date": "1888",
+      "year": 1888,
+      "medium": "Oil on canvas",
+      "credit": "Robert Lehman Collection, 1975",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/459123",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/459123",
+      "image": {
+        "url": "media/459123.jpg",
+        "thumbnailUrl": "media/459123-thumb.webp",
+        "tinyUrl": "media/459123-tiny.webp",
+        "width": 501,
+        "height": 624,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/rl/web-large/DT3154.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "post-impressionism/met-436535",
+      "period": "post-impressionism",
+      "title": "麦田与柏树",
+      "titleOriginal": "Wheat Field with Cypresses",
+      "artist": "文森特·梵高",
+      "artistOriginal": "Vincent van Gogh",
+      "date": "1889",
+      "year": 1889,
+      "medium": "Oil on canvas",
+      "credit": "Purchase, The Annenberg Foundation Gift, 1993",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/436535",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/436535",
+      "image": {
+        "url": "media/436535.jpg",
+        "thumbnailUrl": "media/436535-thumb.webp",
+        "tinyUrl": "media/436535-tiny.webp",
+        "width": 599,
+        "height": 477,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "post-impressionism/met-436536",
+      "period": "post-impressionism",
+      "title": "采摘橄榄的女子",
+      "titleOriginal": "Women Picking Olives",
+      "artist": "文森特·梵高",
+      "artistOriginal": "Vincent van Gogh",
+      "date": "1889",
+      "year": 1889,
+      "medium": "Oil on canvas",
+      "credit": "The Walter H. and Leonore Annenberg Collection, Gift of Walter H. and Leonore Annenberg, 1995, Bequest of Walter H. Annenberg, 2002",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/436536",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/436536",
+      "image": {
+        "url": "media/436536.jpg",
+        "thumbnailUrl": "media/436536-thumb.webp",
+        "tinyUrl": "media/436536-tiny.webp",
+        "width": 599,
+        "height": 484,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-17161-001.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    },
+    {
+      "id": "post-impressionism/met-437980",
+      "period": "post-impressionism",
+      "title": "柏树",
+      "titleOriginal": "Cypresses",
+      "artist": "文森特·梵高",
+      "artistOriginal": "Vincent van Gogh",
+      "date": "1889",
+      "year": 1889,
+      "medium": "Oil on canvas",
+      "credit": "Rogers Fund, 1949",
+      "museum": "纽约大都会艺术博物馆",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/437980",
+      "textSourceUrl": "https://www.metmuseum.org/art/collection/search/437980",
+      "image": {
+        "url": "media/437980.jpg",
+        "thumbnailUrl": "media/437980-thumb.webp",
+        "tinyUrl": "media/437980-tiny.webp",
+        "width": 495,
+        "height": 624,
+        "sourceUrl": "https://images.metmuseum.org/CRDImages/ep/web-large/DP130999.jpg",
+        "license": "CC0 · The Met Open Access",
+        "status": "verified"
+      }
+    }
+  ]
+}

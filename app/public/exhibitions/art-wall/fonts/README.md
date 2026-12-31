@@ -1,0 +1,1 @@
+Public-domain compatibly licensed typography, no Blick fonts. Cormorant Garamond and Noto Serif SC under SIL OFL-1.1 (full texts adjacent). WOFF2 files are publisher-provided subsets; see evidence.json. The Chinese UI is a subset, with native Noto Serif or Song fallback for other characters. No third-party font requests at runtime.

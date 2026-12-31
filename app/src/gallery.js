@@ -28,6 +28,7 @@ export function studioHead(stamp, samples = false) {
         <span aria-hidden="true">${samples ? 'UI Lab' : 'Motion Lab'}<svg viewBox="0 0 80 60"><path d="M22 45C40 30 6 26 22 42S37 16 21 31S53 36 29 22S31 56 39 33S5 30 26 39M50 20L64 7M55 30L73 26M39 15l3-11"/></svg></span>
       </div>
       <div class="studio-tools"><a class="back-link" href="#/"><span aria-hidden="true">←</span> 返回首页</a>
+        <a class="back-link" href="/exhibitions/art-wall/index.html">绘画漫游</a>
         ${switcher}
       </div>
     </div>`;
