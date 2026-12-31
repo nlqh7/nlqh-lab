@@ -252,6 +252,20 @@
     opacity 0.2s,
     transform 0.35s var(--ease);
 }
+.dock .dock-tip { display: none; }
+.dock-floating-tip {
+  bottom: auto;
+  margin: 0;
+  z-index: 5;
+  font-weight: 600;
+  max-width: calc(100% - 20px);
+  white-space: normal;
+}
+.dock-floating-tip.is-visible {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
 .dock-tip:after {
   content: '';
   width: 10px;
@@ -259,7 +273,7 @@
   background: inherit;
   position: absolute;
   bottom: -4px;
-  left: calc(50% - 5px);
+  left: calc(var(--tip-arrow-x, 50%) - 5px);
   transform: rotate(45deg);
 }
 @media (hover: hover) {

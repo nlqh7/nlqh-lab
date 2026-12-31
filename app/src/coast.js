@@ -84,6 +84,46 @@ export function setupCoast(root) {
   dayImage.addEventListener('load', markDayReady, opts);
   markDayReady();
   const dock = root.querySelector('.dock');
+  // Keep hover hints above the horizontal scrollport rather than inside its clipping box.
+  const coastStage = root.querySelector('.coast');
+  const floatingTip = document.createElement('span');
+  floatingTip.className = 'dock-tip dock-floating-tip';
+  floatingTip.setAttribute('aria-hidden', 'true');
+  coastStage.append(floatingTip);
+  let tipAnchor = null;
+  const hideTip = () => { tipAnchor = null; floatingTip.classList.remove('is-visible'); };
+  const positionTip = () => {
+    if (!tipAnchor) return;
+    const anchorBox = tipAnchor.getBoundingClientRect();
+    const dockBox = dock.getBoundingClientRect();
+    const stageBox = coastStage.getBoundingClientRect();
+    if (anchorBox.right <= dockBox.left || anchorBox.left >= dockBox.right) { hideTip(); return; }
+    const center = anchorBox.left + anchorBox.width / 2 - stageBox.left;
+    const left = Math.max(10, Math.min(stageBox.width - floatingTip.offsetWidth - 10, center - floatingTip.offsetWidth / 2));
+    const top = Math.max(10, anchorBox.top - stageBox.top - floatingTip.offsetHeight - 30);
+    floatingTip.style.left = `${left}px`;
+    floatingTip.style.top = `${top}px`;
+    floatingTip.style.setProperty('--tip-arrow-x', `${Math.max(14, Math.min(floatingTip.offsetWidth - 14, center - left))}px`);
+  };
+  const showTip = anchor => {
+    if (!anchor || !matchMedia('(hover: hover)').matches) return;
+    tipAnchor = anchor;
+    floatingTip.textContent = anchor.querySelector('.dock-tip').textContent;
+    positionTip();
+    floatingTip.classList.add('is-visible');
+  };
+  const anchorOf = target => target instanceof Element ? target.closest('a[data-entry]') : null;
+  dock.addEventListener('pointerover', event => {
+    const anchor = anchorOf(event.target);
+    if (anchor && anchor !== tipAnchor && event.pointerType !== 'touch') showTip(anchor);
+  }, opts);
+  dock.addEventListener('pointerout', event => {
+    if (tipAnchor && anchorOf(event.relatedTarget) !== tipAnchor && !tipAnchor.matches(':focus-visible')) hideTip();
+  }, opts);
+  dock.addEventListener('focusin', event => { const anchor = anchorOf(event.target); if (anchor?.matches(':focus-visible')) showTip(anchor); }, opts);
+  dock.addEventListener('focusout', event => { if (anchorOf(event.relatedTarget) !== tipAnchor) hideTip(); }, opts);
+  dock.addEventListener('scroll', positionTip, { passive: true, signal: controller.signal });
+  window.addEventListener('resize', positionTip, opts);
   const dockMeasure = () => { dock.dataset.overflow = String(dock.scrollWidth > dock.clientWidth + 2); };
   const dockObserver = new ResizeObserver(dockMeasure);
   dockObserver.observe(dock);
