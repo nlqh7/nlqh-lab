@@ -4,6 +4,7 @@ import { makeSeal } from './pack-seal.js';
 import { createSoundController } from './pack-audio.js';
 import { people, games } from './discovery-pools.js';
 import { paintings } from './discovery-paintings.js';
+import { createPaintingDetails } from './discovery-painting-detail.js';
 import './discovery-paintings.css';
 import { drawDeck } from './draw-engine.js';
 
@@ -162,6 +163,7 @@ export function setupDiscovery(root) {
   const pull = stage.querySelector('[data-pull]');
   const hand = stage.querySelector('[data-card-slot]');
   const status = stage.querySelector('[data-pack-status]');
+  const paintingDetail = createPaintingDetails(root);
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const library = Promise.all([import('@kongyo2/cards-css'), import('@kongyo2/cards-css/styles.css')])
     .then(([mod]) => mod.createHoloCard)
@@ -215,9 +217,15 @@ export function setupDiscovery(root) {
     const hues = shuffle([16,43,162,212,258,310]);
     cards = deck.map((item, index) => {
       const foil = effects[index];
-      const button = document.createElement('a');
-      button.href = item.href;
-      if (item.href.startsWith('https://')) { button.target = '_blank'; button.rel = 'noopener noreferrer'; }
+      const button=document.createElement(pool==='paintings'?'button':'a');
+      if(pool==='paintings'){
+        button.type='button';
+        button.setAttribute('aria-haspopup','dialog');
+        button.addEventListener('click',()=>paintingDetail.open(item,button));
+      }else{
+        button.href=item.href;
+        if(item.href.startsWith('https://')){button.target='_blank';button.rel='noopener noreferrer';}
+      }
       button.className = 'trading-card';
       button.dataset.drawId = item.id;
       button.dataset.pool = pool;
@@ -304,6 +312,7 @@ export function setupDiscovery(root) {
   });
   return () => {
     departed = true;
+    paintingDetail.destroy();
     seal.destroy();
     sound.destroy();
     clear();
